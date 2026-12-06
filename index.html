@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Design (Microsoft Access): Test</title>
+<style>
+:root{--ink:#14213d;--muted:#5b6b86;--line:#d9e1ee;--bg:#f3f6fb;--blue:#2457ff;--blue-soft:#e6ecff;--ok:#12a150;--ok-soft:#e3f6ec;--bad:#d93f3f;--bad-soft:#fdeaea;--gold:#ffc933}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Segoe UI','Noto Sans','Noto Sans Arabic',Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.55}
+code{font-family:ui-monospace,Consolas,'DejaVu Sans Mono',monospace;background:var(--blue-soft);color:#1b3fd1;padding:1px 6px;border-radius:5px;font-size:.92em;direction:ltr;unicode-bidi:isolate}
+.ar{direction:rtl;text-align:right;color:var(--muted);font-size:.95em;margin-top:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+.hero{background:var(--ink);color:#fff;padding:26px 16px 22px}
+.hero .in{max-width:980px;margin:0 auto}
+.hero h1{margin:0;font-size:clamp(22px,4.6vw,34px);line-height:1.2;font-weight:700}
+.hero .ar{color:#c8d3ea;font-size:clamp(16px,3.4vw,21px);margin-top:6px}
+.who{margin-top:12px;font-size:14px;color:#c8d3ea}.who b{color:#fff}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:18px}
+label.f{display:block;font-weight:600;margin-top:14px}label.f .ar{font-weight:400}
+input.t,textarea.e{width:100%;border:1.5px solid #b9c5db;border-radius:10px;padding:11px 12px;font:inherit;background:#fff;color:var(--ink);margin-top:6px}
+input.t:focus,textarea:focus,button:focus-visible,.opt:focus-within{outline:3px solid #9db4ff;outline-offset:1px}
+button.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 22px;background:var(--blue);color:#fff;cursor:pointer;margin-top:18px}
+button.btn:hover{background:#1b46d8}button.btn[disabled]{background:#9aa8c7;cursor:not-allowed}
+button.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue);margin-top:0}
+.err{color:var(--bad);font-weight:600;margin-top:10px;min-height:1.2em}
+h2.part{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:34px 0 4px;font-size:21px;border-left:5px solid var(--blue);padding-left:12px}
+h2.part small{font-size:15px;color:var(--muted);font-weight:500}
+h2.part .pts{margin-left:auto;font-size:14px;color:var(--muted);font-weight:600}
+h3.sub{margin:26px 0 0;font-size:17px;color:#1b3fd1;border-bottom:2px solid var(--line);padding-bottom:4px}
+h3.sub small{color:var(--muted);font-weight:500;font-size:14px;margin-left:8px}
+.q{border:0;border-bottom:1px solid var(--line);margin:0;padding:16px 0}
+.q legend{font-weight:600;padding:0;float:left;width:100%}.q .ar{clear:both}
+.q .opts{clear:both;margin-top:8px;display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer}
+.opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.rot{display:none;background:#fff4d6;border:1px solid #f0c75e;color:#6b4b00;padding:8px 12px;border-radius:10px;font-size:14px;margin-top:10px}
+@media(max-width:700px){.rot{display:block}}
+.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:820px){.tasks{grid-template-columns:1fr}}
+.tk{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tk h4{margin:0 0 4px;font-size:16px;color:#1b3fd1}
+.tk ol{margin:6px 0 0;padding-left:20px}.tk li{margin:5px 0}
+.tk table{border-collapse:collapse;margin:6px 0;font-size:13px;direction:ltr}
+.tk td,.tk th{border:1px solid #c9d3e6;padding:3px 8px;text-align:center}.tk th{background:#eef3ff}
+.simbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:16px 0 8px}
+.simbar .hint{font-size:14px;color:var(--muted)}
+.submitrow{margin-top:30px;border-top:2px solid var(--line);padding-top:6px}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score .big{font-size:56px;font-weight:800;line-height:1}.score .big small{font-size:26px;color:var(--muted);font-weight:600}
+.badge{display:inline-block;background:var(--gold);color:#3b2a00;font-weight:700;padding:5px 14px;border-radius:30px}
+.res h3{margin:22px 0 6px;font-size:17px}.res ul{list-style:none;margin:0;padding:0}
+.res li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)}
+.res .m{flex:0 0 24px;height:24px;border-radius:50%;text-align:center;line-height:24px;color:#fff;font-weight:700;font-size:14px;margin-top:2px}
+.res .y{background:var(--ok)}.res .n{background:var(--bad)}
+.hint2{font-size:13px;color:#a12020;margin-top:2px;direction:ltr;unicode-bidi:isolate}
+.status{margin-top:16px;padding:12px 14px;border-radius:10px;font-weight:600}
+.status.ok{background:var(--ok-soft);color:#0b6b37}.status.wait{background:var(--blue-soft);color:#1b3fd1}.status.bad{background:var(--bad-soft);color:#a12020}
+.note{font-size:14px;color:var(--muted);margin-top:8px}
+.testmode{background:#fff4d6;border:1px solid #f0c75e;color:#6b4b00;padding:8px 12px;border-radius:10px;font-size:14px;margin-top:12px}
+
+/* ====== Access simulator ====== */
+.simwrap{border:1.5px solid #8d99b3;border-radius:10px;overflow:hidden;background:#d8d8d8;position:relative;max-width:900px;margin:0 auto}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#222;color:#fff;font-size:13px;padding:7px 14px;border-radius:8px;z-index:50;display:none;max-width:90%;text-align:center}
+.acc{width:900px;font-family:'Segoe UI',Tahoma,Arial,sans-serif;font-size:13px;color:#222;background:#fff;transform-origin:top left;position:relative;user-select:none;-webkit-user-select:none;line-height:1.3}
+.acc button{font-family:inherit}
+.acc .tb{background:#a4373a;color:#fff;display:flex;align-items:center;gap:8px;padding:5px 8px;font-size:12px}
+.acc .tb .qat{display:flex;gap:4px;align-items:center}
+.acc .tb .qb{width:26px;height:24px;border:0;background:transparent;border-radius:3px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.acc .tb .qb:hover{background:#ffffff33}.acc .tb .qb[disabled]{opacity:.45;cursor:default}
+.acc .tb .ttl{flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc .tb .wc{display:flex;gap:14px;font-size:14px;opacity:.9}
+.acc .tabs{background:#a4373a;display:flex;gap:2px;padding:0 6px}
+.acc .tab{border:0;background:transparent;color:#fff;padding:6px 12px;font-size:12px;cursor:pointer;border-radius:3px 3px 0 0;letter-spacing:.2px}
+.acc .tab:hover{background:#ffffff26}
+.acc .tab.on{background:#f3f3f3;color:#a4373a}
+.acc .tab.ctx{font-weight:700}
+.acc .tab.file{background:#8a2b2e;margin-right:4px}
+.acc .ribbon{background:#f3f3f3;border-bottom:1px solid #c9c9c9;display:flex;min-height:92px;padding:4px 4px 0;overflow:visible}
+.acc .grp{border-right:1px solid #d3d3d3;padding:2px 6px 0;display:flex;flex-direction:column}
+.acc .grp .items{display:flex;gap:1px;flex:1;align-items:flex-start}
+.acc .grp .gn{font-size:11px;color:#555;text-align:center;padding:2px 0 3px}
+.acc .rb{background:transparent;border:1px solid transparent;border-radius:3px;padding:4px 5px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:54px;font-size:11.5px;color:#222;cursor:pointer;text-align:center;line-height:1.15}
+.acc .rb:hover{background:#dde8f7;border-color:#a9c3ea}
+.acc .rb svg{width:34px;height:34px}
+.acc .rb.hl{border-color:#e0a030}
+.acc .viewwrap{position:relative}
+.acc .vmenu{position:absolute;left:0;top:100%;background:#fff;border:1px solid #9aa;box-shadow:0 4px 10px #0004;z-index:20;min-width:150px}
+.acc .vmenu button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:#fff;padding:6px 10px;text-align:left;cursor:pointer;font-size:12.5px}
+.acc .vmenu button:hover{background:#dde8f7}.acc .vmenu button.cur{background:#f1e2c6}
+.acc .vmenu svg{width:20px;height:20px}
+.acc .body{display:flex;height:430px;background:#b9b9b9}
+.acc .nav{width:200px;background:#f1f1f1;border-right:1px solid #aaa;display:flex;flex-direction:column;flex:0 0 200px}
+.acc .nav .nh{background:#a4373a;color:#fff;padding:5px 8px;font-size:12px}
+.acc .nav .ns{margin:6px;border:1px solid #aaa;padding:3px 6px;font-size:12px;background:#fff;color:#777}
+.acc .nav .ng{background:#d6d6d6;padding:3px 8px;font-size:12px;font-weight:600}
+.acc .nav .ni{display:flex;align-items:center;gap:6px;padding:4px 10px;font-size:12.5px;cursor:default}
+.acc .nav .ni.act{background:#f5d9a8}.acc .nav .ni:hover{background:#e8e8e8}
+.acc .doc{flex:1;display:flex;flex-direction:column;min-width:0;background:#b9b9b9}
+.acc .dtabs{background:#b9b9b9;padding:4px 4px 0;height:26px}
+.acc .dtab{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #888;border-bottom:0;padding:3px 12px;font-size:12px}
+.acc .dbody{flex:1;background:#fff;border:1px solid #888;margin:0 4px 4px;overflow:auto;display:flex;flex-direction:column;min-height:0}
+.acc table.dg{border-collapse:collapse;width:100%;font-size:12.5px}
+.acc table.dg th{background:#eaeaea;border:1px solid #bbb;font-weight:600;padding:3px 6px;text-align:left}
+.acc table.dg th.sel{width:26px}
+.acc table.dg td{border:1px solid #cfcfcf;padding:0;height:24px}
+.acc table.dg td.rs{background:#eaeaea;text-align:center;width:26px;cursor:pointer}
+.acc table.dg tr.sel td.rs{background:#f5d9a8}
+.acc table.dg input.fn,.acc table.dg select.ft,.acc table.dg input.ds0{width:100%;height:23px;border:0;background:transparent;padding:0 6px;font:inherit;color:#222;-webkit-user-select:text;user-select:text}
+.acc table.dg tr.sel input.fn,.acc table.dg tr.sel select.ft{background:#fff7e0}
+.acc table.dg input:focus,.acc table.dg select:focus{outline:2px solid #e0a030;outline-offset:-2px}
+.acc .props{display:flex;border-top:2px solid #888;background:#f1f1f1;min-height:150px}
+.acc .props .pl{flex:1.4;padding:6px 8px}
+.acc .props .pr{flex:1;padding:8px 10px;font-size:12px;color:#444;border-left:1px solid #bbb}
+.acc .props .pt{display:flex;gap:2px;margin-bottom:4px}
+.acc .props .pt span{background:#fff;border:1px solid #aaa;border-bottom:0;padding:1px 10px;font-size:12px}
+.acc .props table{border-collapse:collapse;font-size:12px;width:100%;background:#fff}
+.acc .props td{border:1px solid #d6d6d6;padding:1px 6px}.acc .props td:first-child{width:46%;background:#f7f7f7}
+.acc table.ds{border-collapse:collapse;font-size:12.5px;width:max-content;min-width:100%}
+.acc table.ds th{background:#fff;border:1px solid #cfcfcf;border-bottom:2px solid #9ab;text-align:left;padding:4px 8px;font-weight:600;min-width:96px;white-space:nowrap}
+.acc table.ds th.add{color:#666;font-weight:400;min-width:96px}
+.acc table.ds td{border:1px solid #d9d9d9;padding:0;height:25px}
+.acc table.ds td.auto{background:#fafafa}
+.acc table.ds input{width:100%;height:24px;border:0;padding:0 8px;font:inherit;background:transparent;color:#222;-webkit-user-select:text;user-select:text}
+.acc table.ds input[readonly]{color:#555}
+.acc table.ds input:focus{outline:2px solid #2a7a2a;outline-offset:-2px;background:#fff}
+.acc .recnav{border-top:1px solid #aaa;background:#f1f1f1;padding:3px 8px;font-size:12px;color:#444;display:flex;gap:14px;margin-top:auto}
+.acc .status{background:#f1f1f1;border-top:1px solid #aaa;padding:3px 10px;font-size:12px;color:#333;display:flex;justify-content:space-between}
+.acc .ovl{position:absolute;inset:0;background:#0003;display:flex;align-items:center;justify-content:center;z-index:30}
+.acc .dlg{background:#f0f0f0;border:1px solid #666;box-shadow:0 8px 24px #0006;min-width:340px;max-width:440px}
+.acc .dlg .dh{background:#fff;padding:6px 10px;font-size:12.5px;border-bottom:1px solid #ccc}
+.acc .dlg .dc{padding:14px 16px;font-size:13px}
+.acc .dlg .dc input{width:100%;border:1px solid #888;padding:4px 6px;font:inherit;margin-top:6px;background:#fff;-webkit-user-select:text;user-select:text}
+.acc .dlg .df{display:flex;gap:8px;justify-content:flex-end;padding:0 16px 14px}
+.acc .dlg .df button{min-width:72px;padding:4px 10px;border:1px solid #777;background:#e6e6e6;cursor:pointer;font-size:13px}
+.acc .dlg .df button.def{border-color:#2a6fd6;box-shadow:0 0 0 1px #2a6fd6}
+/* start screens */
+.acc .scr{height:612px;background:#eee}
+.acc .menu{display:flex;height:100%;background:linear-gradient(135deg,#2b4a7a,#17294a)}
+.acc .menu .lst{width:300px;background:#f2f2f2;margin:30px 0 30px 30px;padding:10px 0;border:1px solid #bbb;overflow:hidden}
+.acc .menu .lst .ltr{padding:3px 14px;font-weight:700;color:#334;background:#e4e4e4;font-size:12.5px}
+.acc .menu .lst .li{display:flex;align-items:center;gap:10px;padding:6px 14px;font-size:13.5px;cursor:default}
+.acc .menu .lst .li.app{cursor:pointer}.acc .menu .lst .li.app:hover{background:#cfe0f7}
+.acc .menu .side{flex:1;padding:44px 40px;color:#fff;font-size:15px}
+.acc .menu .side b{display:block;font-size:20px;margin-bottom:8px}
+.acc .back{display:flex;height:100%;background:#fff}
+.acc .back .lm{width:200px;background:#a4373a;color:#fff;padding-top:20px}
+.acc .back .lm div{padding:10px 20px;font-size:14px}.acc .back .lm div.on{background:#8a2b2e}
+.acc .back .mn{flex:1;padding:24px 34px;background:#f5f5f5;display:flex;flex-direction:column;gap:14px}
+.acc .back h3{margin:0;font-size:22px;font-weight:400;color:#a4373a}
+.acc .tile{width:190px;border:1px solid #ccc;background:#fff;padding:14px;text-align:center;font-size:13px;cursor:pointer;border-radius:3px}
+.acc .tile:hover{border-color:#a4373a;box-shadow:0 0 0 2px #a4373a55}
+.acc .blankf{border:1px solid #ccc;background:#fff;padding:18px;width:360px;font-size:13px}
+.acc .blankf input{width:100%;border:1px solid #888;padding:5px 8px;font:inherit;margin:6px 0 4px;-webkit-user-select:text;user-select:text}
+.acc .createb{margin-top:12px;background:#a4373a;color:#fff;border:0;padding:8px 26px;font-size:14px;cursor:pointer}
+.acc .createb:hover{background:#8a2b2e}
+</style>
+</head>
+<body>
+<div class="hero"><div class="in"><h1 id="ttl"></h1><div class="ar" id="ttlAr"></div><div class="who" id="who"></div></div></div>
+<div class="wrap" id="app"></div>
+<script>
+/* ================== TEACHER SETTINGS ================== */
+const CONFIG = {
+  FORM_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSfLM3RXJNA4b_IBN5Q7ZTrQJsUuT1nHy8TbW3Gyu_r9Q5yxOw/formResponse',
+  ENTRIES: { name:'entry.226167390', cls:'entry.429858500', score:'entry.1877470863', code1:'entry.1661901642', code2:'entry.1417761463', essay:'entry.6009729' },
+  WHATSAPP: ''
+};
+
+/* ================== TEST CONTENT ================== */
+const TEST = {
+  short: 'Prep 1 Access',
+  title: 'Database Design (Microsoft Access): Test',
+  titleAr: 'اختبار: تصميم قواعد البيانات (مايكروسوفت أكسس)',
+  intro: 'This test has 3 parts: questions (multiple choice, true or false, scientific terms), a practical part inside a simulated Microsoft Access window, and short essay answers.',
+  introAr: 'الاختبار فيه 3 أجزاء: أسئلة (اختيار من متعدد، صح وخطأ، مصطلحات علمية)، وجزء عملي جوه نافذة مايكروسوفت أكسس تجريبية، وأسئلة مقالية قصيرة.',
+  questions: [
+    { sec:['Multiple choice','اختيار من متعدد'], t:'mcq', en:'Which program is used to create and manage databases?', ar:'أي برنامج يُستخدم لإنشاء وإدارة قواعد البيانات؟', o:['MS Excel','MS Word','Microsoft Access'], a:2 },
+    { t:'mcq', en:'Each row in a data table represents:', ar:'كل صف في جدول البيانات يمثل:', o:['a field','a record','a data type'], a:1 },
+    { t:'mcq', en:'Each column in a data table represents:', ar:'كل عمود في جدول البيانات يمثل:', o:['a record','a field','a database'], a:1 },
+    { t:'mcq', en:'Which data type is suitable for the "Name" field?', ar:'أي نوع بيانات مناسب لحقل "Name"؟', o:['AutoNumber','Short Text','Number'], a:1 },
+    { t:'mcq', en:'Which tab do we choose to open the Table Design window?', ar:'أي تبويب نختاره لفتح نافذة تصميم الجدول؟', o:['HOME','CREATE','EXTERNAL DATA'], a:1 },
+    { t:'mcq', en:'Why is the "ID" field chosen as the primary key?', ar:'لماذا تم اختيار حقل "ID" كمفتاح أساسي؟', o:['Because its value is unique and never repeated','Because it is the longest field','Because it contains text'], a:0 },
+    { sec:['True or False','صح أم خطأ'], t:'tf', en:'A database is a collection of data and information organized and linked to each other.', ar:'قاعدة البيانات هي مجموعة من البيانات والمعلومات المنظمة والمترابطة.', a:0 },
+    { t:'tf', en:'MS Word is the best program to manage a large amount of complex data.', ar:'برنامج وورد هو أفضل برنامج لإدارة كمية كبيرة من البيانات المعقدة.', a:1 },
+    { t:'tf', en:'The value of the primary key can be repeated within the same table.', ar:'قيمة المفتاح الأساسي يمكن أن تتكرر داخل نفس الجدول.', a:1 },
+    { t:'tf', en:'In Datasheet View we enter and display the table data.', ar:'في عرض Datasheet View ندخل بيانات الجدول ونعرضها.', a:0 },
+    { t:'tf', en:'The data type of the "Arabic Grade" field is Short Text.', ar:'نوع بيانات حقل "Arabic Grade" هو Short Text.', a:1 },
+    { t:'tf', en:'Big Data refers to very small and simple sets of data.', ar:'البيانات الضخمة (Big Data) هي مجموعات بيانات صغيرة وبسيطة جدًا.', a:1 },
+    { sec:['Scientific terms: choose the term that matches the definition','المصطلحات العلمية: اختر المصطلح المناسب للتعريف'], t:'mcq', en:'"A collection of data and information organized and linked to each other."', ar:'"مجموعة من البيانات والمعلومات المنظمة والمترابطة."', o:['Database','Primary key','Record'], a:0 },
+    { t:'mcq', en:'"A field used to uniquely identify each record in a table."', ar:'"حقل يُستخدم لتمييز كل سجل في الجدول بشكل فريد."', o:['Field name','Primary key','Data type'], a:1 },
+    { t:'mcq', en:'"A view used to enter and display the table data."', ar:'"عرض يُستخدم لإدخال بيانات الجدول وعرضها."', o:['Datasheet View','Design View','Table Design'], a:0 },
+    { t:'mcq', en:'"Very large and diverse sets of structured, unstructured and semi-structured data that keep growing."', ar:'"مجموعات ضخمة ومتنوعة من البيانات المنظمة وغير المنظمة وشبه المنظمة تستمر في النمو."', o:['Data table','Big Data','Database'], a:1 },
+    { t:'mcq', en:'"A single row of data in a table."', ar:'"صف واحد من البيانات في الجدول."', o:['Record','Field','Table'], a:0 },
+    { t:'mcq', en:'"A data type that gives each new record an automatic number."', ar:'"نوع بيانات يعطي كل سجل جديد رقمًا تلقائيًا."', o:['Short Text','Yes/No','AutoNumber'], a:2 }
+  ],
+  tasks: [
+    { en:'Task 1: Create the database', ar:'المهمة 1: إنشاء قاعدة البيانات',
+      steps:[ ['Open the Access program (click <b>Access</b> in the list).','افتح برنامج Access (اضغط على <b>Access</b> في القائمة).'],
+              ['Select <b>Blank database</b>.','اختر <b>Blank database</b>.'],
+              ['Type the name <code>Students Results</code> and click <b>Create</b>.','اكتب الاسم <code>Students Results</code> واضغط <b>Create</b>.'] ] },
+    { en:'Task 2: Design the table', ar:'المهمة 2: تصميم الجدول',
+      steps:[ ['Choose the <b>CREATE</b> tab, then <b>Table Design</b>.','اختر تبويب <b>CREATE</b> ثم <b>Table Design</b>.'],
+              ['Write the fields: <code>ID</code> (AutoNumber), <code>Name</code> (Short Text), <code>Arabic Grade</code>, <code>English Grade</code>, <code>Computer Grade</code> (Number).','اكتب الحقول: <code>ID</code> (AutoNumber) و<code>Name</code> (Short Text) و<code>Arabic Grade</code> و<code>English Grade</code> و<code>Computer Grade</code> (Number).'],
+              ['Select the <code>ID</code> row and click <b>Primary Key</b>.','حدد صف <code>ID</code> واضغط <b>Primary Key</b>.'],
+              ['Click the <b>Save</b> icon and save the table as <code>Students Grades</code>.','اضغط أيقونة <b>Save</b> واحفظ الجدول باسم <code>Students Grades</code>.'] ] },
+    { en:'Task 3: Datasheet View', ar:'المهمة 3: عرض Datasheet View',
+      steps:[ ['From <b>View</b> choose <b>Datasheet View</b>.','من <b>View</b> اختر <b>Datasheet View</b>.'],
+              ['Enter this data (the <code>ID</code> is automatic):<table><tr><th>Name</th><th>Arabic</th><th>English</th><th>Computer</th></tr><tr><td>Amr</td><td>19</td><td>18</td><td>19</td></tr><tr><td>Yassmin</td><td>20</td><td>17</td><td>16</td></tr><tr><td>Ramy</td><td>15</td><td>19</td><td>14</td></tr><tr><td>Samar</td><td>17</td><td>18</td><td>16</td></tr></table>','أدخل البيانات دي (الـ <code>ID</code> بيتحط تلقائي).'],
+              ['Return to Design View: <b>View</b> then <b>Design View</b>.','ارجع لعرض التصميم: <b>View</b> ثم <b>Design View</b>.'] ] }
+  ],
+  essays: [
+    { en:'Mention three advantages of using databases.', ar:'اذكر ثلاث مميزات لاستخدام قواعد البيانات.' },
+    { en:'What is a primary key? Why is the "ID" field chosen as the primary key in the "Students Grades" table?', ar:'ما هو المفتاح الأساسي؟ ولماذا تم اختيار حقل "ID" كمفتاح أساسي في جدول "درجات الطلاب"؟' },
+    { en:'When do we use Microsoft Access? Mention two cases.', ar:'متى نستخدم برنامج Microsoft Access؟ اذكر حالتين.' }
+  ]
+};
+
+/* ================== helpers ================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const norm = s => String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim();
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+let student = { name:'', cls:'' };
+$('#ttl').textContent = TEST.title; $('#ttlAr').textContent = TEST.titleAr;
+
+/* ================== Access simulator ================== */
+const TYPES = ['Short Text','Long Text','Number','Date/Time','Currency','AutoNumber','Yes/No','OLE Object','Hyperlink','Attachment'];
+function freshState(){ return { stage:'menu', dbInput:'Database1', dbName:'', created:false, defaultOpen:false, table:null, view:null, tab:'home', sel:0, vmenu:false, visitedDS:false, uid:1,
+  ev:{ openedAccess:false, blank:false, tableDesign:false, toDatasheet:false, backToDesign:false, saved:false } }; }
+let A = freshState(); let DLG = null; let LASTFOCUS = null; let toastT = null;
+
+function newTable(){
+  const fields = []; for (let i=0;i<12;i++) fields.push({ uid:A.uid++, name:'', type:'', pk:false });
+  return { name:'Table1', saved:false, fields, rows:[], nextId:1 };
+}
+function toast(msg){ const t = $('#toast'); if (!t) return; t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = 'none'; }, 2600); }
+
+/* ---- icons ---- */
+const IC = {
+  view:'<svg viewBox="0 0 34 34"><rect x="3" y="5" width="22" height="18" rx="2" fill="#fff" stroke="#3a7d3a" stroke-width="2"/><path d="M3 11h22M10 5v18" stroke="#3a7d3a" stroke-width="1.5"/><path d="M20 30l3-9 8-8 3 3-8 8z" fill="#f2b84b" stroke="#a66b00" stroke-width="1.2"/></svg>',
+  paste:'<svg viewBox="0 0 34 34"><rect x="6" y="6" width="20" height="24" rx="2" fill="#d9a441" stroke="#8a6212" stroke-width="1.5"/><rect x="10" y="3" width="12" height="6" rx="2" fill="#777"/><rect x="12" y="13" width="18" height="17" fill="#fff" stroke="#667" stroke-width="1.3"/></svg>',
+  cut:'<svg viewBox="0 0 34 34"><path d="M10 5l14 18M24 5L10 23" stroke="#555" stroke-width="2.5"/><circle cx="9" cy="26" r="4" fill="none" stroke="#c33" stroke-width="2.5"/><circle cx="25" cy="26" r="4" fill="none" stroke="#c33" stroke-width="2.5"/></svg>',
+  copy:'<svg viewBox="0 0 34 34"><rect x="5" y="4" width="16" height="20" fill="#fff" stroke="#667" stroke-width="1.5"/><rect x="13" y="10" width="16" height="20" fill="#fff" stroke="#3b6fc4" stroke-width="1.8"/></svg>',
+  filter:'<svg viewBox="0 0 34 34"><path d="M5 6h24l-9 11v10l-6-3V17z" fill="#8fb6e8" stroke="#2f5da8" stroke-width="1.8"/></svg>',
+  asc:'<svg viewBox="0 0 34 34"><text x="3" y="14" font-size="12" font-weight="700" fill="#2f5da8">A</text><text x="3" y="29" font-size="12" font-weight="700" fill="#2f5da8">Z</text><path d="M24 6v22m0 0l-5-6m5 6l5-6" stroke="#2f5da8" stroke-width="2" fill="none"/></svg>',
+  desc:'<svg viewBox="0 0 34 34"><text x="3" y="14" font-size="12" font-weight="700" fill="#2f5da8">Z</text><text x="3" y="29" font-size="12" font-weight="700" fill="#2f5da8">A</text><path d="M24 28V6m0 0l-5 6m5-6l5 6" stroke="#2f5da8" stroke-width="2" fill="none"/></svg>',
+  refresh:'<svg viewBox="0 0 34 34"><path d="M27 17a10 10 0 1 1-4-8" fill="none" stroke="#3a7d3a" stroke-width="3"/><path d="M27 4v9h-9z" fill="#3a7d3a"/></svg>',
+  newrec:'<svg viewBox="0 0 34 34"><rect x="5" y="6" width="22" height="22" fill="#fff" stroke="#3a7d3a" stroke-width="2"/><path d="M16 11v12M10 17h12" stroke="#3a7d3a" stroke-width="3"/></svg>',
+  savebtn:'<svg viewBox="0 0 34 34"><path d="M5 5h20l5 5v19H5z" fill="#4a77c4" stroke="#27478a" stroke-width="1.5"/><rect x="10" y="5" width="12" height="9" fill="#e9eefb"/><rect x="9" y="19" width="16" height="10" fill="#fff"/></svg>',
+  delete:'<svg viewBox="0 0 34 34"><path d="M8 8l18 18M26 8L8 26" stroke="#c33" stroke-width="4"/></svg>',
+  find:'<svg viewBox="0 0 34 34"><circle cx="14" cy="14" r="8" fill="#e9f3ff" stroke="#2f5da8" stroke-width="2.5"/><path d="M20 20l9 9" stroke="#2f5da8" stroke-width="4"/></svg>',
+  table:'<svg viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="22" fill="#fff" stroke="#3a7d3a" stroke-width="2"/><path d="M4 13h26M4 20h26M13 6v22M22 6v22" stroke="#3a7d3a" stroke-width="1.5"/><rect x="4" y="6" width="26" height="7" fill="#9ccc9c"/></svg>',
+  tabledesign:'<svg viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="22" fill="#fff" stroke="#3a7d3a" stroke-width="2"/><path d="M4 13h26M13 6v22" stroke="#3a7d3a" stroke-width="1.5"/><rect x="4" y="6" width="26" height="7" fill="#9ccc9c"/><path d="M20 30l2-7 7-7 3 3-7 7z" fill="#f2b84b" stroke="#a66b00" stroke-width="1.2"/></svg>',
+  splist:'<svg viewBox="0 0 34 34"><rect x="5" y="6" width="24" height="20" fill="#fff" stroke="#3b6fc4" stroke-width="2"/><path d="M5 12h24M5 18h24" stroke="#3b6fc4"/><circle cx="26" cy="26" r="6" fill="#2f9aa8"/></svg>',
+  apps:'<svg viewBox="0 0 34 34"><rect x="5" y="5" width="11" height="11" fill="#8fb6e8"/><rect x="18" y="5" width="11" height="11" fill="#d9a441"/><rect x="5" y="18" width="11" height="11" fill="#9ccc9c"/><rect x="18" y="18" width="11" height="11" fill="#e58a8a"/></svg>',
+  query:'<svg viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="20" fill="#fff" stroke="#7a4aa8" stroke-width="2"/><path d="M4 12h26M13 6v20" stroke="#7a4aa8"/><circle cx="24" cy="24" r="5" fill="#fff" stroke="#7a4aa8" stroke-width="2"/></svg>',
+  form:'<svg viewBox="0 0 34 34"><rect x="5" y="5" width="24" height="24" fill="#fff" stroke="#3b8f8f" stroke-width="2"/><path d="M10 12h14M10 18h14M10 24h8" stroke="#3b8f8f" stroke-width="2"/></svg>',
+  report:'<svg viewBox="0 0 34 34"><rect x="6" y="4" width="22" height="26" fill="#fff" stroke="#b8722c" stroke-width="2"/><path d="M10 12h14M10 18h14M10 24h9" stroke="#b8722c" stroke-width="2"/></svg>',
+  key:'<svg viewBox="0 0 34 34"><circle cx="11" cy="13" r="7" fill="#f2c94c" stroke="#a67c00" stroke-width="2"/><circle cx="9" cy="11" r="2" fill="#fff"/><path d="M16 18l12 12M23 25l4-4M26 28l4-4" stroke="#a67c00" stroke-width="3.5"/></svg>',
+  builder:'<svg viewBox="0 0 34 34"><path d="M6 28l10-10 4 4-10 10z" fill="#d9a441" stroke="#8a6212"/><path d="M18 6l10 10-4 4L14 10z" fill="#8fb6e8" stroke="#2f5da8"/></svg>',
+  validate:'<svg viewBox="0 0 34 34"><rect x="4" y="6" width="26" height="20" fill="#fff" stroke="#3a7d3a" stroke-width="2"/><path d="M10 17l5 5 9-11" stroke="#3a7d3a" stroke-width="3" fill="none"/></svg>',
+  insrow:'<svg viewBox="0 0 34 34"><rect x="5" y="14" width="24" height="14" fill="#fff" stroke="#3a7d3a" stroke-width="2"/><path d="M17 4v8M13 8h8" stroke="#3a7d3a" stroke-width="3"/></svg>',
+  delrow:'<svg viewBox="0 0 34 34"><rect x="5" y="14" width="24" height="14" fill="#fff" stroke="#3a7d3a" stroke-width="2"/><path d="M12 5l10 6M22 5l-10 6" stroke="#c33" stroke-width="3"/></svg>',
+  lookup:'<svg viewBox="0 0 34 34"><rect x="5" y="8" width="24" height="9" fill="#fff" stroke="#3b6fc4" stroke-width="2"/><path d="M13 21h8l-4 6z" fill="#3b6fc4"/></svg>',
+  props:'<svg viewBox="0 0 34 34"><rect x="5" y="5" width="24" height="24" fill="#fff" stroke="#667" stroke-width="2"/><path d="M10 12h14M10 18h14M10 24h9" stroke="#667" stroke-width="2"/></svg>',
+  index:'<svg viewBox="0 0 34 34"><rect x="5" y="5" width="24" height="24" fill="#fff" stroke="#3b6fc4" stroke-width="2"/><path d="M10 10h5M10 16h5M10 22h5M19 10h5M19 16h5M19 22h5" stroke="#3b6fc4" stroke-width="2"/></svg>',
+  macro:'<svg viewBox="0 0 34 34"><rect x="5" y="6" width="24" height="22" fill="#fff" stroke="#8a2b2e" stroke-width="2"/><path d="M12 12l8 5-8 5z" fill="#8a2b2e"/></svg>',
+  generic:'<svg viewBox="0 0 34 34"><rect x="6" y="6" width="22" height="22" rx="3" fill="#dde8f7" stroke="#7a93bd" stroke-width="2"/></svg>',
+  keysmall:'<svg viewBox="0 0 20 20" width="16" height="16"><circle cx="7" cy="8" r="4.5" fill="#f2c94c" stroke="#a67c00" stroke-width="1.5"/><path d="M10 11l8 8M15 16l2-2" stroke="#a67c00" stroke-width="2.5"/></svg>',
+  tbl16:'<svg viewBox="0 0 20 20" width="16" height="16"><rect x="2" y="3" width="16" height="14" fill="#fff" stroke="#3a7d3a" stroke-width="1.5"/><path d="M2 8h16M8 3v14" stroke="#3a7d3a"/><rect x="2" y="3" width="16" height="5" fill="#9ccc9c"/></svg>',
+  accico:'<svg viewBox="0 0 20 20" width="18" height="18"><rect x="2" y="2" width="16" height="16" rx="2" fill="#fff"/><text x="10" y="15" font-size="13" font-weight="800" text-anchor="middle" fill="#a4373a">A</text></svg>',
+  save16:'<svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 3h11l3 3v11H3z" fill="#fff" stroke="#fff"/><rect x="6" y="3" width="7" height="5" fill="#a4373a"/><rect x="5" y="11" width="10" height="6" fill="#d9d9d9"/></svg>',
+  undo16:'<svg viewBox="0 0 20 20" width="18" height="18"><path d="M5 8h8a4 4 0 0 1 0 8H8" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 4L4 8l4 4z" fill="#fff"/></svg>'
+};
+const RIB = {
+  home:[['Views',[['view','View','view']]],['Clipboard',[['paste','Paste','paste'],['cut','Cut','cut'],['copy','Copy','copy']]],['Sort & Filter',[['filter','Filter','filter'],['asc','Ascending','asc'],['desc','Descending','desc']]],['Records',[['refresh','Refresh All','refresh'],['new','New','newrec'],['save','Save','savebtn'],['delete','Delete','delete']]],['Find',[['find','Find','find']]]],
+  create:[['Templates',[['apps','Application Parts','apps']]],['Tables',[['table','Table','table'],['tabledesign','Table Design','tabledesign'],['splists','SharePoint Lists','splist']]],['Queries',[['qwiz','Query Wizard','query'],['qdes','Query Design','query']]],['Forms',[['form','Form','form'],['fdes','Form Design','form'],['bform','Blank Form','form']]],['Reports',[['rep','Report','report'],['rdes','Report Design','report'],['brep','Blank Report','report']]]],
+  external:[['Import & Link',[['saved','Saved Imports','generic'],['excel','Excel','generic'],['access','Access','generic'],['odbc','ODBC Database','generic'],['text','Text File','generic']]],['Export',[['xexcel','Excel','generic'],['xtext','Text File','generic'],['xxml','XML File','generic'],['pdf','PDF or XPS','generic']]]],
+  dbtools:[['Tools',[['compact','Compact and Repair','generic'],['vba','Visual Basic','generic'],['macro','Run Macro','macro']]],['Relationships',[['rel','Relationships','generic'],['dep','Object Dependencies','generic']]],['Analyze',[['doc','Database Documenter','generic'],['perf','Analyze Performance','generic']]]],
+  design:[['Views',[['view','View','view']]],['Tools',[['pk','Primary Key','key'],['builder','Builder','builder'],['validate','Test Validation Rules','validate']]],['Rows',[['insrows','Insert Rows','insrow'],['delrows','Delete Rows','delrow'],['lookups','Modify Lookups','lookup']]],['Show/Hide',[['props','Property Sheet','props'],['indexes','Indexes','index']]],['Field, Record & Table Events',[['cdm','Create Data Macros','macro'],['rdm','Rename/Delete Macro','macro']]]],
+  fields:[['Views',[['view','View','view']]],['Add & Delete',[['atext','Short Text','generic'],['anum','Number','generic'],['acur','Currency','generic'],['adate','Date & Time','generic']]],['Properties',[['name','Name & Caption','props'],['dv','Default Value','props']]],['Formatting',[['dt','Data Type','generic'],['fmt','Format','generic']]]],
+  table:[['Views',[['view','View','view']]],['Before Events',[['bc','Before Change','macro'],['bd','Before Delete','macro']]],['After Events',[['ai','After Insert','macro'],['au','After Update','macro']]],['Named Macro',[['nm','Named Macro','macro']]]]
+};
+const TABLABEL = { home:'HOME', create:'CREATE', external:'EXTERNAL DATA', dbtools:'DATABASE TOOLS', design:'DESIGN', fields:'FIELDS', table:'TABLE' };
+const PROPS = {
+  'Short Text':[['Field Size','255'],['Format',''],['Input Mask',''],['Caption',''],['Default Value',''],['Validation Rule',''],['Validation Text',''],['Required','No'],['Allow Zero Length','Yes'],['Indexed','No']],
+  'Number':[['Field Size','Long Integer'],['Format',''],['Decimal Places','Auto'],['Input Mask',''],['Caption',''],['Default Value','0'],['Validation Rule',''],['Validation Text',''],['Required','No'],['Indexed','No']],
+  'AutoNumber':[['Field Size','Long Integer'],['New Values','Increment'],['Format',''],['Caption',''],['Indexed','Yes (No Duplicates)']],
+  'Other':[['Format',''],['Caption',''],['Required','No'],['Indexed','No']]
+};
+
+/* ---- screens ---- */
+function menuScreen(){
+  return `<div class="scr"><div class="menu"><div class="lst">
+    <div class="ltr">A</div>
+    <div class="li app" data-act="open-access" id="app-access"><svg viewBox="0 0 20 20" width="22" height="22"><rect x="1" y="1" width="18" height="18" rx="2" fill="#a4373a"/><text x="10" y="15" font-size="13" font-weight="800" text-anchor="middle" fill="#fff">A</text></svg>Access</div>
+    <div class="li"><svg viewBox="0 0 20 20" width="22" height="22"><rect x="1" y="1" width="18" height="18" rx="2" fill="#c33"/><text x="10" y="14" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">PDF</text></svg>Adobe Reader 9</div>
+    <div class="ltr">C</div>
+    <div class="li"><svg viewBox="0 0 20 20" width="22" height="22"><rect x="2" y="1" width="16" height="18" rx="2" fill="#5b6b86"/><rect x="4" y="3" width="12" height="4" fill="#cfe"/></svg>Calculator</div>
+    <div class="li"><svg viewBox="0 0 20 20" width="22" height="22"><rect x="2" y="3" width="16" height="15" rx="2" fill="#2b6ad6"/><rect x="2" y="3" width="16" height="4" fill="#1a4aa0"/></svg>Calendar</div>
+    <div class="li"><svg viewBox="0 0 20 20" width="22" height="22"><rect x="2" y="5" width="16" height="12" rx="2" fill="#444"/><circle cx="10" cy="11" r="3.5" fill="#9cf"/></svg>Camera</div>
+  </div><div class="side"><b>Step 1</b>Click <b style="display:inline">Access</b> in the program list to open Microsoft Access.<div style="margin-top:10px;opacity:.85;font-size:13.5px;direction:rtl;text-align:right">الخطوة 1: اضغط على Access في قائمة البرامج لفتح مايكروسوفت أكسس.</div></div></div></div>`;
+}
+function newScreen(){
+  return `<div class="scr"><div class="back"><div class="lm"><div>Home</div><div class="on">New</div></div><div class="mn"><h3>New</h3>
+   <div class="tile" data-act="blank-tile" id="blank-tile"><svg viewBox="0 0 80 90" width="80" height="90"><path d="M10 4h42l18 18v64H10z" fill="#fff" stroke="#777" stroke-width="2"/><path d="M52 4v18h18" fill="#eee" stroke="#777" stroke-width="2"/><ellipse cx="52" cy="62" rx="16" ry="6" fill="#f2b84b"/><rect x="36" y="62" width="32" height="18" fill="#e5a53a"/><ellipse cx="52" cy="80" rx="16" ry="6" fill="#d9952b"/></svg><div style="margin-top:6px">Blank database</div></div>
+   <div style="font-size:13px;color:#555">Select <b>Blank database</b> to create a new blank database. <span style="direction:rtl;display:block;text-align:right">اختر Blank database لإنشاء قاعدة بيانات فارغة جديدة.</span></div></div></div></div>`;
+}
+function blankScreen(){
+  return `<div class="scr"><div class="back"><div class="lm"><div>Home</div><div class="on">New</div></div><div class="mn"><h3>Blank database</h3>
+   <div class="blankf"><b>File Name</b><input id="dbname" value="${esc(A.dbInput)}" autocomplete="off" spellcheck="false"><div style="font-size:12px;color:#666">C:\\Users\\Student\\Documents\\</div>
+   <button class="createb" data-act="create-db" id="create-btn">Create</button></div>
+   <div style="font-size:13px;color:#555">Type a name for the database, then click <b>Create</b>. <span style="direction:rtl;display:block;text-align:right">اكتب اسمًا لقاعدة البيانات ثم اضغط Create.</span></div></div></div></div>`;
+}
+function ribbonHtml(){
+  const cur = RIB[A.tab] || RIB.home; let h = '';
+  cur.forEach(([gn, items]) => {
+    h += `<div class="grp"><div class="items">`;
+    items.forEach(([id, label, ic]) => {
+      if (id === 'view') {
+        const dis = !A.table;
+        h += `<div class="viewwrap"><button class="rb" id="btn-view" data-act="view-toggle" ${dis?'style="opacity:.6"':''}>${IC.view}<span>View ▾</span></button>${A.vmenu && !dis ? `<div class="vmenu"><button data-act="view-pick" data-v="datasheet" class="${A.view==='datasheet'?'cur':''}">${IC.table.replace('viewBox','width="20" height="20" viewBox')}Datasheet View</button><button data-act="view-pick" data-v="design" class="${A.view==='design'?'cur':''}">${IC.tabledesign.replace('viewBox','width="20" height="20" viewBox')}Design View</button></div>` : ''}</div>`;
+      } else h += `<button class="rb" data-act="rb" data-id="${id}" id="btn-${id}">${IC[ic] || IC.generic}<span>${label}</span></button>`;
+    });
+    h += `</div><div class="gn">${gn}</div></div>`;
+  });
+  return h;
+}
+function designBody(){
+  const t = A.table;
+  const rows = t.fields.map((fl, i) => `<tr class="${i===A.sel?'sel':''}" data-i="${i}"><td class="rs" data-act="sel-row" data-i="${i}">${fl.pk ? IC.keysmall : (i===A.sel ? '▶' : '')}</td>
+    <td><input class="fn" data-i="${i}" value="${esc(fl.name)}" autocomplete="off" spellcheck="false"></td>
+    <td><select class="ft" data-i="${i}"><option value=""></option>${TYPES.map(x=>`<option ${fl.type===x?'selected':''}>${x}</option>`).join('')}</select></td>
+    <td></td></tr>`).join('');
+  return `<div style="overflow:auto;flex:1;min-height:0"><table class="dg"><thead><tr><th class="sel"></th><th style="width:34%">Field Name</th><th style="width:26%">Data Type</th><th>Description (Optional)</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="props" id="props">${propsInner()}</div>`;
+}
+
+function datasheetBody(){
+  const t = A.table; const cols = t.fields.filter(f => f.name.trim());
+  const head = cols.map(f => `<th>${esc(f.name)} ▾</th>`).join('') + '<th class="add">Click to Add ▾</th>';
+  const n = t.rows.length; let body = '';
+  for (let r = 0; r <= n; r++) {
+    body += '<tr>' + cols.map((f, c) => {
+      const isNew = r === n; const rec = isNew ? null : t.rows[r];
+      if (f.type === 'AutoNumber') return `<td class="auto"><input readonly tabindex="-1" data-r="${r}" data-c="${c}" data-u="${f.uid}" value="${isNew ? '(New)' : rec.id}"></td>`;
+      const v = isNew ? '' : (rec.v[f.uid] == null ? '' : rec.v[f.uid]);
+      return `<td><input data-r="${r}" data-c="${c}" data-u="${f.uid}" value="${esc(v)}" autocomplete="off" spellcheck="false"></td>`;
+    }).join('') + '<td></td></tr>';
+  }
+  return `<div style="overflow:auto;flex:1;min-height:0"><table class="ds"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+    <div class="recnav"><span>Record: ◀ ${Math.min(n+1,n+1)} of ${n+1} ▶</span><span>No Filter</span><span>Search</span></div>`;
+}
+function defaultBody(){
+  return `<div style="overflow:auto;flex:1"><table class="ds"><thead><tr><th>ID ▾</th><th class="add">Click to Add ▾</th></tr></thead><tbody><tr><td class="auto"><input readonly tabindex="-1" value="(New)"></td><td></td></tr></tbody></table></div><div class="recnav"><span>Record: ◀ 1 of 1 ▶</span><span>No Filter</span><span>Search</span></div>`;
+}
+function mainScreen(){
+  const t = A.table; const ctx = A.view === 'design' ? ['design'] : A.view === 'datasheet' ? ['fields','table'] : [];
+  const tabs = ['file','home','create','external','dbtools'].concat(ctx);
+  const tabHtml = tabs.map(k => k === 'file' ? `<button class="tab file" data-act="tab" data-tab="file">FILE</button>` : `<button class="tab ${k===A.tab?'on':''} ${ctx.includes(k)?'ctx':''}" data-act="tab" data-tab="${k}">${TABLABEL[k]}</button>`).join('');
+  let docName = A.defaultOpen ? 'Table1' : (t ? t.name : ''); let inner;
+  if (A.defaultOpen) inner = defaultBody(); else if (t && A.view === 'design') inner = designBody(); else if (t && A.view === 'datasheet') inner = datasheetBody(); else inner = '';
+  const navItems = (A.defaultOpen ? `<div class="ni act">${IC.tbl16}Table1</div>` : '') + (t && t.saved ? `<div class="ni ${A.view?'act':''}" data-act="open-table" data-dbl="1">${IC.tbl16}${esc(t.name)}</div>` : '');
+  const title = `${esc(A.dbName)} : Database- C:\\Users\\Student\\Documents\\${esc(A.dbName)}.accdb (Access 2007 - 2016 file format) - Access`;
+  const status = A.view === 'design' ? 'Design view.  F6 = Switch panes.  F1 = Help.' : A.view === 'datasheet' ? 'Datasheet View' : (A.defaultOpen ? 'Datasheet View' : 'Ready');
+  return `<div class="tb"><div class="qat"><button class="qb" disabled>${IC.accico}</button><button class="qb" id="qat-save" data-act="qat-save" title="Save">${IC.save16}</button><button class="qb" disabled>${IC.undo16}</button></div><div class="ttl">${title}</div><div class="wc"><span>?</span><span>–</span><span>□</span><span>✕</span></div></div>
+   <div class="tabs">${tabHtml}</div><div class="ribbon">${ribbonHtml()}</div>
+   <div class="body"><div class="nav"><div class="nh">All Access Objects ▾</div><div class="ns">Search...</div><div class="ng">Tables</div>${navItems}</div>
+   <div class="doc"><div class="dtabs">${docName ? `<span class="dtab">${IC.tbl16}${esc(docName)}</span>` : ''}</div><div class="dbody">${inner}</div></div></div>
+   <div class="status"><span>${status}</span><span>${A.view === 'design' ? 'Design view' : 'Datasheet view'}</span></div>`;
+}
+function dialogHtml(){
+  if (!DLG) return '';
+  if (DLG.type === 'save') return `<div class="ovl"><div class="dlg"><div class="dh">Save As</div><div class="dc">Table Name:<input id="sa-name" value="${esc(DLG.value)}" autocomplete="off" spellcheck="false"></div><div class="df"><button class="def" id="sa-ok" data-act="dlg-save-ok">OK</button><button data-act="dlg-cancel">Cancel</button></div></div></div>`;
+  if (DLG.type === 'mustsave') return `<div class="ovl"><div class="dlg"><div class="dh">Microsoft Access</div><div class="dc">You must save the table first.<br>Do you want to save the table now?</div><div class="df"><button class="def" id="ms-yes" data-act="dlg-yes">Yes</button><button data-act="dlg-cancel">No</button></div></div></div>`;
+  return `<div class="ovl"><div class="dlg"><div class="dh">Microsoft Access</div><div class="dc">${esc(DLG.text)}</div><div class="df"><button class="def" data-act="dlg-cancel">OK</button></div></div></div>`;
+}
+function renderSim(){
+  const root = $('#acc'); if (!root) return;
+  let html = A.stage === 'menu' ? menuScreen() : A.stage === 'new' ? newScreen() : A.stage === 'blank' ? blankScreen() : mainScreen();
+  root.innerHTML = html + dialogHtml();
+  fitSim();
+  if (DLG && DLG.type === 'save') { const i = $('#sa-name'); if (i) { i.focus(); i.select(); } }
+  if (LASTFOCUS) { const lf = LASTFOCUS; LASTFOCUS = null; focusCell(lf.r, lf.c); }
+}
+function fitSim(){
+  const wrap = $('#simwrap'), acc = $('#acc'); if (!wrap || !acc) return;
+  const sc = Math.max(0.62, Math.min(1, wrap.clientWidth / 900));
+  acc.style.transform = 'scale(' + sc + ')';
+  wrap.style.height = Math.round(acc.offsetHeight * sc) + 'px';
+  wrap.style.overflowX = wrap.clientWidth < 900 * 0.62 ? 'auto' : 'hidden';
+}
+window.addEventListener('resize', () => fitSim());
+
+/* ---- actions ---- */
+function openTableDesign(){
+  if (A.table && !A.defaultOpen) { toast('Your table is already open. Use View > Design View to change it.'); return; }
+  A.table = newTable(); A.defaultOpen = false; A.view = 'design'; A.tab = 'design'; A.sel = 0; A.ev.tableDesign = true; renderSim();
+}
+function togglePk(){
+  const t = A.table; if (!t || A.view !== 'design') { toast('Open Table Design first (CREATE > Table Design).'); return; }
+  const f = t.fields[A.sel]; if (!f || !f.name.trim()) { toast('Select a row that has a field name.'); return; }
+  const was = f.pk; t.fields.forEach(x => x.pk = false); f.pk = !was; renderSim();
+}
+function saveFlow(after){
+  if (!A.table || A.defaultOpen) { toast('Open Table Design first (CREATE > Table Design).'); return; }
+  if (!A.table.saved) { DLG = { type:'save', value:A.table.name, after }; renderSim(); return; }
+  toast('Table saved.'); if (after) after();
+}
+function gotoView(v){
+  const t = A.table; A.vmenu = false;
+  if (!t) { renderSim(); return; }
+  if (v === A.view) { renderSim(); return; }
+  if (v === 'datasheet') {
+    if (!t.saved) { DLG = { type:'mustsave' }; renderSim(); return; }
+    A.view = 'datasheet'; A.tab = 'home'; A.ev.toDatasheet = true; A.visitedDS = true;
+  } else { A.view = 'design'; A.tab = 'design'; if (A.visitedDS) A.ev.backToDesign = true; }
+  renderSim();
+}
+function ribbonAction(id){
+  if (id === 'tabledesign') return openTableDesign();
+  if (id === 'pk') return togglePk();
+  if (id === 'save') return saveFlow(null);
+  if (id === 'delrows' || id === 'insrows') {
+    const t = A.table; if (!t || A.view !== 'design') { toast('Open Table Design first.'); return; }
+    if (id === 'delrows') { t.fields.splice(A.sel, 1); t.fields.push({ uid:A.uid++, name:'', type:'', pk:false }); }
+    else { t.fields.splice(A.sel, 0, { uid:A.uid++, name:'', type:'', pk:false }); t.fields.pop(); }
+    return renderSim();
+  }
+  toast('This button is not needed in this test.');
+}
+function commitCell(inp){
+  const t = A.table; if (!t) return 'ok';
+  const r = +inp.dataset.r, u = +inp.dataset.u; const f = t.fields.find(x => x.uid === u); let val = inp.value.trim();
+  if (val === '') { if (r < t.rows.length) t.rows[r].v[u] = ''; return 'ok'; }
+  if (f && (f.type === 'Number' || f.type === 'Currency')) {
+    if (!/^-?\d+(\.\d+)?$/.test(val)) { DLG = { type:'msg', text:"The value you entered isn't appropriate for the data type or field. Please enter a number." }; inp.value = r < t.rows.length ? (t.rows[r].v[u] == null ? '' : t.rows[r].v[u]) : ''; renderSim(); return 'invalid'; }
+    val = Math.round(Number(val)); inp.value = val;
+  }
+  let created = false;
+  if (r >= t.rows.length) { t.rows.push({ id:t.nextId++, v:{} }); created = true; }
+  t.rows[r].v[u] = val; return created ? 'created' : 'ok';
+}
+function focusCell(r, c){
+  for (let k = c; k < c + 8; k++) { const el = $(`.ds input[data-r="${r}"][data-c="${k}"]`); if (!el) return; if (!el.readOnly) { el.focus(); el.select(); return; } }
+}
+let PENDINGFOCUS = null;
+function propsInner(){
+  const t = A.table; const f = t && (t.fields[A.sel] || t.fields[0]); const pt = f && f.type ? (PROPS[f.type] || PROPS.Other) : [];
+  return `<div class="pl"><div class="pt"><span>General</span><span style="background:#e6e6e6">Lookup</span></div>${pt.length?`<table>${pt.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`:'<div style="color:#777;font-size:12px;padding:6px">Select a data type to see its field properties.</div>'}</div>
+   <div class="pr">The data type determines the kind of values that users can store in the field. Press F1 for help on data types.</div>`;
+}
+
+function bindSim(){
+  const root = $('#acc'); const wrap = $('#simwrap');
+  root.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (A.vmenu && !(el && (el.dataset.act === 'view-toggle' || el.dataset.act === 'view-pick'))) { A.vmenu = false; if (!el) { renderSim(); return; } }
+    if (!el) return;
+    const act = el.dataset.act;
+    switch (act) {
+      case 'open-access': A.ev.openedAccess = true; A.stage = 'new'; return renderSim();
+      case 'blank-tile': A.ev.blank = true; A.stage = 'blank'; return renderSim();
+      case 'create-db': { const v = ($('#dbname').value || '').trim(); A.dbInput = $('#dbname').value; if (!v) { DLG = { type:'msg', text:'Please type a file name for the database.' }; return renderSim(); } A.dbName = v; A.created = true; A.stage = 'main'; A.defaultOpen = true; A.tab = 'home'; return renderSim(); }
+      case 'tab': if (el.dataset.tab === 'file') return toast('The FILE menu is not needed in this test.'); A.tab = el.dataset.tab; return renderSim();
+      case 'rb': return ribbonAction(el.dataset.id);
+      case 'view-toggle': if (!A.table) return toast('Open Table Design first (CREATE > Table Design).'); A.vmenu = !A.vmenu; return renderSim();
+      case 'view-pick': return gotoView(el.dataset.v);
+      case 'qat-save': return saveFlow(null);
+      case 'sel-row': A.sel = +el.dataset.i; return renderSim();
+      case 'dlg-cancel': DLG = null; return renderSim();
+      case 'dlg-yes': DLG = { type:'save', value:A.table.name, after:'datasheet' }; return renderSim();
+      case 'dlg-save-ok': {
+        const v = ($('#sa-name').value || '').trim(); if (!v) { $('#sa-name').focus(); return; }
+        const after = DLG.after; A.table.name = v; A.table.saved = true; A.ev.saved = true; DLG = null;
+        if (after === 'datasheet') { A.view = 'datasheet'; A.tab = 'home'; A.ev.toDatasheet = true; A.visitedDS = true; }
+        renderSim(); return toast('Table saved.');
+      }
+    }
+  });
+  root.addEventListener('dblclick', e => { const el = e.target.closest('[data-act="open-table"]'); if (el && A.table && A.table.saved) { A.view = 'datasheet'; A.tab = 'home'; A.ev.toDatasheet = true; A.visitedDS = true; renderSim(); } });
+  root.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'dbname') { A.dbInput = t.value; return; }
+    if (t.classList.contains('fn')) {
+      const i = +t.dataset.i, f = A.table.fields[i]; f.name = t.value; A.sel = i;
+      if (t.value.trim() && !f.type) { f.type = 'Short Text'; const s = t.closest('tr').querySelector('select.ft'); if (s) s.value = 'Short Text'; }
+    }
+  });
+  root.addEventListener('change', e => {
+    const t = e.target;
+    if (t.classList.contains('ft')) { const i = +t.dataset.i; A.table.fields[i].type = t.value; A.sel = i; const p = $('#props'); if (p) p.innerHTML = propsInner(); return; }
+    if (t.closest && t.closest('table.ds') && !t.readOnly) {
+      if (!t.isConnected) return;
+      const res = commitCell(t);
+      if (res === 'created') { LASTFOCUS = PENDINGFOCUS; PENDINGFOCUS = null; renderSim(); }
+    }
+  });
+  root.addEventListener('pointerdown', e => { const t = e.target; PENDINGFOCUS = (t.closest && t.closest('table.ds') && t.tagName === 'INPUT' && !t.readOnly) ? { r:+t.dataset.r, c:+t.dataset.c } : null; }, true);
+  root.addEventListener('focusin', e => {
+    const t = e.target;
+    if ((t.classList.contains('fn') || t.classList.contains('ft')) && A.table) { const i = +t.dataset.i; if (A.sel !== i) { A.sel = i; $$('table.dg tr').forEach(tr => tr.classList.toggle('sel', +tr.dataset.i === i)); $$('table.dg td.rs').forEach(td => { const ii = +td.dataset.i; const f = A.table.fields[ii]; if (!f.pk) td.textContent = ii === i ? '▶' : ''; }); } }
+  });
+  root.addEventListener('keydown', e => {
+    const t = e.target;
+    if (t.closest && t.closest('table.ds') && (e.key === 'Enter' || e.key === 'Tab') && !t.readOnly) {
+      e.preventDefault(); const r = +t.dataset.r, c = +t.dataset.c; const ncols = $$(`.ds input[data-r="${r}"]`).length;
+      const nx = c + 1 < ncols ? { r, c:c + 1 } : { r:r + 1, c:0 };
+      const res = commitCell(t);
+      if (res === 'invalid') return;
+      if (res === 'created') { LASTFOCUS = nx; renderSim(); } else focusCell(nx.r, nx.c);
+      return;
+    }
+    if (t.id === 'sa-name' && e.key === 'Enter') { e.preventDefault(); $('#sa-ok').click(); }
+    if (t.id === 'dbname' && e.key === 'Enter') { e.preventDefault(); $('#create-btn').click(); }
+  });
+}
+
+/* ================== page flow ================== */
+function renderStart(){
+  app.innerHTML = `
+  <div class="panel">
+    <p style="margin:0">${fmt(TEST.intro)}</p><div class="ar">${fmt(TEST.introAr)}</div>
+    <label class="f">Your full name <span class="ar">اسمك بالكامل</span><input class="t" id="nm" autocomplete="name" placeholder="e.g. Omar Ahmed"></label>
+    <label class="f">Your class <span class="ar">فصلك</span><input class="t" id="cl" placeholder="e.g. Prep 1 / A"></label>
+    <div class="err" id="er"></div>
+    <button class="btn" id="go">Start the test &nbsp;•&nbsp; ابدأ الاختبار</button>
+    <p class="note">The practical part works best on a computer or tablet.<br><span dir="rtl" style="display:block;text-align:right">الجزء العملي بيشتغل أحسن على كمبيوتر أو تابلت.</span></p>
+    ${CONFIG.FORM_URL ? '' : '<div class="testmode">Test mode: results are not sent yet.</div>'}
+  </div>`;
+  $('#go').onclick = () => {
+    const n = $('#nm').value.trim(), c = $('#cl').value.trim();
+    if (n.length < 3) { $('#er').textContent = 'Please write your full name. / اكتب اسمك بالكامل.'; return; }
+    if (!c) { $('#er').textContent = 'Please write your class. / اكتب فصلك.'; return; }
+    student = { name:n, cls:c }; renderTest();
+  };
+}
+const PRACT_MAX = 12;
+function renderTest(){
+  $('#who').innerHTML = 'Student: <b>' + esc(student.name) + '</b> &nbsp;•&nbsp; ' + esc(student.cls);
+  window.scrollTo(0, 0); window.onbeforeunload = () => true;
+  let h = ''; const qmax = TEST.questions.length;
+  h += `<h2 class="part">Part A <small>Questions &nbsp;•&nbsp; أسئلة</small><span class="pts">${qmax} points</span></h2>`;
+  let lastSec = null;
+  TEST.questions.forEach((q, i) => {
+    if (q.sec && q.sec[0] !== lastSec) { lastSec = q.sec[0]; h += `<h3 class="sub">${esc(q.sec[0])} <small>${esc(q.sec[1])}</small></h3>`; }
+    const order = q.t === 'tf' ? [0, 1] : shuffle(q.o.map((_, k) => k));
+    const opts = q.t === 'tf' ? ['True  /  صح', 'False  /  خطأ'] : q.o;
+    h += `<fieldset class="q"><legend>${i + 1}. ${fmt(q.en)}</legend><div class="ar">${fmt(q.ar)}</div><div class="opts">` +
+      order.map(k => `<label class="opt"><input type="radio" name="q${i}" value="${k}"><span>${q.t === 'tf' ? esc(opts[k]) : fmt(opts[k])}</span></label>`).join('') + `</div></fieldset>`;
+  });
+  h += `<h2 class="part">Part B <small>Practical: Microsoft Access &nbsp;•&nbsp; عملي: أكسس</small><span class="pts">${PRACT_MAX} points</span></h2>
+    <p style="margin:6px 0 0">Do the three tasks inside the Access window below. Follow the steps in order.</p><div class="ar">نفّذ المهام الثلاث داخل نافذة أكسس اللي تحت، واتبع الخطوات بالترتيب.</div>
+    <div class="tasks">${TEST.tasks.map(t => `<div class="tk"><h4>${esc(t.en)}</h4><div class="ar" style="margin-top:0">${esc(t.ar)}</div><ol>${t.steps.map(s => `<li>${s[0]}<div class="ar">${s[1]}</div></li>`).join('')}</ol></div>`).join('')}</div>
+    <div class="rot">Tip: rotate your phone to landscape (or use a computer) so the Access window is bigger.<div class="ar">نصيحة: لف الموبايل بالعرض (أو استخدم كمبيوتر) عشان نافذة أكسس تبقى أكبر.</div></div>
+    <div class="simbar"><button class="btn ghost" id="restart" type="button" style="padding:8px 14px">Restart the Access window • ابدأ من جديد</button><span class="hint">Tip: use the Tab or Enter key to move between cells. / نصيحة: استخدم Tab أو Enter للانتقال بين الخلايا.</span></div>
+    <div class="simwrap" id="simwrap"><div id="toast"></div><div class="acc" id="acc"></div></div>`;
+  h += `<h2 class="part">Part C <small>Write your answer &nbsp;•&nbsp; أسئلة مقالية</small><span class="pts">checked by your teacher</span></h2>`;
+  TEST.essays.forEach((q, i) => { h += `<div class="q"><div style="font-weight:600">${i + 1}. ${fmt(q.en)}</div><div class="ar">${fmt(q.ar)}</div><textarea class="e" id="es${i}" rows="5" aria-label="Essay answer ${i + 1}"></textarea></div>`; });
+  h += `<div class="submitrow"><div class="err" id="er"></div><button class="btn" id="fin">Finish and see my score &nbsp;•&nbsp; أنهي الاختبار وشوف درجتي</button></div>`;
+  app.innerHTML = h;
+  A = freshState(); DLG = null; bindSim(); renderSim();
+  $('#restart').onclick = () => { if (confirm('Restart the Access window? Your work in Part B will be erased.\nتبدأ من جديد؟ شغلك في الجزء العملي هيتمسح.')) { A = freshState(); DLG = null; renderSim(); } };
+  $('#fin').onclick = finish;
+}
+
+/* ---- practical grading ---- */
+const EXP_FIELDS = [['id','AutoNumber'],['name','Short Text'],['arabic grade','Number'],['english grade','Number'],['computer grade','Number']];
+const EXP_ROWS = [['amr',19,18,19],['yassmin',20,17,16],['ramy',15,19,14],['samar',17,18,16]];
+function tableRows(){
+  const t = A.table; if (!t) return [];
+  const uid = {}; t.fields.forEach(x => { if (x.name.trim()) uid[norm(x.name)] = x.uid; });
+  const g = (r, n) => uid[n] === undefined ? undefined : r.v[uid[n]];
+  return t.rows.map(r => [norm(g(r, 'name')), Number(g(r, 'arabic grade')), Number(g(r, 'english grade')), Number(g(r, 'computer grade'))]);
+}
+function rowOk(exp, rows){ return rows.some(r => r[0] === exp[0] && r[1] === exp[1] && r[2] === exp[2] && r[3] === exp[3]); }
+function gradePractical(){
+  const t = A.table, ev = A.ev; const named = t ? t.fields.filter(f => f.name.trim()) : [];
+  const nm = named.map(f => norm(f.name));
+  const missing = EXP_FIELDS.filter(([n]) => !nm.includes(n)).map(([n]) => n);
+  const extra = nm.filter(n => !EXP_FIELDS.some(([e]) => e === n));
+  const typeBad = EXP_FIELDS.map(([n, ty]) => { const f = named.find(x => norm(x.name) === n); return f && f.type !== ty ? `${f.name}: expected ${ty}, found ${f.type || 'none'}` : null; }).filter(Boolean);
+  const pkField = t ? t.fields.find(f => f.pk) : null;
+  const rows = tableRows();
+  const r1 = [
+    { en:'You opened the Access program.', ar:'فتحت برنامج Access.', ok: ev.openedAccess },
+    { en:'You selected Blank database.', ar:'اخترت Blank database.', ok: ev.blank },
+    { en:'You created the database named `Students Results`.', ar:'أنشأت قاعدة البيانات باسم `Students Results`.', ok: A.created && norm(A.dbName) === 'students results', hint: A.created ? 'Database name: ' + A.dbName : 'The database was not created.' }
+  ];
+  const r2 = [
+    { en:'You opened Table Design (CREATE > Table Design).', ar:'فتحت Table Design (CREATE ثم Table Design).', ok: ev.tableDesign },
+    { en:'The field names are correct: ID, Name, Arabic Grade, English Grade, Computer Grade.', ar:'أسماء الحقول صحيحة: ID و Name و Arabic Grade و English Grade و Computer Grade.', ok: !!t && !missing.length && !extra.length, hint: !t ? 'No table was designed.' : (missing.length ? 'Missing: ' + missing.join(', ') : '') + (extra.length ? (missing.length ? ' | ' : '') + 'Extra: ' + extra.join(', ') : '') },
+    { en:'The data types are correct: ID = AutoNumber, Name = Short Text, the grades = Number.', ar:'أنواع البيانات صحيحة: ID = AutoNumber و Name = Short Text والدرجات = Number.', ok: !!t && !missing.length && !typeBad.length, hint: typeBad.join(' | ') },
+    { en:'The `ID` field is the primary key.', ar:'حقل `ID` هو المفتاح الأساسي.', ok: !!pkField && norm(pkField.name) === 'id', hint: t ? 'Primary key on: ' + (pkField ? pkField.name : 'none') : '' },
+    { en:'The table is saved with the name `Students Grades`.', ar:'الجدول محفوظ باسم `Students Grades`.', ok: !!t && t.saved && norm(t.name) === 'students grades', hint: t ? 'Table name: ' + t.name + (t.saved ? '' : ' (not saved)') : '' }
+  ];
+  const first2 = rowOk(EXP_ROWS[0], rows) && rowOk(EXP_ROWS[1], rows);
+  const all4 = EXP_ROWS.every(x => rowOk(x, rows));
+  const wrongRows = EXP_ROWS.filter(x => !rowOk(x, rows)).map(x => x[0]);
+  const r3 = [
+    { en:'You switched to Datasheet View (View > Datasheet View).', ar:'انتقلت لعرض Datasheet View (View ثم Datasheet View).', ok: ev.toDatasheet },
+    { en:'The data of the first two students (Amr, Yassmin) is entered correctly.', ar:'بيانات أول طالبين (Amr و Yassmin) مدخلة بشكل صحيح.', ok: first2, hint: first2 ? '' : 'Check: ' + wrongRows.slice(0, 2).join(', ') },
+    { en:'The data of all four students is entered correctly.', ar:'بيانات الطلاب الأربعة كلها مدخلة بشكل صحيح.', ok: all4, hint: all4 ? '' : 'Not correct or missing: ' + wrongRows.join(', ') },
+    { en:'You returned to Design View (View > Design View).', ar:'رجعت لعرض Design View (View ثم Design View).', ok: ev.backToDesign }
+  ];
+  return [r1, r2, r3];
+}
+function practicalReport(){
+  const t = A.table; const L = [];
+  L.push('Database: ' + (A.created ? A.dbName : '(not created)'));
+  L.push('Opened Access: ' + A.ev.openedAccess + ' | Blank database: ' + A.ev.blank + ' | Table Design: ' + A.ev.tableDesign + ' | Datasheet: ' + A.ev.toDatasheet + ' | Back to Design: ' + A.ev.backToDesign);
+  if (t) { L.push('Table: ' + t.name + ' (saved: ' + t.saved + ')'); L.push('Fields: ' + t.fields.filter(f => f.name.trim()).map(f => f.name + ' [' + f.type + (f.pk ? ', PK' : '') + ']').join(', ')); }
+  else L.push('Table: (none)');
+  const rows = t ? t.rows.map(r => t.fields.filter(f => f.name.trim()).map(f => f.type === 'AutoNumber' ? r.id : (r.v[f.uid] == null ? '' : r.v[f.uid])).join(' | ')) : [];
+  return { report: L.join('\n'), data: rows.length ? rows.join('\n') : '(no data)' };
+}
+
+async function finish(){
+  const unanswered = TEST.questions.filter((_, i) => !document.querySelector(`input[name="q${i}"]:checked`)).length;
+  if (unanswered && !confirm(`You left ${unanswered} question(s) in Part A unanswered. Finish anyway?\nفيه ${unanswered} سؤال من غير إجابة. تنهي الاختبار؟`)) return;
+  $('#fin').disabled = true;
+  const qres = TEST.questions.map((q, i) => { const c = document.querySelector(`input[name="q${i}"]:checked`); return { q, ok: !!c && Number(c.value) === q.a }; });
+  const tres = gradePractical(); const rep = practicalReport();
+  const essays = TEST.essays.map((_, i) => $('#es' + i).value.trim());
+  const a = qres.filter(r => r.ok).length, amax = qres.length;
+  const bs = tres.map(r => r.filter(x => x.ok).length), bmax = tres.map(r => r.length);
+  const total = a + bs.reduce((x, y) => x + y, 0), max = amax + bmax.reduce((x, y) => x + y, 0);
+  window.onbeforeunload = null;
+  showResult({ qres, tres, a, amax, bs, bmax, total, max, rep, essays });
+}
+function showResult(R){
+  const pct = Math.round(R.total / R.max * 100);
+  const msg = pct >= 90 ? ['Excellent work!','ممتاز، شغل رائع!'] : pct >= 70 ? ['Good job!','أحسنت!'] : pct >= 50 ? ['Not bad. Review the lesson and practice the Access steps again.','مقبول. راجع الدرس وتدرب على خطوات أكسس تاني.'] : ['Please review the lesson with your teacher.','راجع الدرس مع مدرسك.'];
+  const scoreText = `[${TEST.short}] ${R.total}/${R.max} | A ${R.a}/${R.amax}` + R.bs.map((v, i) => ` | T${i + 1} ${v}/${R.bmax[i]}`).join('');
+  let h = `<div class="panel res"><div class="score"><div class="big">${R.total}<small> / ${R.max}</small></div><div><span class="badge">${pct}%</span><div style="font-weight:700;margin-top:8px">${esc(msg[0])}</div><div class="ar">${msg[1]}</div></div></div>
+  <div id="status"></div>
+  <h3>Part A: ${R.a} / ${R.amax}</h3><ul>${R.qres.map((r, i) => `<li><span class="m ${r.ok ? 'y' : 'n'}">${r.ok ? '✓' : '✗'}</span><span>${i + 1}. ${fmt(r.q.en)}</span></li>`).join('')}</ul>`;
+  R.tres.forEach((res, i) => {
+    h += `<h3>${esc(TEST.tasks[i].en)}: ${R.bs[i]} / ${R.bmax[i]}</h3><ul>${res.map(x => `<li><span class="m ${x.ok ? 'y' : 'n'}">${x.ok ? '✓' : '✗'}</span><span>${fmt(x.en)}<div class="ar">${fmt(x.ar)}</div>${(!x.ok && x.hint) ? `<div class="hint2">${esc(x.hint)}</div>` : ''}</span></li>`).join('')}</ul>`;
+  });
+  h += `<h3>Part C</h3><p class="note" style="margin-top:0">Your essay answers were sent to your teacher for marking.<br><span dir="rtl" style="display:block;text-align:right">إجاباتك المقالية اتبعتت لمدرسك عشان يصححها.</span></p><div id="extra"></div></div>`;
+  app.innerHTML = h; window.scrollTo(0, 0); send(R, scoreText);
+}
+async function send(R, scoreText){
+  const st = $('#status'), extra = $('#extra'); const summary = `${student.name} (${student.cls}) - ${scoreText}`;
+  if (CONFIG.WHATSAPP) extra.innerHTML = `<p><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(summary)}">Send my score on WhatsApp</a></p>`;
+  if (!CONFIG.FORM_URL) { st.innerHTML = '<div class="status wait">Test mode: the result was not sent because the Google Form is not connected yet.</div>'; return; }
+  const E = CONFIG.ENTRIES, body = new URLSearchParams();
+  body.set(E.name, student.name); body.set(E.cls, student.cls); body.set(E.score, scoreText);
+  body.set(E.code1, '# ===== Access practical report =====\n' + R.rep.report);
+  body.set(E.code2, '# ===== Table data (ID | Name | Arabic | English | Computer) =====\n' + R.rep.data);
+  body.set(E.essay, R.essays.map((t, i) => `Q${i + 1}: ${t || '(no answer)'}`).join('\n\n'));
+  const attempt = async () => {
+    st.innerHTML = '<div class="status wait">Sending your result to your teacher… / بيتم إرسال نتيجتك للمدرس…</div>';
+    try { await fetch(CONFIG.FORM_URL, { method:'POST', mode:'no-cors', body });
+      st.innerHTML = '<div class="status ok">Your result was sent to your teacher ✓<br><span dir="rtl" style="display:block;text-align:right">تم إرسال نتيجتك للمدرس ✓</span></div>';
+    } catch (e) { st.innerHTML = '<div class="status bad">Could not send. Check your internet and try again. / تعذر الإرسال. تأكد من الإنترنت وحاول تاني.<br><button class="btn" id="retry">Try again</button></div>'; $('#retry').onclick = attempt; }
+  };
+  attempt();
+}
+renderStart();
+</script>
+</body>
+</html>
