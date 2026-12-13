@@ -66,7 +66,7 @@ img,svg{display:block}
 /* ===== student card ===== */
 .stu{padding:14px}
 .stu .tot{display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:11px;font-weight:900;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-.brk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.brk{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:14px}
 .brk div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px;padding:6px 8px;text-align:center}
 .brk div.hi{background:#ecfdf5;border-color:#a7f3d0}
 .brk span{display:block;font-size:10px;font-weight:800;color:#475569;line-height:1.35}
@@ -89,6 +89,37 @@ img,svg{display:block}
 /* ===== questions ===== */
 .q{padding:14px 0;border-bottom:1px solid #f1f5f9;scroll-margin-top:120px}
 #parts .card{scroll-margin-top:120px}
+.termwrap{margin-top:9px}
+.term{width:100%;border:2px solid #e2e8f0;border-radius:13px;padding:12px;font:inherit;font-size:13px;font-weight:800;color:#0f172a;background:#fff;line-height:1.5}
+.term::placeholder{color:#94a3b8;font-weight:600}
+.term:focus{outline:0;border-color:#059669;box-shadow:0 0 0 4px #d1fae5}
+
+/* submit confirmation */
+.cf{position:fixed;inset:0;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;z-index:120;padding:16px}
+.cf-box{background:#fff;border-radius:20px;padding:18px 16px;max-width:420px;width:100%;box-shadow:0 30px 60px -20px rgba(0,0,0,.65);direction:rtl;text-align:right}
+.cf-box h3{margin:0 0 8px;font-size:16px;font-weight:900;color:#0f172a}
+.cf-lead{margin:0 0 10px;font-size:12.5px;font-weight:800;color:#047857;line-height:1.6}
+.cf-box ul{margin:0 0 10px;padding-inline-start:18px;display:grid;gap:6px}
+.cf-box li{font-size:12px;font-weight:700;color:#334155;line-height:1.65}
+.cf-note{margin:0 0 14px;font-size:11.5px;font-weight:700;color:#64748b;line-height:1.6}
+.cf-act{display:grid;gap:8px}
+.cf-act button{border:0;border-radius:14px;padding:13px;font:inherit;font-size:13.5px;font-weight:900;cursor:pointer}
+#cf-go{background:linear-gradient(180deg,#059669,#047857);color:#fff}
+#cf-back{background:#f1f5f9;color:#0f172a;border:1.5px solid #cbd5e1}
+
+.acc table.qbe-grid tr.critrow td{height:34px}
+.acc table.qbe-grid td.ccell .qin{height:30px;border:1px solid #d9d9d9;background:#fff;border-radius:2px;padding:0 5px}
+.acc table.qbe-grid td.ccell .qin:focus{border-color:#e0a030;outline:2px solid #e0a030;outline-offset:-2px}
+
+/* reset row under each Access window */
+.resetrow{display:flex;margin-top:8px}
+.resetbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid #cbd5e1;color:#334155;border-radius:12px;padding:8px 14px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.resetbtn:hover{border-color:#94a3b8;background:#f8fafc}
+.resetbtn svg{width:14px;height:14px;flex:none}
+.resetbtn .en{font-size:10px;color:#64748b;font-weight:700}
+.acc table.qbe-grid td.ccell{padding:0 2px;cursor:text}
+.acc table.qbe-grid td.ccell .qin{height:25px}
+
 .q:last-child{border-bottom:0;padding-bottom:4px}
 .q-h{display:flex;gap:9px;align-items:flex-start}
 .qn{background:#0f172a;color:#34d399;font-size:10.5px;font-weight:900;padding:4px 8px;border-radius:9px;flex:none;margin-top:2px}
@@ -379,12 +410,13 @@ footer b{color:#34d399}
         <h2>بيانات الطالب</h2>
         <div class="ar">مطلوبة لتسجيل الدرجة في الشيت</div>
       </div>
-      <span class="marks num"><span id="hdr-max">27</span> درجة</span>
+      <span class="marks num"><span id="hdr-max">30</span> درجة</span>
     </div>
     <div class="stu">
       <div class="brk">
         <div><span>صح وخطأ</span><b class="num" id="hdr-p1">6</b></div>
         <div><span>اختر الإجابة</span><b class="num" id="hdr-p2">5</b></div>
+        <div><span>مصطلح علمي</span><b class="num" id="hdr-p2b">3</b></div>
         <div class="hi"><span>عملي داخل Access</span><b class="num" id="hdr-p3">16</b></div>
       </div>
       <div class="fields">
@@ -442,12 +474,13 @@ footer b{color:#34d399}
 
       <div class="scorebox">
         <div class="l">Total Score</div>
-        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">27</span></small></div>
+        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">30</span></small></div>
         <div class="pc">النسبة <span class="num" id="res-pct" dir="ltr">0%</span></div>
         <div class="parts">
           <div><span>صح وخطأ</span><b class="num" id="res-p1">0 / 6</b></div>
           <div><span>اختر الإجابة</span><b class="num" id="res-p2">0 / 5</b></div>
-          <div><span>عملي داخل Access</span><b class="num" id="res-p3">0 / 15</b></div>
+          <div><span>مصطلح علمي</span><b class="num" id="res-p2b">0 / 3</b></div>
+          <div><span>عملي داخل Access</span><b class="num" id="res-p3">0 / 16</b></div>
         </div>
       </div>
 
@@ -491,7 +524,7 @@ footer b{color:#34d399}
    ========================================================================== */
 const EXAM = {
   short: 'Ict1 Prep - Access L9',
-  total: 27,
+  total: 30,
   form: {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSdr38WNd_Uv5zQWXFW4W-_ttNLF8lDnBr-3pMaWzdq-OSAdTg/formResponse',
     name:  'entry.151874635',
@@ -503,9 +536,11 @@ const EXAM = {
       ar:'ضع علامة (✓) أمام العبارة الصحيحة وعلامة (✗) أمام العبارة الخاطئة', marks:6 },
     { id:'p2', no:'2', title:'اختر الإجابة الصحيحة', en:'Multiple Choice',
       ar:'اختر الإجابة الصحيحة مما يلي', marks:5 },
-    { id:'p3', no:'3', title:'التطبيقات العملية داخل Access', en:'Practical Tasks',
+    { id:'p2b', no:'3', title:'مصطلح علمي', en:'Write the scientific term',
+      ar:'اكتب المصطلح العلمي المناسب لكل تعريف', marks:3 },
+    { id:'p3', no:'4', title:'التطبيقات العملية داخل Access', en:'Practical Tasks',
       ar:'نفّذ المهام داخل نوافذ مايكروسوفت أكسس التجريبية', marks:16, deep:true },
-    { id:'p4', no:'4', title:'أسئلة مقالية', en:'Essay (marked by your teacher)',
+    { id:'p4', no:'5', title:'أسئلة مقالية', en:'Essay (marked by your teacher)',
       ar:'اكتب إجابتك، وتُصحَّح يدوياً ولا تدخل في الدرجة الإلكترونية', marks:0 }
   ]
 };
@@ -618,6 +653,21 @@ const QUESTIONS = [
     answerText:'Run in the Results group / Run في مجموعة Results' },
 
   /* ---------- الجزء الرابع: مقالي (يُصحح يدوياً) ---------- */
+  { id:'q15', part:'p2b', kind:'term', marks:1, answer:'form',
+    en:'A database object used to enter, edit or display the data of one record at a time.',
+    ar:'كائن في قاعدة البيانات يُستخدم لإدخال أو تعديل أو عرض بيانات سجل واحد في المرة.',
+    answerText:'Form / النموذج' },
+
+  { id:'q16', part:'p2b', kind:'term', marks:1, answer:'query',
+    en:'A database object used to ask a question about the data and show only the records that match a condition.',
+    ar:'كائن في قاعدة البيانات يُستخدم لسؤال البيانات وعرض السجلات التي تحقق شرطًا معينًا فقط.',
+    answerText:'Query / الاستعلام' },
+
+  { id:'q17', part:'p2b', kind:'term', marks:1, answer:'criteria',
+    en:'The condition written in a query to choose which records appear in the result.',
+    ar:'الشرط الذي يُكتب في الاستعلام لتحديد السجلات التي تظهر في النتيجة.',
+    answerText:'Criteria / المعيار' },
+
   { id:'q12', part:'p4', kind:'essay', marks:0,
     en:'What is a form? Mention two things the user can do with it.',
     ar:'ما هو النموذج (Form)؟ واذكر شيئين يمكن للمستخدم عمله من خلاله.' },
@@ -699,19 +749,19 @@ const TASKS = [
     ] },
 
   { id:'t4', part:'p3', kind:'task', sim:'querygrid', marks:2,
-    en:'Write a condition (criteria) so that only the record of the student "Yasmine" appears, then run the query.',
-    ar:'اكتب معياراً (Criteria) بحيث يظهر سجل الطالبة Yasmine فقط، ثم نفّذ الاستعلام.',
+    en:'Write a condition (criteria) so that only the record of the student Yasmine appears, then run the query. You can write the name in English (Yasmine) or Arabic (ياسمين).',
+    ar:'اكتب معياراً (Criteria) بحيث يظهر سجل الطالبة ياسمين فقط، ثم نفّذ الاستعلام. الاسم مقبول بالإنجليزي Yasmine أو بالعربي ياسمين.',
     q:{ start:'design', preset:['Student Name','Arabic grade','English grade','ICT grade'],
         crit:{ field:'Student Name', value:'Yasmine' } },
     steps:[
       { key:'crit', marks:1,
-        en:'Write the criterion "Yasmine" in the Criteria row under "Student Name".',
-        ar:'اكتب المعيار Yasmine في صف Criteria أسفل الحقل Student Name.',
-        hint:'اضغط خلية Criteria تحت عمود Student Name واكتب Yasmine.' },
+        en:'Write the criterion "Yasmine" (or ياسمين) in the Criteria row under "Student Name".',
+        ar:'اكتب المعيار Yasmine أو ياسمين في صف Criteria أسفل الحقل Student Name.',
+        hint:'اضغط خلية Criteria تحت عمود Student Name واكتب Yasmine أو ياسمين، الاتنين مقبولين.' },
       { key:'run', marks:1,
         en:'Click Run: only the record of Yasmine appears.',
-        ar:'اضغط Run: يظهر سجل Yasmine فقط.',
-        hint:'النتيجة لازم تكون سجل واحد بس، اسمه Yasmine.' }
+        ar:'اضغط Run: يظهر سجل ياسمين فقط.',
+        hint:'النتيجة لازم تكون سجل واحد بس، اسمه ياسمين.' }
     ] },
 
   { id:'t5', part:'p3', kind:'task', sim:'navform', marks:4,
@@ -791,6 +841,31 @@ function taskMistake(t, msg) {
   if (s.mistakes.indexOf(msg) < 0) s.mistakes.push(msg);
 }
 
+/* ---------- تطبيع قيمة المعيار: Yasmine أو ياسمين، مع أو بدون علامات تنصيص ---------- */
+const CRIT_ALIAS = { 'yasmine':'yasmine', 'ياسمين':'yasmine', 'yasmeen':'yasmine', 'yasmin':'yasmine' };
+function critNorm(v) {
+  let x = String(v == null ? '' : v);
+  x = x.replace(/[\u0640\u064B-\u0652]/g, '');
+  x = x.replace(/[\u0622\u0623\u0625]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647');
+  x = x.replace(/[\u0660-\u0669]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x0660 + 48); });
+  x = x.replace(/[\u06F0-\u06F9]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0x06F0 + 48); });
+  x = x.replace(/["'«»\u201C\u201D\u2018\u2019`]/g, '');
+  x = x.replace(/\s+/g, ' ').trim().toLowerCase();
+  return x;
+}
+function critKey(v) { const n = critNorm(v); return CRIT_ALIAS[n] || n; }
+const TERM_ALIAS = {
+  'form':'form', 'النموذج':'form', 'نموذج':'form', 'forms':'form',
+  'query':'query', 'الاستعلام':'query', 'استعلام':'query', 'queries':'query',
+  'criteria':'criteria', 'criterion':'criteria', 'المعيار':'criteria', 'معيار':'criteria',
+  'الشرط':'criteria', 'شرط':'criteria', 'الشروط':'criteria'
+};
+function termKey(v) { const n = critNorm(v); return TERM_ALIAS[n] || n; }
+
+function escAttr(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 /* ---------- قطع واجهة Access (نفس شكل صفحة prep1-tests) ---------- */
 const ARROW = {
   first:'<svg viewBox="0 0 16 16"><path d="M4 3v10M13 3.5L6.5 8 13 12.5z"/></svg>',
@@ -832,7 +907,10 @@ function tWin(t, o, inner){
     '<div class="body">' + (o.nav ? '<div class="nav">' + o.nav + '</div>' : '') +
       '<div class="doc"><div class="dtabs">' + (o.dtab || '') + '</div><div class="dbody">' + inner + '</div></div></div>' +
     '<div class="status"><span>' + o.status + '</span><span>' + (o.right || '') + '</span></div>' +
-    (o.overlay || '') + '</div></div>';
+    (o.overlay || '') + '</div></div>' +
+    '<div class="resetrow"><button type="button" class="resetbtn" data-reset="' + t.id + '">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>' +
+      'إعادة المحاولة <span class="en">Reset this window</span></button></div>';
 }
 function navPane(items){
   return '<div class="nh">All Access Objects ▾</div><div class="ns">Search...</div><div class="ng">Tables</div>' +
@@ -873,7 +951,7 @@ function gridPane(t){
       table: '<td>' + (f ? 'Students Grades' : '') + '</td>',
       sort: '<td></td>',
       show: '<td class="scell">' + (f ? '<span class="chk' + (s.show[i] ? ' on' : '') + '" data-act="show" data-col="' + i + '"></span>' : '') + '</td>',
-      crit: '<td>' + (f ? '<input class="qin" data-col="' + i + '" value="' + (s.crit[i] || '') + '" autocomplete="off" spellcheck="false">' : '') + '</td>'
+      crit: '<td class="ccell"' + (f ? ' data-act="critcell" data-col="' + i + '"' : '') + '>' + (f ? '<input class="qin" data-col="' + i + '" value="' + escAttr(s.crit[i] || '') + '" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">' : '') + '</td>'
     };
   });
   return '<div class="qbe"><div class="qbe-top">' + fieldList() + '</div>' +
@@ -882,7 +960,7 @@ function gridPane(t){
       '<tr><td>Table:</td>' + cells.map(c => c.table).join('') + '</tr>' +
       '<tr><td>Sort:</td>' + cells.map(c => c.sort).join('') + '</tr>' +
       '<tr><td>Show:</td>' + cells.map(c => c.show).join('') + '</tr>' +
-      '<tr><td>Criteria:</td>' + cells.map(c => c.crit).join('') + '</tr>' +
+      '<tr class="critrow"><td>Criteria:</td>' + cells.map(c => c.crit).join('') + '</tr>' +
       '<tr><td>or:</td>' + cells.map(() => '<td></td>').join('') + '</tr>' +
     '</tbody></table></div>';
 }
@@ -894,9 +972,9 @@ function runResult(t) {
   const cols = [];
   s.fields.forEach((f, i) => { if (f && s.show[i]) cols.push({ f: f, i: i }); });
   const rows = T_STUDENTS.rows.filter(r => s.fields.every((f, i) => {
-    const c = (s.crit[i] || '').trim().toLowerCase();
+    const c = critKey(s.crit[i]);
     if (!f || !c) return true;
-    return String(valOf(f, r)).toLowerCase() === c;
+    return critKey(valOf(f, r)) === c;
   }));
   return { cols: cols, rows: rows };
 }
@@ -1002,9 +1080,22 @@ function updateTaskUI(t) {
 }
 function paintTask(t) {
   const host = document.getElementById('task-' + t.id);
+  const act = document.activeElement;
+  const wasQin = !!(act && act.classList && act.classList.contains('qin') && host && host.contains(act));
+  const fCol = wasQin ? act.getAttribute('data-col') : null;
+  const fVal = wasQin ? act.value : '';
+  const fCaret = wasQin ? act.selectionStart : null;
   if (host) host.innerHTML = taskWindow(t);
   fitSim(t.id);
   updateTaskUI(t);
+  if (wasQin && fCol !== null && host) {
+    const inp = host.querySelector('.qin[data-col="' + fCol + '"]');
+    if (inp) {
+      if (fVal !== inp.value) inp.value = fVal;
+      try { inp.focus(); } catch (e) {}
+      try { if (fCaret !== null) inp.setSelectionRange(fCaret, fCaret); } catch (e) {}
+    }
+  }
 }
 
 /* ---------- تنفيذ الاستعلام ---------- */
@@ -1022,7 +1113,7 @@ function checkRun(t) {
   }
   if (q.crit) {
     const i = s.fields.indexOf(q.crit.field);
-    if (i < 0 || (s.crit[i] || '').trim().toLowerCase() !== q.crit.value.toLowerCase())
+    if (i < 0 || critKey(s.crit[i]) !== critKey(q.crit.value))
       return { ok: false, msg: 'لسه ما كتبتش المعيار ' + q.crit.value + ' تحت ' + q.crit.field + '.' };
   }
   return { ok: true };
@@ -1139,6 +1230,12 @@ function onTaskAct(t, act, el) {
     paintTask(t); sfx('click'); return;
   }
 
+  if (act === 'critcell') {
+    const inp = el.querySelector('.qin');
+    if (inp) { try { inp.focus(); } catch (e) {} }
+    return;
+  }
+
   if (act === 'back') { s.ran = false; paintTask(t); sfx('click'); return; }
 }
 
@@ -1180,6 +1277,7 @@ document.addEventListener('drop', function (e) {
 const ITEMS = [].concat(
   QUESTIONS.filter(q => q.part === 'p1'),
   QUESTIONS.filter(q => q.part === 'p2'),
+  QUESTIONS.filter(q => q.part === 'p2b'),
   TASKS,
   QUESTIONS.filter(q => q.part === 'p4')
 );
@@ -1246,6 +1344,9 @@ function mcqHtml(q) {
     '</button>'
   ).join('') + '</div>';
 }
+function termHtml(q) {
+  return '<div class="termwrap"><input type="text" class="term" id="tm-' + q.id + '" data-q="' + q.id + '" placeholder="اكتب المصطلح هنا / Write the term" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>';
+}
 function essayHtml(q) {
   return '<textarea class="essay" id="es-' + q.id + '" placeholder="اكتب إجابتك هنا… / Write your answer"></textarea>';
 }
@@ -1261,7 +1362,7 @@ function renderItem(it) {
       '<div class="q-sim"><div id="task-' + it.id + '"></div></div>' +
     '</div>';
   }
-  const body = it.kind === 'tf' ? tfHtml(it) : it.kind === 'mcq' ? mcqHtml(it) : essayHtml(it);
+  const body = it.kind === 'tf' ? tfHtml(it) : it.kind === 'mcq' ? mcqHtml(it) : it.kind === 'term' ? termHtml(it) : essayHtml(it);
   return '<div class="q" id="w-' + it.id + '" data-q="' + it.id + '">' +
     '<div class="q-h">' + head + '<div class="q-t">' +
       '<p class="q-en">' + it.en + '</p>' +
@@ -1288,7 +1389,7 @@ function renderExam() {
     '</section>';
   }).join('');
   document.getElementById('parts').innerHTML = html;
-  document.getElementById('prog-total').textContent = ITEMS.length;
+  document.getElementById('prog-total').textContent = progressUnits().total;
   TASKS.forEach(paintTask);
   updateProgress();
 }
@@ -1312,15 +1413,33 @@ function answerTF(id, el, val) {
   Array.prototype.forEach.call(w.querySelectorAll('.tf button'), x => x.classList.remove('on'));
   el.classList.add('on'); markAnswered(id); updateProgress();
 }
-function updateProgress() {
-  let done = 0;
+function progressUnits() {
+  let done = 0, total = 0;
   QUESTIONS.forEach(q => {
+    total++;
     if (q.kind === 'essay') { if ((state.essays[q.id] || '').trim()) done++; }
     else if (state.answers[q.id] !== undefined) done++;
   });
-  TASKS.forEach(t => { if (taskComplete(t)) done++; });
-  document.getElementById('prog-done').textContent = done;
-  document.getElementById('prog-bar').style.width = Math.round(done / ITEMS.length * 100) + '%';
+  TASKS.forEach(t => {
+    const s = TSTATE[t.id];
+    t.steps.forEach(st => { total++; if (s.done[st.key]) done++; });
+  });
+  return { done: done, total: total };
+}
+function updateProgress() {
+  const u = progressUnits();
+  document.getElementById('prog-done').textContent = u.done;
+  const tot = document.getElementById('prog-total');
+  if (tot) tot.textContent = u.total;
+  document.getElementById('prog-bar').style.width = Math.round(u.done / u.total * 100) + '%';
+}
+function resetTask(id) {
+  const t = TASKS.filter(x => x.id === id)[0];
+  if (!t) return;
+  initTaskState(t);
+  paintTask(t);
+  try { sfx('click'); } catch (e) {}
+  toast('تمت إعادة النافذة للبداية', 'المهمة رجعت من أول خطوة، ودرجتها اتصفّرت');
 }
 
 /* ==========================================================================
@@ -1391,20 +1510,57 @@ function submitExam() {
     return;
   }
 
-  const missQ = QUESTIONS.filter(q => q.kind !== 'essay' && state.answers[q.id] === undefined)[0];
-  if (missQ) return jumpTo(missQ, 'فيه سؤال من غير إجابة');
+  const rep = incompleteReport();
 
-  const missT = TASKS.filter(t => !taskComplete(t))[0];
-  if (missT) return jumpTo(missT, 'فيه مهمة عملية لسه ما اكتملتش');
+  if (rep.theory.length) {
+    try { sfx('error'); } catch (e) {}
+    return jumpTo(rep.theory[0], 'فيه سؤال نظري لسه ما اتجاوبش');
+  }
 
-  const emptyEssay = QUESTIONS.filter(q => q.kind === 'essay' && !(state.essays[q.id] || '').trim())[0];
-  if (emptyEssay && !essayWarned) {
-    essayWarned = true; sfx('error');
-    jumpTo(emptyEssay, 'فيه سؤال مقالي فاضي (لو عايز تسلم اضغط تسليم تاني)');
+  if ((rep.tasks.length || rep.essays.length) && !state.confirmed) {
+    if (rep.tasks.length) { try { sfx('error'); } catch (e) {} toast('فيه مهمة عملية لسه ما اتحلتش', 'هتاخد درجة الخطوات اللي عملتها بس'); }
+    showConfirm(rep, name, cls);
     return;
   }
 
   finishExam(name, cls);
+}
+
+function incompleteReport() {
+  const theory = QUESTIONS.filter(q => q.kind !== 'essay' && state.answers[q.id] === undefined);
+  const essays = QUESTIONS.filter(q => q.kind === 'essay' && !(state.essays[q.id] || '').trim());
+  const tasks = TASKS.filter(t => !taskComplete(t)).map(t => {
+    const s = TSTATE[t.id];
+    const done = t.steps.filter(st => s.done[st.key]).length;
+    return { t: t, done: done, total: t.steps.length, marks: taskScore(t), max: t.marks };
+  });
+  return { theory: theory, essays: essays, tasks: tasks };
+}
+
+function hideConfirm() { const el = document.getElementById('cf'); if (el) el.parentNode.removeChild(el); }
+function showConfirm(rep, name, cls) {
+  hideConfirm();
+  const items = rep.tasks.map(function (x) {
+    return '<li><b>س' + x.t.no + ' — عملي:</b> عملت ' + x.done + ' من ' + x.total + ' خطوات، وهتاخد ' + x.marks + ' من ' + x.max + ' درجات.</li>';
+  });
+  if (rep.essays.length) {
+    items.push('<li><b>أسئلة مقالية فاضية:</b> ' + rep.essays.length + ' أسئلة، وبتتصحح يدوياً عند المدرس.</li>');
+  }
+  const box = document.createElement('div');
+  box.className = 'cf';
+  box.id = 'cf';
+  box.innerHTML = '<div class="cf-box" role="dialog" aria-modal="true" aria-label="قبل التسليم">' +
+    '<h3>قبل ما تسلّم</h3>' +
+    '<p class="cf-lead">الأسئلة النظرية كاملة ✓، بس لسه فيه حاجات ناقصة:</p>' +
+    '<ul>' + items.join('') + '</ul>' +
+    '<p class="cf-note">لو سلّمت دلوقتي، الدرجة بتتحسب من الإجابات والخطوات اللي عملتها.</p>' +
+    '<div class="cf-act">' +
+      '<button type="button" id="cf-go">سلّم على أي حال</button>' +
+      '<button type="button" id="cf-back">رجوع أكمل</button>' +
+    '</div></div>';
+  document.body.appendChild(box);
+  state.pending = { name: name, cls: cls };
+  try { box.scrollIntoView({ block: 'center' }); } catch (e) {}
 }
 function jumpTo(item, msg) {
   const w = document.getElementById('w-' + item.id);
@@ -1418,13 +1574,15 @@ function jumpTo(item, msg) {
   toast(msg, left ? 'الباقي: ' + left + ' عنصر' : '', true);
 }
 function finishExam(name, cls) {
-  const byPart = { p1: 0, p2: 0, p3: 0 };
+  const byPart = { p1: 0, p2: 0, p2b: 0, p3: 0 };
   QUESTIONS.forEach(q => {
-    if (q.kind !== 'essay' && state.answers[q.id] === q.answer) byPart[q.part] += q.marks;
+    if (q.kind === 'essay') return;
+    if (q.kind === 'term') { if (termKey(state.answers[q.id]) === q.answer) byPart.p2b += q.marks; return; }
+    if (state.answers[q.id] === q.answer) byPart[q.part] += q.marks;
   });
   TASKS.forEach(t => { byPart.p3 += taskScore(t); });
 
-  const score = byPart.p1 + byPart.p2 + byPart.p3;
+  const score = byPart.p1 + byPart.p2 + byPart.p2b + byPart.p3;
   const max = EXAM.total;
   const pct = Math.round(score / max * 100);
   state.submitted = true;
@@ -1437,6 +1595,7 @@ function finishExam(name, cls) {
   document.getElementById('res-pct').textContent = pct + '%';
   document.getElementById('res-p1').textContent = byPart.p1 + ' / 6';
   document.getElementById('res-p2').textContent = byPart.p2 + ' / 5';
+  document.getElementById('res-p2b').textContent = byPart.p2b + ' / 3';
   document.getElementById('res-p3').textContent = byPart.p3 + ' / ' + P3MARKS;
 
   document.getElementById('review-items').innerHTML = ITEMS.map(reviewItem).join('');
@@ -1445,13 +1604,24 @@ function finishExam(name, cls) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const scoreText = score + ' / ' + max + ' (' + pct + '%) | صح وخطأ: ' + byPart.p1 + '/6 | اختيار: ' +
-    byPart.p2 + '/5 | عملي: ' + byPart.p3 + '/' + P3MARKS;
+    byPart.p2 + '/5 | مصطلح: ' + byPart.p2b + '/3 | عملي: ' + byPart.p3 + '/' + P3MARKS;
   sendScore(name, cls || 'غير محدد', scoreText);
 }
 
 /* ---------- المراجعة ---------- */
 function reviewItem(it) {
-  const tag = it.part === 'p1' ? 'صح وخطأ' : it.part === 'p2' ? 'اختيار من متعدد' : it.part === 'p3' ? 'عملي' : 'مقالي';
+  const tag = it.part === 'p1' ? 'صح وخطأ' : it.part === 'p2' ? 'اختيار من متعدد' : it.part === 'p2b' ? 'مصطلح علمي' : it.part === 'p3' ? 'عملي' : 'مقالي';
+
+  if (it.kind === 'term') {
+    const raw = state.answers[it.id];
+    const ok = termKey(raw) === it.answer;
+    const mine = raw ? escHtml(String(raw)) : 'لم تجب';
+    return '<div class="rev-i ' + (ok ? 'ok' : 'no') + '">' +
+      '<div class="hd"><span class="tag">س' + it.no + ' • ' + tag + '</span><span class="st">' + (ok ? '✓ صحيحة' : '✗ خطأ') + '</span></div>' +
+      '<p class="q-en">' + it.en + '</p><p class="q-ar">' + it.ar + '</p>' +
+      '<div class="ans"><div>إجابتك: ' + (ok ? '<b>' + mine + '</b>' : '<s>' + mine + '</s>') + '</div>' +
+        (ok ? '' : '<div>الصحيح: <b>' + it.answerText + '</b></div>') + '</div></div>';
+  }
 
   if (it.kind === 'task') {
     const s = TSTATE[it.id], sc = taskScore(it), ok = sc === it.marks;
@@ -1552,8 +1722,18 @@ document.addEventListener('click', function (e) {
   const tf = e.target.closest && e.target.closest('.tf button[data-val]');
   if (tf) { answerTF(tf.closest('.q').getAttribute('data-q'), tf, tf.getAttribute('data-val') === 'true'); return; }
 
+  const rst = e.target.closest('[data-reset]');
+  if (rst) { resetTask(rst.getAttribute('data-reset')); return; }
   if (e.target.closest('#btn-start')) { startExam(); return; }
   if (e.target.closest('#btn-edit-name')) { editName(); return; }
+  if (e.target.closest('#cf-go')) {
+    hideConfirm();
+    const p = state.pending || {};
+    state.confirmed = true;
+    if (p.name) finishExam(p.name, p.cls || ''); else submitExam();
+    return;
+  }
+  if (e.target.closest('#cf-back')) { hideConfirm(); state.confirmed = false; return; }
   if (e.target.closest('#btn-submit')) { submitExam(); return; }
   if (e.target.closest('#btn-review')) { document.getElementById('review').scrollIntoView({ behavior: 'smooth' }); return; }
   if (e.target.closest('#btn-retake')) { location.reload(); return; }
@@ -1568,6 +1748,15 @@ document.addEventListener('input', function (e) {
     updateProgress();
     return;
   }
+  if (tgt.classList && tgt.classList.contains('term')) {
+    const id = tgt.getAttribute('data-q');
+    const ok = !!termKey(tgt.value);
+    if (ok) state.answers[id] = tgt.value; else delete state.answers[id];
+    const w = document.getElementById('w-' + id);
+    if (w) w.classList.toggle('answered', ok);
+    updateProgress();
+    return;
+  }
   if (tgt.classList && tgt.classList.contains('qin')) {
     const win = tgt.closest('.acc[data-task]');
     if (!win) return;
@@ -1576,7 +1765,7 @@ document.addEventListener('input', function (e) {
     const col = Number(tgt.getAttribute('data-col'));
     s.crit[col] = tgt.value;
     if (t.q.crit && s.fields[col] === t.q.crit.field) {
-      if (tgt.value.trim().toLowerCase() === t.q.crit.value.toLowerCase()) s.done.crit = true;
+      if (critKey(tgt.value) === critKey(t.q.crit.value)) s.done.crit = true;
       else delete s.done.crit;
     }
     updateTaskUI(t);
@@ -1591,13 +1780,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Enter' && e.target.id === 's-name') document.getElementById('s-class').focus();
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('qin')) {
+    e.preventDefault();
+    try { e.target.blur(); } catch (err) {}
+  }
 });
 
 /* إجماليات الدرجات تُحسب من البيانات */
 const P3MARKS = EXAM.parts.filter(p => p.id === 'p3')[0].marks;
 (function fillTotals() {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set('hdr-max', EXAM.total); set('hdr-p1', '6'); set('hdr-p2', '5'); set('hdr-p3', P3MARKS);
+  set('hdr-max', EXAM.total); set('hdr-p1', '6'); set('hdr-p2', '5'); set('hdr-p2b', '3'); set('hdr-p3', P3MARKS);
   set('res-max', EXAM.total);
 })();
 
