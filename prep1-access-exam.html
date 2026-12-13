@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <title>الأول الإعدادي | اختبار Microsoft Access | أ/ أحمد مشحوت</title>
 <style>
 /* ===== reset ===== */
@@ -356,6 +357,130 @@ img,svg{display:block}
 
 footer{text-align:center;font-size:10.5px;color:#64748b;font-weight:700;padding:20px 14px 6px}
 footer b{color:#34d399}
+
+/* =====================================================================
+   تحسينات التنسيق (Polish layer)
+   ===================================================================== */
+:root{--ink:#0f172a;--ink2:#1e293b;--mut:#64748b;--line:#e2e8f0;--em:#059669;--em-d:#047857;--em-l:#ecfdf5;--em-b:#a7f3d0;--mint:#34d399}
+body{font-family:"Cairo","Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,sans-serif;font-size:15px;line-height:1.65;
+  background-color:#0b1220;
+  background-image:radial-gradient(900px 420px at 85% -80px,rgba(16,185,129,.20),transparent 70%),radial-gradient(700px 380px at 0% 0,rgba(45,212,191,.10),transparent 70%),linear-gradient(180deg,#0b1220 0%,#0f172a 55%,#06281f 100%);
+  background-attachment:fixed}
+.wrap{max-width:920px;padding:0 16px}
+:focus-visible{outline:3px solid #fbbf24;outline-offset:2px;border-radius:6px}
+.opt:focus-visible,.tf button:focus-visible{outline-offset:1px}
+
+/* ----- header ----- */
+.top{background:rgba(11,18,32,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(52,211,153,.28)}
+.top-in{max-width:920px;padding:10px 16px;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px}
+.hd h1{font-size:15px;letter-spacing:.2px;direction:ltr;text-align:right;margin-top:5px}
+.chip{font-size:10.5px;padding:3px 10px;font-weight:700}
+.teacher{padding:5px 11px;border-radius:12px;background:rgba(15,23,42,.85)}
+.teacher .l{font-size:9px;letter-spacing:.8px}
+.teacher .n{font-size:12px}
+.prog{background:rgba(2,6,23,.7)}
+.prog-in{max-width:920px;padding:7px 16px}
+.bar{height:8px;background:#1e293b;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+.bar i{box-shadow:0 0 10px rgba(45,212,191,.55)}
+
+/* ----- cards ----- */
+.card{border:0;border-radius:20px;margin-top:16px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 50px -30px rgba(0,0,0,.85),0 2px 6px rgba(2,6,23,.25)}
+.sec-head{padding:13px 16px;gap:11px;border-bottom:3px solid #10b981}
+.sec-head .no{width:32px;height:32px;border-radius:10px;font-size:14px;box-shadow:0 6px 14px -6px rgba(16,185,129,.9)}
+.sec-head h2{font-size:15px}
+.sec-head .ar{font-size:11px;line-height:1.5;margin-top:2px}
+.marks{font-size:11px;padding:4px 11px;background:rgba(16,185,129,.18);border-color:rgba(110,231,183,.35)}
+.sec-body{padding:6px 16px 16px}
+.pintro{font-size:12px;border-radius:12px;padding:10px 13px;border-inline-start:4px solid #10b981}
+
+/* ----- student card ----- */
+.stu{padding:16px}
+.brk{grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:520px){.brk{grid-template-columns:repeat(2,1fr)}}
+.brk div{padding:9px 6px;border-radius:14px}
+.brk span{font-size:10.5px}
+.brk b{font-size:15px;display:block;margin-top:2px}
+.fld label{font-size:12.5px}
+.fld input{padding:12px 13px;border-radius:14px;font-size:14px}
+#btn-start{border-radius:16px;padding:16px 18px;font-size:15.5px}
+.startrow .sh{font-size:11.5px}
+.who-bar{border-radius:16px;padding:11px 15px;border:1px solid #1e293b}
+
+/* ----- questions ----- */
+.q{padding:16px 0;border-bottom:1px dashed #dbe3ee}
+.q-h{gap:11px;align-items:flex-start}
+.qn{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 10px;margin-top:0;border-radius:10px;
+  background:linear-gradient(180deg,#14213d,#0b1220);color:#6ee7b7;font-size:13px;font-weight:900;letter-spacing:.3px;box-shadow:0 6px 12px -8px rgba(15,23,42,.9),inset 0 0 0 1px rgba(52,211,153,.35)}
+.q.answered .qn{background:linear-gradient(180deg,#10b981,#059669);color:#fff;box-shadow:0 6px 12px -8px rgba(5,150,105,.9)}
+.q-t p.q-en,.q-en{font-size:14px;line-height:1.65;color:#0f172a;font-weight:800;padding-top:3px}
+.q-ar{font-size:12.5px;line-height:1.85;color:#475569;margin-top:4px;padding-inline-start:10px;border-inline-start:3px solid #d1fae5}
+.q-done{font-size:10px;padding:1px 8px}
+.q.flash{border-radius:12px}
+
+/* options */
+.opts{gap:9px;margin-top:12px}
+.opt{border-radius:14px;padding:11px 12px;min-height:50px;box-shadow:0 1px 0 #f1f5f9}
+.opt:hover{background:#f8fffb}
+.opt .k{width:28px;height:28px;border-radius:9px;font-size:12.5px}
+.opt .oe{font-size:13px}
+.opt .oa{font-size:11px}
+.tf{gap:10px;margin-top:12px}
+.tf button{min-height:52px;border-radius:14px}
+.tf button .ar{font-size:11px}
+.termwrap{margin-top:11px}
+.term,.essay{border-radius:14px}
+
+/* practical steps */
+.steps{gap:7px;margin-top:11px}
+.steps .st{border-radius:12px;padding:8px 10px;font-size:12px}
+.steps .st .b{width:21px;height:21px}
+.steps .st .en{font-size:12px;line-height:1.5}
+.steps .st .ar{font-size:11px}
+.task-badge{font-size:10.5px;padding:2px 9px}
+.q-sim{margin-top:12px}
+.simwrap{border-radius:12px;box-shadow:0 10px 24px -16px rgba(15,23,42,.6)}
+.resetbtn{border-radius:12px}
+
+/* submit */
+.submit{margin-top:20px}
+.submit button{border-radius:18px;min-height:58px;font-size:16px}
+.submit .n{font-size:11.5px;line-height:1.7;color:#a7b4c6}
+
+/* result */
+.res-top{padding:26px 16px}
+.res-name{font-size:20px}
+.scorebox{border-radius:20px;box-shadow:0 18px 36px -26px rgba(5,150,105,.9)}
+.parts{grid-template-columns:repeat(4,1fr)}
+.parts div:last-child{grid-column:auto}
+@media(max-width:520px){.parts{grid-template-columns:1fr 1fr}.parts div:last-child{grid-column:span 2}}
+.parts span{font-size:9.5px}
+.parts b{font-size:13px}
+
+/* review */
+.rev{padding:0 16px 16px}
+.rev-i{border-radius:14px;padding:11px 12px}
+.rev-i .tag{direction:ltr;unicode-bidi:isolate;display:inline-flex;align-items:center;gap:7px;font-size:11px;padding:3px 10px;border-radius:8px}
+.rev-i .tag .dot{width:3px;height:3px;border-radius:50%;background:#34d399;display:inline-block;opacity:.8}
+.rev-i .st{font-size:11px}
+.rev-i p{font-size:12.5px}
+.qtag{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:900}
+.cf-box li .qtag,.cf-box li b .qtag{color:#047857}
+
+footer{padding:24px 14px 10px;font-size:11px}
+
+.q-h{direction:ltr}
+.q-h .q-t{direction:rtl;text-align:right}
+.q-en{text-align:left}
+@media(max-width:420px){
+  .wrap{padding:0 10px}
+  .sec-body{padding:4px 12px 14px}
+  .hd h1{font-size:13.5px}
+  .qn{min-width:40px;height:28px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}}
+.pname{flex:none;font-size:11px;font-weight:900;color:#0f172a;background:linear-gradient(180deg,#6ee7b7,#34d399);padding:2px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(52,211,153,.7)}
+@media(max-width:360px){.pname{font-size:10px;padding:2px 8px}}
 </style>
 </head>
 <body>
@@ -382,6 +507,7 @@ footer b{color:#34d399}
   </div>
   <div class="prog">
     <div class="prog-in">
+      <span class="pname">أ/ أحمد مشحوت</span>
       <span class="lb">
         <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
         التقدم
@@ -1351,7 +1477,7 @@ function essayHtml(q) {
   return '<textarea class="essay" id="es-' + q.id + '" placeholder="اكتب إجابتك هنا… / Write your answer"></textarea>';
 }
 function renderItem(it) {
-  const head = '<span class="qn num">س' + it.no + '</span>';
+  const head = '<span class="qn num">Q' + it.no + '</span>';
   if (it.kind === 'task') {
     return '<div class="q" id="w-' + it.id + '" data-q="' + it.id + '">' +
       '<div class="q-h">' + head + '<div class="q-t">' +
@@ -1541,7 +1667,7 @@ function hideConfirm() { const el = document.getElementById('cf'); if (el) el.pa
 function showConfirm(rep, name, cls) {
   hideConfirm();
   const items = rep.tasks.map(function (x) {
-    return '<li><b>س' + x.t.no + ' — عملي:</b> عملت ' + x.done + ' من ' + x.total + ' خطوات، وهتاخد ' + x.marks + ' من ' + x.max + ' درجات.</li>';
+    return '<li><b><bdi class="qtag">Q' + x.t.no + '</bdi> — عملي:</b> عملت ' + x.done + ' من ' + x.total + ' خطوات، وهتاخد ' + x.marks + ' من ' + x.max + ' درجات.</li>';
   });
   if (rep.essays.length) {
     items.push('<li><b>أسئلة مقالية فاضية:</b> ' + rep.essays.length + ' أسئلة، وبتتصحح يدوياً عند المدرس.</li>');
@@ -1617,7 +1743,7 @@ function reviewItem(it) {
     const ok = termKey(raw) === it.answer;
     const mine = raw ? escHtml(String(raw)) : 'لم تجب';
     return '<div class="rev-i ' + (ok ? 'ok' : 'no') + '">' +
-      '<div class="hd"><span class="tag">س' + it.no + ' • ' + tag + '</span><span class="st">' + (ok ? '✓ صحيحة' : '✗ خطأ') + '</span></div>' +
+      '<div class="hd"><span class="tag"><bdi class="qtag">Q' + it.no + '</bdi><i class="dot"></i>' + tag + '</span><span class="st">' + (ok ? '✓ صحيحة' : '✗ خطأ') + '</span></div>' +
       '<p class="q-en">' + it.en + '</p><p class="q-ar">' + it.ar + '</p>' +
       '<div class="ans"><div>إجابتك: ' + (ok ? '<b>' + mine + '</b>' : '<s>' + mine + '</s>') + '</div>' +
         (ok ? '' : '<div>الصحيح: <b>' + it.answerText + '</b></div>') + '</div></div>';
@@ -1632,7 +1758,7 @@ function reviewItem(it) {
     }).join('');
     const mis = s.mistakes.length ? '<div class="mist"><b>ملاحظات:</b> ' + s.mistakes.join(' • ') + '</div>' : '';
     return '<div class="rev-i ' + (ok ? 'ok' : 'no') + '">' +
-      '<div class="hd"><span class="tag">س' + it.no + ' • ' + tag + '</span><span class="st">' + sc + ' / ' + it.marks + '</span></div>' +
+      '<div class="hd"><span class="tag"><bdi class="qtag">Q' + it.no + '</bdi><i class="dot"></i>' + tag + '</span><span class="st">' + sc + ' / ' + it.marks + '</span></div>' +
       '<p class="q-en">' + it.en + '</p><p class="q-ar">' + it.ar + '</p>' +
       '<div class="ans">' + lines + mis + '</div></div>';
   }
@@ -1640,7 +1766,7 @@ function reviewItem(it) {
   if (it.kind === 'essay') {
     const a = (state.essays[it.id] || '').trim();
     return '<div class="rev-i">' +
-      '<div class="hd"><span class="tag">س' + it.no + ' • ' + tag + '</span><span class="st" style="color:#b45309">تُصحَّح يدوياً</span></div>' +
+      '<div class="hd"><span class="tag"><bdi class="qtag">Q' + it.no + '</bdi><i class="dot"></i>' + tag + '</span><span class="st" style="color:#b45309">تُصحَّح يدوياً</span></div>' +
       '<p class="q-en">' + it.en + '</p><p class="q-ar">' + it.ar + '</p>' +
       '<div class="ans">إجابتك: ' + (a ? '<b>' + escHtml(a) + '</b>' : '<s>لم تجب</s>') + '</div></div>';
   }
@@ -1655,7 +1781,7 @@ function reviewItem(it) {
   const mineLine = '<span class="ltr">' + en + '</span><span class="arm">' + ar + '</span>';
   const corrLine = '<span class="ltr">' + (cp[0] || '') + '</span>' + (cp[1] ? '<span class="arm">' + cp[1] + '</span>' : '');
   return '<div class="rev-i ' + (ok ? 'ok' : 'no') + '">' +
-    '<div class="hd"><span class="tag">س' + it.no + ' • ' + tag + '</span><span class="st">' + (ok ? '✓ صحيحة' : '✗ خطأ') + '</span></div>' +
+    '<div class="hd"><span class="tag"><bdi class="qtag">Q' + it.no + '</bdi><i class="dot"></i>' + tag + '</span><span class="st">' + (ok ? '✓ صحيحة' : '✗ خطأ') + '</span></div>' +
     '<p class="q-en">' + it.en + '</p><p class="q-ar">' + it.ar + '</p>' +
     '<div class="ans"><div>إجابتك: ' + (ok ? '<b>' + mineLine + '</b>' : '<s>' + mineLine + '</s>') + '</div>' +
       (ok ? '' : '<div>الصحيح: <b>' + corrLine + '</b></div>') + '</div></div>';
