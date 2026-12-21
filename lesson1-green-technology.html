@@ -119,6 +119,14 @@ button,input,textarea{font-family:inherit}
 .sim-fb.ok{background:#ecfdf5;color:#047857}
 .sim-fb.no{background:#fff7ed;color:#9a3412}
 
+/* form send status */
+.gfs{margin:12px 0 0;border-radius:14px;padding:10px 12px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;text-align:start}
+.gfs svg{width:16px;height:16px;flex:0 0 16px;margin-top:2px}
+.gfs.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.gfs.bad{background:#fff1f2;color:#9f1239;border-color:#fecdd3}
+.gfs .sub{display:block;font-size:11px;font-weight:700;margin-top:3px}
+.gfs #gf-retry{margin-top:8px;border:0;border-radius:10px;padding:8px 14px;font-size:12px;font-weight:900;color:#fff;background:#9f1239;cursor:pointer}
+
 /* submit */
 .submit{background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:16px;text-align:center;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
 .submit button{width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:900;color:#fff;background:linear-gradient(180deg,#059669,#047857);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
@@ -192,7 +200,7 @@ footer b{color:#34d399}
   </div>
   <div class="prog">
     <div class="bar"><i id="prog-bar"></i></div>
-    <div class="c num"><span id="prog-done">0</span> / <span id="prog-total">38</span></div>
+    <div class="c num"><span id="prog-done">0</span> / <span id="prog-total">35</span></div>
   </div>
 </header>
 
@@ -217,8 +225,8 @@ footer b{color:#34d399}
         <input type="text" id="s-name" placeholder="اكتب اسمك بالكامل" autocomplete="name" spellcheck="false">
       </div>
       <div class="field">
-        <label for="s-class">الفصل <span class="en" style="font-weight:700;color:#64748b">(Class)</span> *</label>
-        <input type="text" id="s-class" placeholder="مثال: 1/1" autocomplete="off" spellcheck="false">
+        <label for="s-num">رقم الطالب <span class="en" style="font-weight:700;color:#64748b">(Student Number)</span> *</label>
+        <input type="text" id="s-num" inputmode="numeric" placeholder="مثال: 1234" autocomplete="off" spellcheck="false">
       </div>
       <div id="gate-msg" style="display:none;margin-top:10px;border-radius:14px;padding:10px 12px;font-size:12.5px;font-weight:800;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3"></div>
 
@@ -226,7 +234,7 @@ footer b{color:#34d399}
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"/></svg>
         ابدأ الاختبار <span class="en" style="font-size:12px;opacity:.9">Start</span>
       </button>
-      <div class="hint">الاسم والفصل مطلوبين قبل بدء الأسئلة (يُقبل أي اسم من حرفين فأكثر).</div>
+      <div class="hint">الاسم ورقم الطالب مطلوبين قبل بدء الأسئلة. الرقم لازم يكون من أرقام المستر.</div>
     </div>
   </section>
 
@@ -252,7 +260,7 @@ footer b{color:#34d399}
     </div>
     <div class="card-b" style="text-align:center">
       <div class="res-name" id="res-name">—</div>
-      <div class="res-sub" id="res-class">الفصل: —</div>
+      <div class="res-sub num" id="res-num">رقم الطالب: —</div>
 
       <div class="score">
         <div class="l">TOTAL SCORE</div>
@@ -268,6 +276,11 @@ footer b{color:#34d399}
         </div>
       </div>
 
+      <div class="gfs" id="gfs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span id="gfs-tx">جارٍ إرسال الدرجة…</span>
+      </div>
+
       <button type="button" class="retry-btn" id="btn-retry">🔄 إعادة الاختبار</button>
     </div>
 
@@ -279,7 +292,9 @@ footer b{color:#34d399}
   </div>
 </section>
 
-<footer>إعداد: <b>Mr / Ahmed Mashhout Abudalh</b> &nbsp;•&nbsp; ICT Prep 1 &nbsp;•&nbsp; Green Technology</footer>
+<footer>أ/ <b>أحمد مشحوت</b> &nbsp;•&nbsp; <b>الأول الإعدادي</b> &nbsp;•&nbsp; Green Technology</footer>
+
+
 
 <script>
 const MAX = 35;
@@ -320,7 +335,7 @@ const MCQ = [
     ],
     why:'Hydropower uses dams لتوليد الكهرباء من حركة المياه.' },
   { id:'mc2', a:2,
-    en:'Which type of energy uses the Earth's internal heat to generate electricity?',
+    en:'Which type of energy uses the Earth\'s internal heat to generate electricity?',
     ar:'أي نوع من الطاقة يستخدم حرارة باطن الأرض لتوليد الكهرباء؟',
     opts:[
       { en:'Wind power', ar:'طاقة الرياح' },
@@ -379,7 +394,7 @@ const SIMS = [
       { id:'s1i1', ico:'1️⃣', t:'تستخدم الألواح الشمسية لتحويل ضوء الشمس إلى كهرباء', en:'Uses solar panels', bin:'solar', why:'Solar energy uses solar panels.' },
       { id:'s1i2', ico:'2️⃣', t:'تستخدم توربينات الرياح لتوليد الكهرباء من حركة الهواء', en:'Uses wind turbines', bin:'wind', why:'Wind power uses wind turbines.' },
       { id:'s1i3', ico:'3️⃣', t:'تستخدم السدود لتوليد الكهرباء من حركة المياه', en:'Uses dams', bin:'hydro', why:'Hydropower uses dams.' },
-      { id:'s1i4', ico:'4️⃣', t:'تستخدم حرارة باطن الأرض لتوليد الكهرباء', en:'Uses Earth's internal heat', bin:'geo', why:'Geothermal energy uses Earth's internal heat.' },
+      { id:'s1i4', ico:'4️⃣', t:'تستخدم حرارة باطن الأرض لتوليد الكهرباء', en:'Uses Earth\'s internal heat', bin:'geo', why:'Geothermal energy uses Earth\'s internal heat.' },
       { id:'s1i5', ico:'5️⃣', t:'تستخدم مواد عضوية مثل فول الصويا والذرة لتوليد الطاقة', en:'Uses organic materials (soybeans, corn)', bin:'bio', why:'Bioenergy uses organic materials like soybeans and corn.' }
     ] },
   { id:'s2', marks:5, n:2, ico:'♻️', wide:true,
@@ -457,7 +472,15 @@ const ESSAYS = [
     model:'تنظيم درجات الحرارة وتشغيل الإضاءة، واكتشاف الدخان والوقاية من الحرائق.' }
 ];
 
-const state = { started:false, submitted:false, name:'', cls:'', tf:{}, mcq:{}, sims:{}, essay:{} };
+const state = { started:false, submitted:false, name:'', num:'', tf:{}, mcq:{}, sims:{}, essay:{} };
+
+/* ====== نموذج جوجل: الدرجة بتوصل للمستر ====== */
+const FORM = {
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSeDuilJsHumFy37kUBm3CIyItQn4_BQMcO6qMIMKfEum-cYEA/formResponse",
+  name: "entry.1935000456",
+  num:  "entry.342792870",
+  score:"entry.1091416753"
+};
 SIMS.forEach(s => { state.sims[s.id] = { placed:{}, sel:null, wrong:0, wrongItems:{}, fb:null }; });
 const simPts = s => s.items.filter(i => state.sims[s.id].placed[i.id] && (!FIRST_TRY || !state.sims[s.id].wrongItems[i.id])).length;
 const $ = id => document.getElementById(id);
@@ -540,10 +563,10 @@ function sectionHtml(title, en, body, extra){
 }
 function renderExam(){
   $('parts').innerHTML =
-    sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), '5 Marks') +
-    sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), '5 Marks') +
-    sectionHtml('المهام العملية','Practical Tasks', SIMS.map(simHtml).join(''), '15 Marks') +
-    sectionHtml('الأسئلة المقالية','Essay Questions', ESSAYS.map(essayHtml).join(''), '10 Marks');
+    sectionHtml('صح أم خطأ','True / False', TF.map(tfHtml).join(''), '<span class="en">5 Marks</span>') +
+    sectionHtml('اختر الإجابة الصحيحة','Multiple Choice', MCQ.map(mcqHtml).join(''), '<span class="en">5 Marks</span>') +
+    sectionHtml('المهام العملية','Practical Tasks', SIMS.map(simHtml).join(''), '<span class="en">15 Marks</span>') +
+    sectionHtml('الأسئلة المقالية','Essay Questions', ESSAYS.map(essayHtml).join(''), '<span class="en">10 Marks</span>');
   updateProgress();
 }
 function updateProgress(){
@@ -551,7 +574,7 @@ function updateProgress(){
   TF.forEach(q => { total++; if(state.tf[q.id]!==undefined) done++; });
   MCQ.forEach(q => { total++; if(state.mcq[q.id]!==undefined) done++; });
   SIMS.forEach(s => { const st = state.sims[s.id]; s.items.forEach(i => { total++; if(st.placed[i.id]) done++; }); });
-  ESSAYS.forEach(q => { total++; if((state.essay[q.id] || '').trim().length > 0) done++; });
+  ESSAYS.forEach(q => { total += q.marks; if((state.essay[q.id] || '').trim().length > 0) done += q.marks; });
   $('prog-done').textContent = done;
   $('prog-total').textContent = total;
   $('prog-bar').style.width = Math.round(done/total*100)+'%';
@@ -598,19 +621,63 @@ function refreshQ(id){
 }
 function redrawSim(id){ const sim = SIMS.find(s => s.id===id); const el = $('sim-'+id); if(el) el.outerHTML = simHtml(sim); }
 
-function startExam(){
-  const nameEl = $('s-name'), clsEl = $('s-class'), msg = $('gate-msg');
-  const name = (nameEl && nameEl.value ? nameEl.value : '').trim();
-  const cls = (clsEl && clsEl.value ? clsEl.value : '').trim();
-  nameEl.classList.remove('bad'); clsEl.classList.remove('bad'); msg.style.display='none';
-  if(name.length < 2 || !cls){
-    if(name.length < 2) nameEl.classList.add('bad');
-    if(!cls) clsEl.classList.add('bad');
-    msg.textContent = 'اكتب اسمك (حرفين على الأقل) والفصل الأول قبل بدء الاختبار.';
-    msg.style.display = 'block'; return;
+/* ---- بوابة الرقم: بنسأل قايمة المستر قبل ما الأسئلة تفتح ---- */
+const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+function digitsOnly(s){
+  return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+    .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);})
+    .replace(/\s+/g,'');
+}
+async function checkNumber(num){
+  try{
+    const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:'no-store'});
+    const data = await res.json();
+    if(res.ok && data && data.ok === true && typeof data.found === 'boolean') return {ok:true, found:data.found};
+    if(data && data.ok === false && data.error === 'rate_limited') return {ok:false, rate:true};
+    return {ok:false};
+  }catch(e){ return {ok:false}; }
+}
+const MSG_NEED = 'اكتب اسمك ورقم الطالب الأول للدخول للامتحان.<span class="en" style="display:block;font-size:11px;opacity:.85">Please enter your name and student number first.</span>';
+const MSG_NOT_FOUND = 'الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد.<span class="en" style="display:block;font-size:11px;opacity:.85">This number is not on the teacher\u2019s list. Check it, or ask Mr Ahmed.</span>';
+const MSG_TRY = 'مش عارفين نتأكد من رقمك دلوقتي. اضغط «ابدأ الاختبار» تاني بعد لحظة.<span class="en" style="display:block;font-size:11px;opacity:.85">We could not confirm your number just now. Please try again in a moment.</span>';
+function gateShow(html, tone){
+  const b = $('gate-msg');
+  if(!b) return;
+  b.style.display = 'block';
+  b.style.background = (tone === 'bad') ? '#fff1f2' : '#fffbeb';
+  b.style.color = (tone === 'bad') ? '#9f1239' : '#92400e';
+  b.style.border = '1px solid ' + ((tone === 'bad') ? '#fecdd3' : '#fde68a');
+  b.innerHTML = html;
+}
+function gateHide(){ const b = $('gate-msg'); if(b) b.style.display = 'none'; }
+
+async function startExam(){
+  const nameEl = $('s-name'), numEl = $('s-num');
+  const name = (nameEl && nameEl.value ? nameEl.value : '').trim().replace(/\s+/g, ' ');
+  const num = digitsOnly(numEl && numEl.value ? numEl.value : '');
+  nameEl.classList.remove('bad'); numEl.classList.remove('bad'); gateHide();
+  if(name.length < 3 || !/^\d{2,8}$/.test(num)){
+    if(name.length < 3) nameEl.classList.add('bad'); else numEl.classList.add('bad');
+    gateShow(MSG_NEED, 'bad');
+    (name.length < 3 ? nameEl : numEl).focus();
+    return;
   }
-  state.name = name; state.cls = cls; state.started = true;
-  $('gate').hidden = true; $('exam-body').hidden = false; window.scrollTo({top:0, behavior:'smooth'});
+  const btn = $('btn-start');
+  if(btn.disabled) return;
+  const btnHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<span>بيتحقق من رقمك…</span>';
+  let res = await checkNumber(num);
+  if(!res.ok) res = await checkNumber(num);
+  btn.disabled = false; btn.innerHTML = btnHTML;
+  if(!res.ok){ gateShow(MSG_TRY, 'warn'); return; }
+  if(!res.found){
+    numEl.classList.add('bad'); gateShow(MSG_NOT_FOUND, 'bad'); numEl.focus();
+    return;
+  }
+  state.name = name; state.num = num; state.started = true;
+  $('gate').hidden = true; $('exam-body').hidden = false;
+  window.scrollTo({top:0, behavior:'smooth'});
 }
 
 function submitExam(){
@@ -650,7 +717,7 @@ function finishExam(){
   const total = tf + mcq + s1 + s2 + s3 + essay;
   const pct = Math.round(total / MAX * 100);
   $('res-name').textContent = state.name;
-  $('res-class').textContent = 'الفصل: ' + state.cls;
+  $('res-num').textContent = 'رقم الطالب: ' + state.num;
   $('res-score').textContent = total;
   $('res-max').textContent = MAX;
   $('res-pct').textContent = pct + '%';
@@ -662,7 +729,47 @@ function finishExam(){
   $('res-essay').textContent = essay + ' / 10';
   renderReview();
   $('exam').hidden = true; $('result').classList.add('on'); window.scrollTo({top:0, behavior:'smooth'});
+  const scoreText = total + ' / ' + MAX + ' (' + pct + '%) - TF: ' + tf + '/5 | MCQ: ' + mcq +
+    '/5 | Renewable: ' + s1 + '/5 | Fields: ' + s2 + '/5 | Conservation: ' + s3 + '/5 | Essay: ' + essay + '/10';
+  sendScore(scoreText);
 }
+
+/* ================= الإرسال للفورم ================= */
+let gfAttempt = 0, gfLastScore = '';
+function setGF(kind, html){
+  const b = $('gfs');
+  b.className = 'gfs' + (kind==='ok' ? ' ok' : kind==='bad' ? ' bad' : '');
+  const ic = b.querySelector('svg');
+  if(ic) ic.style.display = (kind==='wait') ? '' : 'none';
+  $('gfs-tx').innerHTML = html;
+}
+function sendScore(scoreText){
+  if(!FORM.action){ setGF('bad', 'لم يتم ربط نموذج Google بعد.'); return; }
+  gfLastScore = scoreText;
+  const attempt = ++gfAttempt;
+  const body = new URLSearchParams();
+  body.set(FORM.name, state.name);
+  body.set(FORM.num, state.num);
+  body.set(FORM.score, scoreText);
+  body.set('pageHistory', '0');
+  setGF('wait', 'جارٍ إرسال الدرجة…');
+  fetch(FORM.action, {method:'POST', mode:'no-cors', cache:'no-store',
+      headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body.toString()})
+    .then(function(){
+      if(attempt !== gfAttempt) return;
+      setGF('ok', 'تم التسجيل ✓<span class="sub">درجتك وصلت للمدرس. لو حبيت تتأكد، خد صورة من الشاشة دي.</span>');
+    })
+    .catch(function(){
+      if(attempt !== gfAttempt) return;
+      setGF('bad', 'الإرسال ما وصلش — إعادة الإرسال' +
+        '<span class="sub">اضغط الزر تحت، ولو لسه ما وصلش خد صورة من الشاشة دي وابتعتها للمدرس.</span>' +
+        '<button type="button" id="gf-retry">إعادة الإرسال</button>');
+    });
+}
+document.addEventListener('click', function(e){
+  if(e.target.closest && e.target.closest('#gf-retry')){ sendScore(gfLastScore); }
+});
 
 function renderReview(){
   const out = [];
