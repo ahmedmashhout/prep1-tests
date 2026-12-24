@@ -692,6 +692,28 @@ footer{padding:24px 14px 10px;font-size:11px}
   .gcard{padding:12px}
 }
 
+/* ===== ترتيب الخطوات قبل التنفيذ ===== */
+.arr{border:1px solid #dbe3ee;border-radius:14px;padding:10px;background:#f8fafc;margin-top:10px}
+.arr-h{font-size:11.5px;font-weight:900;color:#0f172a;line-height:1.6}
+.arr-h .en{display:block;font-size:10.5px;font-weight:800;color:#475569;margin-top:2px}
+.arr-sub{font-size:10px;font-weight:900;color:#64748b;margin:9px 0 5px;letter-spacing:.2px}
+.arr-list{display:grid;gap:6px}
+.arr-b{display:flex;gap:8px;align-items:flex-start;text-align:right;border:1px solid #e2e8f0;background:#fff;border-radius:11px;padding:7px 9px;font-size:11.5px;font-weight:800;color:#1e293b;line-height:1.5;width:100%;cursor:pointer}
+.arr-b:hover{border-color:#a7f3d0;background:#f0fdf4}
+.arr-b .k{width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:#475569;display:grid;place-items:center;font-size:10px;font-weight:900;flex:none;margin-top:1px}
+.arr-b .en{display:block;direction:ltr;text-align:left;font-size:11.5px;color:#0f172a}
+.arr-b .ar{display:block;font-size:10.5px;font-weight:700;color:#64748b;margin-top:2px}
+.arr-b.on{background:#ecfdf5;border-color:#a7f3d0}
+.arr-b.on .k{background:#059669;color:#fff}
+.arr-b .x{color:#9f1239;font-weight:900;font-size:12px;flex:none;margin-top:1px}
+.arr-lock{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:10.5px;font-weight:900;color:#047857}
+.arr-lock button{border:1px solid #a7f3d0;background:#fff;color:#047857;border-radius:8px;padding:3px 9px;font-size:10.5px;font-weight:900}
+.runline{margin-top:9px;font-size:10.5px;font-weight:900;color:#0f172a;background:#eef2f7;border:1px solid #dbe3ee;border-radius:9px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px}
+.runline b{color:#047857}
+.tfb .spl{display:grid;gap:4px;margin-top:7px;font-size:11px;font-weight:800}
+.tfb .spl div{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:4px 8px}
+.arr-b .x{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;color:#64748b;font-size:13px;font-weight:900;flex:none;margin-top:1px;line-height:1}
+
 </style>
 </head>
 <body>
@@ -723,7 +745,7 @@ footer{padding:24px 14px 10px;font-size:11px}
         التقدم
       </span>
       <div class="bar"><i id="prog-bar"></i></div>
-      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">27</span></span>
+      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">35</span></span>
     </div>
   </div>
 </header>
@@ -745,7 +767,7 @@ footer{padding:24px 14px 10px;font-size:11px}
       <div class="brk">
         <div><span>أسئلة عملية</span><b class="num">8</b></div>
         <div><span>درجة كل سؤال</span><b class="num">3</b></div>
-        <div><span>خطوات على الشاشة</span><b class="num">27</b></div>
+        <div><span>ترتيب + تنفيذ</span><b class="num">35</b></div>
         <div class="hi"><span>الإجمالي</span><b class="num">24</b></div>
       </div>
       <p class="pintro">كل سؤال فيه شاشة بتشبه البرنامج الحقيقي. نفّذ الخطوات بنفسك على الشاشة، والصفحة بتحكم على ترتيب اللي عملته، وبعد كل سؤال تشوف الترتيب الصح.
@@ -930,6 +952,19 @@ const ORDER = {};
 TASKS.forEach(function(t){ ORDER[t.id] = t.steps.map(function(s){ return s.k; }); });
 const TOT_STEPS = TASKS.reduce(function(a,t){ return a + t.steps.length; }, 0);
 const MAX_MARKS = TASKS.reduce(function(a,t){ return a + t.marks; }, 0);
+/* ترتيب الخطوات زي ما هي مكتوبة في ملف الـ PDF (مبعترة) — ده اللي الطالب بيشوفه ويرتّبه */
+const SHUF = {
+  q1: ['creds','create','tos','url','signin'],
+  q2: ['install','thispc','extract','setup'],
+  q3: ['table','create','qdesign'],
+  q4: ['later','share','newmeet'],
+  q5: ['fields','tabledesign','create'],
+  q6: ['devices','hw','add'],
+  q7: ['install','extract','setup'],
+  q8: ['blank','open','name']
+};
+const TOT_UNITS = TOT_STEPS + TASKS.length;
+
 
 /* أدوات مساعدة */
 const $ = function(id){ return document.getElementById(id); };
@@ -1558,12 +1593,44 @@ const START_STAGE = { q1:'blank', q2:'desktop', q3:'home', q4:'meet', q5:'home',
 
 const S = { started:false, submitted:false, name:'', num:'', t:{} };
 TASKS.forEach(function(t){
-  S.t[t.id] = { stage: START_STAGE[t.id], path: [], wrong: [], done:false, ok:false, marks:0, v:{} };
+  S.t[t.id] = { stage: START_STAGE[t.id], path: [], wrong: [], arr: [], arrDone:false, done:false, ok:false, marks:0, v:{} };
 });
 
 function taskOf(id){ return TASKS.filter(function(t){ return t.id === id; })[0]; }
 function stepOf(t, k){ return t.steps.filter(function(s){ return s.k === k; })[0]; }
 function st(id){ return S.t[id]; }
+
+/* ---------- ترتيب الخطوات ---------- */
+function arrAdd(id, k){
+  const t = taskOf(id), s = st(id);
+  if(s.done || s.arrDone) return;
+  if(s.arr.indexOf(k) >= 0) return;
+  s.arr.push(k);
+  sfx('click');
+  if(s.arr.length === t.steps.length){
+    s.arrDone = true;
+    toast('الترتيب اتسجل — نفّذه على الشاشة تحت', 'Order locked — now do it on the screen');
+  }
+  renderTask(t);
+  updateProgress();
+}
+function arrDel(id, k){
+  const t = taskOf(id), s = st(id);
+  if(s.done) return;
+  const i = s.arr.indexOf(k);
+  if(i < 0) return;
+  s.arr.splice(i, 1);
+  s.arrDone = false;
+  sfx('click');
+  renderTask(t);
+  updateProgress();
+}
+function arrEdit(id){
+  const t = taskOf(id), s = st(id);
+  if(s.done || s.path.length) return;
+  s.arrDone = false;
+  renderTask(t);
+}
 
 /* ---------- تنفيذ خطوة ---------- */
 function doStep(id, k, stage){
@@ -1607,8 +1674,12 @@ function judge(t){
   const mine  = s.path.join('|');
   s.done = true;
   const orderOk = (mine === right);
-  s.ok = orderOk && s.wrong.length === 0;
-  s.marks = s.ok ? t.marks : (orderOk ? 2 : 0);
+  s.execOk = orderOk;
+  s.arrOK = (s.arr.join('|') === right);
+  s.arrPts = s.arrOK ? 1 : 0;
+  s.execPts = orderOk ? (s.wrong.length ? 1 : 2) : 0;
+  s.marks = s.arrPts + s.execPts;
+  s.ok = (s.marks === t.marks);
   s.stage = 'done';
   sfx(s.ok ? 'ok' : 'bad');
   renderTask(t);
@@ -1621,7 +1692,13 @@ function judge(t){
 
 function endTask(id){
   const t = taskOf(id), s = st(id);
-  s.done = true; s.ok = false; s.marks = 0; s.stage = 'done';
+  s.done = true;
+  s.arrOK = (s.arr.join('|') === ORDER[id].join('|'));
+  s.arrPts = s.arrOK ? 1 : 0;
+  s.execOk = false; s.execPts = 0;
+  s.marks = s.arrPts;
+  s.ok = false;
+  s.stage = 'done';
   sfx('bad');
   renderTask(t);
   updateProgress();
@@ -1632,20 +1709,37 @@ function endTask(id){
 }
 
 /* ---------- الرسم ---------- */
-function stepsHtml(t){
+function runline(t){
   const s = st(t.id);
-  const total = t.steps.length;
-  const done = s.path.length;
-  let out = '<div class="steps">';
-  s.path.forEach(function(k, i){
+  return '<div class="runline"><span>على الشاشة <span class="en">On the screen</span></span><span dir="ltr" style="unicode-bidi:isolate"><b class="num">' + s.path.length + '</b> / ' + t.steps.length + '</span></div>';
+}
+
+function arrHtml(t){
+  const s = st(t.id);
+  const placed = s.arr.map(function(k, i){
     const sp = stepOf(t, k);
-    out += '<div class="st on"><span class="b">' + (i + 1) + '</span><span><span class="en">' + esc(sp.en) + '</span><span class="ar">' + esc(sp.ar) + '</span></span></div>';
-  });
-  if(!s.done){
-    out += '<div class="st now"><span class="b">' + (done + 1) + '</span><span><span class="en">Your turn — step ' + (done + 1) + ' of ' + total + '</span><span class="ar">دورك — الخطوة ' + (done + 1) + ' من ' + total + ' على الشاشة تحت</span></span></div>';
+    const editable = (!s.arrDone && !s.done);
+    return '<button type="button" class="arr-b on"' + (editable ? ' data-arrdel="' + k + '"' : '') + '>' +
+      '<span class="k">' + (i + 1) + '</span>' +
+      '<span><span class="en">' + esc(sp.en) + '</span><span class="ar">' + esc(sp.ar) + '</span></span>' +
+      (editable ? '<span class="x" title="شيل الخطوة">−</span>' : '') + '</button>';
+  }).join('');
+  const pool = SHUF[t.id].filter(function(k){ return s.arr.indexOf(k) < 0; }).map(function(k){
+    const sp = stepOf(t, k);
+    return '<button type="button" class="arr-b" data-arr="' + k + '">' +
+      '<span class="k">+</span><span><span class="en">' + esc(sp.en) + '</span><span class="ar">' + esc(sp.ar) + '</span></span></button>';
+  }).join('');
+  if(s.arrDone){
+    return '<div class="arr" data-task="' + t.id + '"><div class="arr-h">ترتيبك للخطوات <span class="en">Your order of the steps</span></div>' +
+      '<div class="arr-list" style="margin-top:8px">' + placed + '</div>' +
+      (s.done || s.path.length ? '' : '<div class="arr-lock"><span>الترتيب اتسجل</span><button type="button" data-arredit="' + t.id + '">عدّل الترتيب</button></div>') +
+      '</div>';
   }
-  out += '</div>';
-  return out;
+  return '<div class="arr" data-task="' + t.id + '">' +
+    '<div class="arr-h">رتّب خطوات السؤال: اضغط على الخطوة بالترتيب اللي تشوفه صح <span class="en">Put the steps in order first: tap them in the order you think is right. Tap a step in your order to take it out.</span></div>' +
+    (placed ? '<div class="arr-sub">ترتيبك — YOUR ORDER</div><div class="arr-list">' + placed + '</div>' : '') +
+    (pool ? '<div class="arr-sub">الخطوات — THE STEPS</div><div class="arr-list">' + pool + '</div>' : '') +
+  '</div>';
 }
 
 function fbHtml(t){
@@ -1653,18 +1747,27 @@ function fbHtml(t){
   if(!s.done) return '';
   const okCls = s.ok ? 'ok' : 'no';
   const head = s.ok
-    ? '<span class="h">✔ الترتيب صح — ' + t.marks + ' من ' + t.marks + ' <span class="en">Correct order</span></span>'
-    : (s.marks === 2
-        ? '<span class="h">⚠ الترتيب صح بس فيه محاولة غلط — 2 من 3 <span class="en">Right order, one wrong step</span></span>'
-        : '<span class="h">✘ الترتيب مش مظبوط — 0 من 3 <span class="en">Wrong order</span></span>');
+    ? '<span class="h">✔ كل حاجة صح — ' + s.marks + ' من ' + t.marks + ' <span class="en">All correct</span></span>'
+    : (s.marks > 0
+        ? '<span class="h">⚠ جزء صح — ' + s.marks + ' من ' + t.marks + ' <span class="en">Partly correct</span></span>'
+        : '<span class="h">✘ مش صح — 0 من ' + t.marks + ' <span class="en">Not correct</span></span>');
   let out = '<div class="tfb ' + okCls + '" id="fb-' + t.id + '">' + head;
-  out += '<div style="margin-top:6px;font-size:11px;font-weight:800">الترتيب الصح <span class="en">The correct order</span></div><ol>';
+  out += '<div class="spl">' +
+    '<div><span>ترتيب الخطوات <span class="en">Order of the steps</span></span><b dir="ltr" style="unicode-bidi:isolate">' + (s.arrOK ? '✔ ' : '✘ ') + s.arrPts + ' / 1</b></div>' +
+    '<div><span>التنفيذ على الشاشة <span class="en">Doing it on the screen</span></span><b dir="ltr" style="unicode-bidi:isolate">' + (s.execPts === 2 ? '✔ ' : s.execPts === 1 ? '⚠ ' : '✘ ') + s.execPts + ' / 2</b></div>' +
+  '</div>';
+  if(!s.arrOK){
+    out += '<div style="margin-top:8px;font-size:11px;font-weight:800">ترتيبك إنت <span class="en">The order you chose</span></div><ol>';
+    s.arr.forEach(function(k){ const sp = stepOf(t, k); out += '<li><span class="en">' + esc(sp.en) + '</span><span style="font-size:10.5px;color:#475569">' + esc(sp.ar) + '</span></li>'; });
+    out += '</ol>';
+  }
+  out += '<div style="margin-top:8px;font-size:11px;font-weight:800">الترتيب الصح <span class="en">The correct order</span></div><ol>';
   t.steps.forEach(function(sp){
     out += '<li><span class="en">' + esc(sp.en) + '</span><span style="font-size:10.5px;color:#475569">' + esc(sp.ar) + '</span></li>';
   });
   out += '</ol>';
   if(s.wrong.length){
-    out += '<div class="mine">محاولات غلط: ' + s.wrong.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+    out += '<div class="mine">محاولات غلط على الشاشة: ' + s.wrong.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
   }
   out += '<div class="why"><b>ليه؟</b> ' + esc(t.why) + '</div></div>';
   return out;
@@ -1690,8 +1793,9 @@ function cardHtml(t){
             '<p class="q-ar">' + esc(t.ar) + '</p>' +
           '</div>' +
         '</div>' +
-        '<div id="steps-' + t.id + '">' + stepsHtml(t) + '</div>' +
-        '<div class="q-sim" id="sim-' + t.id + '">' + (MOCK[t.id] ? MOCK[t.id](s, t) : '') + '</div>' +
+        arrHtml(t) +
+        (s.arrDone ? runline(t) : '') +
+        (s.arrDone ? '<div class="q-sim" id="sim-' + t.id + '">' + (MOCK[t.id] ? MOCK[t.id](s, t) : '') + '</div>' : '') +
         '<div id="fb-' + t.id + '-wrap">' + fbHtml(t) + '</div>' +
       '</div>' +
     '</div>' +
@@ -1710,10 +1814,10 @@ function renderAll(){
 
 function updateProgress(){
   let done = 0;
-  TASKS.forEach(function(t){ done += st(t.id).path.length; });
+  TASKS.forEach(function(t){ const s = st(t.id); done += s.path.length + (s.arrDone ? 1 : 0); });
   $('prog-done').textContent = done;
-  $('prog-total').textContent = TOT_STEPS;
-  $('prog-bar').style.width = Math.round(done / TOT_STEPS * 100) + '%';
+  $('prog-total').textContent = TOT_UNITS;
+  $('prog-bar').style.width = Math.round(done / TOT_UNITS * 100) + '%';
 }
 
 /* ---------- الفحص قبل التسليم ---------- */
@@ -1773,6 +1877,10 @@ function renderReview(){
       '<div class="hd"><span class="tag">' + tag + '</span><span class="st num">' + s.marks + ' / ' + t.marks + '</span></div>' +
       '<p class="q-en" style="margin-top:6px">' + esc(t.en) + '</p>' +
       '<p class="q-ar">' + esc(t.ar) + '</p>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;font-weight:900">' +
+        '<span style="background:' + (s.arrOK ? '#ecfdf5' : '#fff1f2') + ';border:1px solid ' + (s.arrOK ? '#a7f3d0' : '#fecdd3') + ';border-radius:8px;padding:2px 8px">الترتيب: ' + (s.arrOK ? '✔ صح' : '✘ غلط') + ' <span dir="ltr" style="unicode-bidi:isolate">(' + s.arrPts + '/1)</span></span>' +
+        '<span style="background:' + (s.execPts === 2 ? '#ecfdf5' : '#fff1f2') + ';border:1px solid ' + (s.execPts === 2 ? '#a7f3d0' : '#fecdd3') + ';border-radius:8px;padding:2px 8px">التنفيذ: ' + (s.execPts === 2 ? '✔ صح' : s.execPts === 1 ? '⚠ جزئي' : '✘ غلط') + ' <span dir="ltr" style="unicode-bidi:isolate">(' + s.execPts + '/2)</span></span>' +
+      '</div>' +
       '<div class="ans"><b>خطواتك <span class="en">Your steps</span>:</b>' + mine +
         '<b style="display:block;margin-top:8px">الترتيب الصح <span class="en">Correct order</span>:</b>' + right + '</div>' +
       (s.wrong.length ? '<div style="font-size:10.5px;font-weight:800;color:#9a3412;margin-top:6px">محاولات غلط: ' + s.wrong.map(function(w){ return '<span style="background:#fff;border:1px solid #fed7aa;border-radius:6px;padding:1px 6px;margin:2px 3px 0 0;display:inline-block">' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
@@ -1874,11 +1982,14 @@ let sent = false;
 
 /* ---------- الأحداث ---------- */
 document.addEventListener('click', function(e){
-  const el = e.target.closest ? e.target.closest('[data-step],[data-go],[data-bad],[data-nudge],[data-in],[data-opt],[data-guard]') : null;
+  const el = e.target.closest ? e.target.closest('[data-step],[data-go],[data-bad],[data-nudge],[data-in],[data-opt],[data-guard],[data-arr],[data-arrdel],[data-arredit]') : null;
   const taskEl = e.target.closest ? e.target.closest('[data-task]') : null;
   const id = taskEl ? taskEl.getAttribute('data-task') : null;
 
   if(el && id){
+    if(el.hasAttribute('data-arr')){ arrAdd(id, el.getAttribute('data-arr')); return; }
+    if(el.hasAttribute('data-arrdel')){ arrDel(id, el.getAttribute('data-arrdel')); return; }
+    if(el.hasAttribute('data-arredit')){ arrEdit(id); return; }
     if(el.hasAttribute('data-guard') && el.hasAttribute('data-step')){
       const g = el.getAttribute('data-guard');
       if(GUARD[g] && GUARD[g](id) === false) return;
