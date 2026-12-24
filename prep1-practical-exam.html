@@ -692,28 +692,40 @@ footer{padding:24px 14px 10px;font-size:11px}
   .gcard{padding:12px}
 }
 
-/* ===== ترتيب الخطوات قبل التنفيذ ===== */
-.arr{border:1px solid #dbe3ee;border-radius:14px;padding:10px;background:#f8fafc;margin-top:10px}
-.arr-h{font-size:11.5px;font-weight:900;color:#0f172a;line-height:1.6}
-.arr-h .en{display:block;font-size:10.5px;font-weight:800;color:#475569;margin-top:2px}
-.arr-sub{font-size:10px;font-weight:900;color:#64748b;margin:9px 0 5px;letter-spacing:.2px}
-.arr-list{display:grid;gap:6px}
-.arr-b{display:flex;gap:8px;align-items:flex-start;text-align:right;border:1px solid #e2e8f0;background:#fff;border-radius:11px;padding:7px 9px;font-size:11.5px;font-weight:800;color:#1e293b;line-height:1.5;width:100%;cursor:pointer}
-.arr-b:hover{border-color:#a7f3d0;background:#f0fdf4}
-.arr-b .k{width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:#475569;display:grid;place-items:center;font-size:10px;font-weight:900;flex:none;margin-top:1px}
-.arr-b .en{display:block;direction:ltr;text-align:left;font-size:11.5px;color:#0f172a}
-.arr-b .ar{display:block;font-size:10.5px;font-weight:700;color:#64748b;margin-top:2px}
-.arr-b.on{background:#ecfdf5;border-color:#a7f3d0}
-.arr-b.on .k{background:#059669;color:#fff}
-.arr-b .x{color:#9f1239;font-weight:900;font-size:12px;flex:none;margin-top:1px}
-.arr-lock{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:10.5px;font-weight:900;color:#047857}
-.arr-lock button{border:1px solid #a7f3d0;background:#fff;color:#047857;border-radius:8px;padding:3px 9px;font-size:10.5px;font-weight:900}
-.runline{margin-top:9px;font-size:10.5px;font-weight:900;color:#0f172a;background:#eef2f7;border:1px solid #dbe3ee;border-radius:9px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px}
-.runline b{color:#047857}
-.tfb .spl{display:grid;gap:4px;margin-top:7px;font-size:11px;font-weight:800}
-.tfb .spl div{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:4px 8px}
-.arr-b .x{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:50%;width:20px;height:20px;display:grid;place-items:center;color:#64748b;font-size:13px;font-weight:900;flex:none;margin-top:1px;line-height:1}
-
+</style>
+<style>
+.wrap{max-width:1120px}
+.lab{display:grid;gap:12px;margin-top:12px;align-items:start;min-width:0}
+.lab>*{min-width:0;margin:0}
+@media(min-width:860px){.lab{grid-template-columns:310px minmax(0,1fr)}.sheet{position:sticky;top:120px}}
+.sheet{background:#fffdf5;border:1px solid #e7d9a8;border-radius:12px;overflow:hidden}
+.sh-h{background:#fdf3cd;padding:8px 12px;font-size:13px;font-weight:900;display:flex;justify-content:space-between;gap:8px}
+.sh-h small{color:#8a6d1d;direction:ltr}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;direction:ltr;text-align:left;gap:8px;padding:8px 10px;border-bottom:1px solid #f0e6c4}
+.sheet li.on{background:#e7f8ef}.sheet li.bad{background:#ffedef}
+.par{white-space:nowrap;font-weight:900;font-size:14px}.par b{display:inline-block;min-width:14px;text-align:center;color:#047857}
+.tx-en{display:block;font-size:12.5px;font-weight:800;line-height:1.45}
+.tx-ar{display:block;direction:rtl;text-align:right;font-size:11.5px;color:#64748b;font-weight:700}
+.sheet p{margin:0;padding:7px 10px;font-size:11px;color:#8a6d1d;font-weight:800}
+.mw{font-family:"Segoe UI",Tahoma,sans-serif;border-radius:6px}
+.mw .mbar .wc span:last-child:hover{background:#e81123;color:#fff}
+.chrome .ctab::after{content:"×";margin-left:14px;color:#64748b}
+.chrome .ctabs::after{content:"+";padding:3px 8px;font-size:15px}
+.nv{color:#5f6368;font-size:14px;white-space:nowrap}
+.chrome .cbody,.meet .mbody{min-height:330px}
+.desk{min-height:330px;border-radius:4px;background:linear-gradient(115deg,#001a4d,#0057b8 55%,#2aa8ff)}
+.desk .taskbar{height:34px;background:#101418;font-size:11px}
+.winlogo{font-size:17px}.wsearch{background:#fff;color:#555;padding:4px 10px;min-width:130px}
+.exp{display:flex;flex-direction:column}.exp .ribbon,.exp .exp-tb,.exp .tb{order:1}
+.exp .addr{order:2;border-bottom:1px solid #ddd}.exp .addr::before{content:"← → ↑";white-space:nowrap}
+.exp .split{order:3;min-height:250px}
+.rmenu{padding:3px 8px;font-size:11px;border-bottom:1px solid #ddd}
+.rar .rlist{margin-bottom:40px}
+.alogo{background:#fff;color:#a4373a;font-weight:900;padding:0 5px;border-radius:2px}
+.acc2 .rb svg{width:28px;height:28px}
+.acc2 .abody{min-height:270px}
+.cpl .cbody{min-height:260px}
 </style>
 </head>
 <body>
@@ -745,7 +757,7 @@ footer{padding:24px 14px 10px;font-size:11px}
         التقدم
       </span>
       <div class="bar"><i id="prog-bar"></i></div>
-      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">35</span></span>
+      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">27</span></span>
     </div>
   </div>
 </header>
@@ -767,10 +779,10 @@ footer{padding:24px 14px 10px;font-size:11px}
       <div class="brk">
         <div><span>أسئلة عملية</span><b class="num">8</b></div>
         <div><span>درجة كل سؤال</span><b class="num">3</b></div>
-        <div><span>ترتيب + تنفيذ</span><b class="num">35</b></div>
+        <div><span>خطوات على الشاشة</span><b class="num">27</b></div>
         <div class="hi"><span>الإجمالي</span><b class="num">24</b></div>
       </div>
-      <p class="pintro">كل سؤال فيه شاشة بتشبه البرنامج الحقيقي. نفّذ الخطوات بنفسك على الشاشة، والصفحة بتحكم على ترتيب اللي عملته، وبعد كل سؤال تشوف الترتيب الصح.
+      <p class="pintro">كل سؤال جنبه خطواته مكتوبة بنفس ترتيب ورقة الأسئلة، وقدامك شاشة بتشبه البرنامج الحقيقي. نفّذ الخطوات بنفسك على الشاشة، والصفحة بتحكم على ترتيب اللي عملته، وبعد كل سؤال تشوف الترتيب الصح.
         <span class="en">Every question is a working mock of the real program. Do the steps yourself, the page judges your order, then shows you the correct order.</span></p>
       <div class="fields">
         <div class="fld">
@@ -952,19 +964,6 @@ const ORDER = {};
 TASKS.forEach(function(t){ ORDER[t.id] = t.steps.map(function(s){ return s.k; }); });
 const TOT_STEPS = TASKS.reduce(function(a,t){ return a + t.steps.length; }, 0);
 const MAX_MARKS = TASKS.reduce(function(a,t){ return a + t.marks; }, 0);
-/* ترتيب الخطوات زي ما هي مكتوبة في ملف الـ PDF (مبعترة) — ده اللي الطالب بيشوفه ويرتّبه */
-const SHUF = {
-  q1: ['creds','create','tos','url','signin'],
-  q2: ['install','thispc','extract','setup'],
-  q3: ['table','create','qdesign'],
-  q4: ['later','share','newmeet'],
-  q5: ['fields','tabledesign','create'],
-  q6: ['devices','hw','add'],
-  q7: ['install','extract','setup'],
-  q8: ['blank','open','name']
-};
-const TOT_UNITS = TOT_STEPS + TASKS.length;
-
 
 /* أدوات مساعدة */
 const $ = function(id){ return document.getElementById(id); };
@@ -1037,7 +1036,7 @@ MOCK.q1 = function(s){
   if(s.stage === 'blank'){
     return '<div class="mw chrome" data-task="q1">' +
       '<div class="ctabs"><div class="ctab">◧ New Tab</div></div>' +
-      '<div class="curl"><span class="lock">🔍</span>' +
+      '<div class="curl"><span class="nv">←&nbsp; →&nbsp; ⟳</span><span class="lock">🔍</span>' +
         '<input data-in="url" value="' + esc(s.v.url || '') + '" placeholder="Search Google or type a URL" spellcheck="false" autocomplete="off">' +
       '</div>' +
       '<div class="sug">' +
@@ -1048,7 +1047,7 @@ MOCK.q1 = function(s){
       '</div></div>';
   }
   const bar = '<div class="ctabs"><div class="ctab">🔍 Google</div></div>' +
-    '<div class="curl"><span class="lock">🔒</span><input value="https://' + url + '" readonly tabindex="-1"></div>';
+    '<div class="curl"><span class="nv">←&nbsp; →&nbsp; ⟳</span><span class="lock">🔒</span><input value="https://' + url + '" readonly tabindex="-1"></div>';
   if(s.stage === 'home'){
     return '<div class="mw chrome" data-task="q1">' + bar +
       '<div class="cbody"><div class="gtop">' +
@@ -1117,7 +1116,7 @@ MOCK.q2 = function(s){
         '<div class="di2 hot" data-go="explorer"><span class="ic">🖥️</span>This PC</div>' +
         '<div class="di2 hot" data-nudge="سلة المحذوفات فاضية — الملف اللي نزّلته مش هنا|Recycle Bin is empty"><span class="ic">🗑️</span>Recycle Bin</div>' +
         '<div class="di2 hot" data-nudge="المتصفح مش محتاجينه دلوقتي — الملف اتنزّل خلاص|You do not need the browser now"><span class="ic">🌐</span>Chrome</div>' +
-        '<div class="taskbar"><span>⊞ Start</span><span>🔍</span><span style="margin-inline-start:auto">2:40 PM</span></div>' +
+        '<div class="taskbar"><span class="winlogo">⊞</span><span class="wsearch">🔍 Type here to search</span><span style="margin-inline-start:auto">2:40 PM</span></div>' +
       '</div></div>';
   }
   const nav = '<div class="h">Quick access</div>' +
@@ -1209,18 +1208,31 @@ function accWin(inner, o){
   o = o || {};
   const tabs = ['HOME','CREATE','EXTERNAL DATA','DATABASE TOOLS'];
   return '<div class="mw acc2" data-task="' + (o.task || 'q3') + '" style="position:relative">' +
-    '<div class="tb2"><span>🅰</span><span class="t">' + esc(o.title || 'StudentGrades.accdb - Access') + '</span><span style="opacity:.8">– □ ✕</span></div>' +
+    '<div class="tb2"><span class="alogo">A</span><span>💾 ↶ ↷</span><span class="t">' + esc(o.title || 'StudentGrades.accdb - Access') + '</span><span style="opacity:.8">– □ ✕</span></div>' +
     '<div class="tabs"><button type="button" class="tab file">FILE</button>' +
       tabs.map(function(k){
         return '<button type="button" class="tab' + (o.active === k ? ' on' : '') + (k === 'QUERY DESIGN' ? ' ctx' : '') + '"' +
-          (k === 'CREATE' ? ' data-step="' + (o.createStep || 'create') + '" data-stage="' + (o.createStage || 'create') + '"' : '') + '>' + k + '</button>';
+          (k === 'CREATE' && o.task !== 'q8' ? ' data-step="' + (o.createStep || 'create') + '" data-stage="' + (o.createStage || 'create') + '"' : '') + '>' + k.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); }) + '</button>';
       }).join('') + '</div>' +
     '<div class="rib">' + (o.ribbon || '') + '</div>' +
     '<div class="abody">' + (o.nav || '') + '<div class="adoc">' + inner + '</div></div>' +
     '<div style="background:#eef2f7;border-top:1px solid #dbe3ee;padding:3px 8px;font-size:9.5px;color:#475569;font-weight:800;display:flex;justify-content:space-between"><span>Ready</span><span>Access 2016</span></div>' +
     (o.ovl || '') + '</div>';
 }
+const G = '<svg viewBox="0 0 24 24" fill="none" stroke="#2b579a" stroke-width="1.6">';
+const T = '<rect x="3" y="4" width="18" height="16" fill="#fff"/><path d="M3 9h18M3 14h18M9 9v11M15 9v11"/>';
+const ICONS = {
+  'Table': G + T + '</svg>',
+  'Table Design': G + T + '<path d="M12 20l9-9" stroke="#e8a33d" stroke-width="3.5"/></svg>',
+  'Query Design': G + '<rect x="3" y="3" width="10" height="10" fill="#dbe8fb"/><path d="M13 21l8-8" stroke="#e8a33d" stroke-width="3.5"/><path d="M5 16v5h5"/></svg>',
+  'Query Wizard': G + '<rect x="3" y="7" width="12" height="13" fill="#dbe8fb"/><path d="M18 2v8M14 6h8" stroke="#e8a33d"/></svg>',
+  'Form': G + '<rect x="4" y="3" width="16" height="18" fill="#fff"/><path d="M7 8h3M12 8h5M7 13h3M12 13h5"/></svg>',
+  'Report': G + '<path d="M5 3h10l4 4v14H5z" fill="#fff"/><path d="M8 11h8M8 15h8"/></svg>',
+  'Save': G + '<path d="M4 4h13l3 3v13H4z" fill="#dbe8fb"/><path d="M8 4v5h8V4M7 20v-6h10v6"/></svg>',
+  'Run': '<svg viewBox="0 0 24 24"><path d="M11 3h3l-1 12h-1z M10.500 19h4v3h-4z" fill="#c42b1c"/></svg>'
+};
 function rb(ic, label, attrs){
+  ic = ICONS[label] || ic;
   return '<button type="button" class="rb hot" ' + (attrs || '') + '><span style="font-size:17px;line-height:1">' + ic + '</span><span>' + label + '</span></button>';
 }
 MOCK.q3 = function(s){
@@ -1277,7 +1289,7 @@ MOCK.q3 = function(s){
 /* ---------- Q4: اجتماع لوقت لاحق في Google Meet ---------- */
 MOCK.q4 = function(s){
   if(s.stage === 'dead') return deadView('q4', s, '📹');
-  const bar = '<div class="mn"><span class="lg">📹 Meet</span><span style="margin-inline-start:auto;font-size:10.5px;color:#5f6368;font-weight:800">abohamza@gmail.com</span></div>';
+  const bar = '<div class="ctabs"><div class="ctab">📹 Google Meet</div></div><div class="curl"><span class="nv">←&nbsp; →&nbsp; ⟳</span><span>🔒</span><input value="https://meet.google.com" readonly tabindex="-1"></div><div class="mn"><span class="lg">📹 Meet</span><span style="margin-inline-start:auto;font-size:10.5px;color:#5f6368;font-weight:800">abohamza@gmail.com</span></div>';
   const nav = '<div style="display:flex;gap:9px;font-size:10.5px;font-weight:800;color:#5f6368;padding:0 0 8px"><span>Home</span><span>Recent</span><span>Meetings</span><span>Settings</span></div>';
   if(s.stage === 'meet' || s.stage === 'menu'){
     const menu = s.stage === 'menu'
@@ -1287,7 +1299,7 @@ MOCK.q4 = function(s){
           '<div class="mi hot" data-nudge="ده بيحجز في Google Calendar مش في Meet|That schedules in Google Calendar">📅 Schedule in Google Calendar</div>' +
           '<div class="mi hot" data-nudge="ده بيجيب معلومات اجتماع موجود مش بيعمل واحد جديد|That gets joining info for an existing meeting">🔗 Get a joining info to share</div>' +
         '</div>' : '';
-    return '<div class="mw meet" data-task="q4">' + bar +
+    return '<div class="mw meet chrome" data-task="q4">' + bar +
       '<div class="mbody">' + nav +
         '<div class="newmeet">' +
           '<button type="button" class="nmbtn hot" data-step="newmeet" data-stage="menu">＋ New meeting ▾</button>' + menu +
@@ -1296,7 +1308,7 @@ MOCK.q4 = function(s){
       '</div></div>';
   }
   if(s.stage === 'ready'){
-    return '<div class="mw meet" data-task="q4">' + bar +
+    return '<div class="mw meet chrome" data-task="q4">' + bar +
       '<div class="mbody">' + nav +
         '<div class="ready"><h4 style="direction:ltr">Meeting ready</h4>' +
           '<p style="font-size:10.5px;color:#5f6368;margin:2px 0 7px">Share this link with the people you want to meet</p>' +
@@ -1305,7 +1317,7 @@ MOCK.q4 = function(s){
         '</div></div></div>';
   }
   if(s.stage === 'copied'){
-    return '<div class="mw meet" data-task="q4">' + bar +
+    return '<div class="mw meet chrome" data-task="q4">' + bar +
       '<div class="mbody">' + nav +
         '<div class="ready"><h4 style="direction:ltr">Meeting ready</h4>' +
           '<div style="background:#e6f4ea;border:1px solid #a8dab5;color:#137333;border-radius:6px;padding:5px 8px;font-size:10.5px;font-weight:800;margin:6px 0">✔ تم نسخ رابط الاجتماع — Link copied</div>' +
@@ -1313,7 +1325,7 @@ MOCK.q4 = function(s){
           '<div class="send"><input placeholder="Send to: name@email.com" data-in="to"><button type="button" class="gbtn blue hot" data-step="share" data-stage="done">Send</button></div>' +
         '</div></div></div>';
   }
-  return '<div class="mw meet" data-task="q4">' + bar +
+  return '<div class="mw meet chrome" data-task="q4">' + bar +
     '<div class="mbody">' + nav +
       '<div class="ready"><h4 style="direction:ltr">Invitation sent ✓</h4>' +
         '<p style="font-size:10.5px;color:#5f6368;margin:4px 0 0">The meeting link was sent to the people you chose. The room opens whenever you are ready.</p>' +
@@ -1349,12 +1361,12 @@ MOCK.q5 = function(s){
   const f = s.v.f1 || '';
   const grid = '<div style="font-size:10.5px;font-weight:800;color:#7f1d1d;margin-bottom:6px">Table1</div>' +
     '<table class="dsgrid"><tr><th>Field Name</th><th>Data Type</th><th>Description</th></tr>' +
-    '<tr><td class="fn" style="padding:0"><input data-in="f1" data-stepin="fields" data-stage="done" value="' + esc(f) + '" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td>' +
+    '<tr><td class="fn" style="padding:0"><input data-in="f1" value="' + esc(f) + '" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td>' +
       '<td style="color:#334155">Short Text</td><td></td></tr>' +
     '<tr><td class="fn" style="padding:0"><input data-in="f2" value="' + esc(s.v.f2 || '') + '" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td><td style="color:#334155">Short Text</td><td></td></tr>' +
     '<tr><td class="fn" style="padding:0"><input data-in="f3" value="' + esc(s.v.f3 || '') + '" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td><td style="color:#334155">Number</td><td></td></tr>' +
     '<tr><td class="fn" style="padding:0"><input data-in="f4" value="" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td><td style="color:#334155">Short Text</td><td></td></tr></table>' +
-    '<p style="font-size:10.5px;font-weight:800;color:#64748b;margin:7px 0 0">اكتب اسم الحقل في أول خانة Field Name (مثال: StudentID)</p>';
+    '<p style="font-size:10.5px;font-weight:800;color:#64748b;margin:7px 0 0">اكتب أسماء الحقول (مثال: StudentID) وبعدها اضغط Save 💾</p>';
   if(s.stage === 'done'){
     return accWin('<div style="font-size:12px;font-weight:900;color:#065f46;margin-bottom:8px">✔ تم إنشاء الجدول بأسماء الحقول</div>' +
       '<table class="dsgrid"><tr><th>Field Name</th><th>Data Type</th></tr>' +
@@ -1364,7 +1376,7 @@ MOCK.q5 = function(s){
       ribbon: '<div class="grp"><div class="its">' + rb('💾','Save') + '</div><div class="gn">Records</div></div>' });
   }
   return accWin(grid, { task:'q5', active:'CREATE', nav: nav, title:'StudentGrades.accdb - Table1',
-    ribbon: '<div class="grp"><div class="its">' + rb('👁','View', 'data-nudge="عرض الجدول مش هيضيف حقول|Datasheet view does not add fields"') + rb('💾','Save') + '</div><div class="gn">Views</div></div>' });
+    ribbon: '<div class="grp"><div class="its">' + rb('👁','View', 'data-nudge="عرض الجدول مش هيضيف حقول|Datasheet view does not add fields"') + rb('💾','Save','data-step="fields" data-guard="q5save" data-stage="done"') + '</div><div class="gn">Views</div></div>' });
 };
 
 /* ---------- Q6: تثبيت طابعة ---------- */
@@ -1381,7 +1393,7 @@ MOCK.q6 = function(s){
         '<div class="di2 hot" data-go="cpl"><span class="ic">⚙️</span>Control Panel</div>' +
         '<div class="di2 hot" data-nudge="ده بيفتح الملفات مش إعدادات الجهاز|That opens files, not the settings"><span class="ic">🖥️</span>This PC</div>' +
         '<div class="di2 hot" data-nudge="سلة المحذوفات مش هتضيف طابعة|Recycle Bin will not add a printer"><span class="ic">🗑️</span>Recycle Bin</div>' +
-        '<div class="taskbar"><span>⊞ Start</span><span>🔍</span><span style="margin-inline-start:auto">2:45 PM</span></div>' +
+        '<div class="taskbar"><span class="winlogo">⊞</span><span class="wsearch">🔍 Type here to search</span><span style="margin-inline-start:auto">2:45 PM</span></div>' +
       '</div></div>';
   }
   if(s.stage === 'cpl'){
@@ -1429,7 +1441,7 @@ MOCK.q7 = function(s){
   if(s.stage === 'rar'){
     const rb2 = function(ic, t, attrs){ return '<button type="button" class="rbtn hot" ' + (attrs || '') + '><span class="ic">' + ic + '</span>' + t + '</button>'; };
     return '<div class="mw rar" data-task="q7">' + mbar('🗜️', 'PrinterTools.rar - WinRAR', false) +
-      '<div class="rtb">' + rb2('➕','Add') + rb2('📤','Extract To', 'data-go="extractdlg"') + rb2('✔','Test', 'data-nudge="Test بيختبر الملف بس مش بيفك الضغط|Test only checks the archive"') +
+      '<div class="rmenu">File&emsp;Commands&emsp;Tools&emsp;Favorites&emsp;Options&emsp;Help</div><div class="rtb">' + rb2('➕','Add') + rb2('📤','Extract To', 'data-go="extractdlg"') + rb2('✔','Test', 'data-nudge="Test بيختبر الملف بس مش بيفك الضغط|Test only checks the archive"') +
         rb2('👁','View', 'data-nudge="View بيعرض الملف بس|View only previews it"') + rb2('🗑️','Delete', 'data-nudge="متسمحش الملف|Do not delete the file"') + rb2('🔍','Find') + '</div>' +
       '<table class="rlist"><tr><th></th><th>Name</th><th>Size</th><th>Type</th></tr>' +
         '<tr class="hot" data-step="setup" data-end="1"><td>⚙️</td><td><b>Setup.exe</b></td><td>6.4 MB</td><td>Application</td></tr>' + files +
@@ -1484,7 +1496,7 @@ MOCK.q8 = function(s){
         '<div class="di2 hot" data-step="open" data-stage="start"><span class="ic">🅰</span>Access</div>' +
         '<div class="di2 hot" data-nudge="Word بيعمل مستند مش قاعدة بيانات|Word makes documents, not databases"><span class="ic">📘</span>Word</div>' +
         '<div class="di2 hot" data-nudge="Excel شيتات مش قاعدة بيانات Access|Excel is a spreadsheet, not Access"><span class="ic">📗</span>Excel</div>' +
-        '<div class="taskbar"><span>⊞ Start</span><span>🔍</span><span style="margin-inline-start:auto">2:50 PM</span></div>' +
+        '<div class="taskbar"><span class="winlogo">⊞</span><span class="wsearch">🔍 Type here to search</span><span style="margin-inline-start:auto">2:50 PM</span></div>' +
       '</div></div>';
   }
   if(s.stage === 'start'){
@@ -1524,6 +1536,10 @@ MOCK.q8 = function(s){
 
 /* ---------- حراس الخطوات ---------- */
 const GUARD = {
+  q5save: function(id){
+    if(String(st(id).v.f1 || '').trim().length < 2){ nudge('اكتب اسم الحقل الأول قبل الحفظ', 'Type a field name first'); return false; }
+    return true;
+  },
   q1creds: function(id){
     const s = st(id);
     if(!String(s.v.user || '').trim()){
@@ -1593,44 +1609,12 @@ const START_STAGE = { q1:'blank', q2:'desktop', q3:'home', q4:'meet', q5:'home',
 
 const S = { started:false, submitted:false, name:'', num:'', t:{} };
 TASKS.forEach(function(t){
-  S.t[t.id] = { stage: START_STAGE[t.id], path: [], wrong: [], arr: [], arrDone:false, done:false, ok:false, marks:0, v:{} };
+  S.t[t.id] = { stage: START_STAGE[t.id], path: [], wrong: [], done:false, ok:false, marks:0, v:{} };
 });
 
 function taskOf(id){ return TASKS.filter(function(t){ return t.id === id; })[0]; }
 function stepOf(t, k){ return t.steps.filter(function(s){ return s.k === k; })[0]; }
 function st(id){ return S.t[id]; }
-
-/* ---------- ترتيب الخطوات ---------- */
-function arrAdd(id, k){
-  const t = taskOf(id), s = st(id);
-  if(s.done || s.arrDone) return;
-  if(s.arr.indexOf(k) >= 0) return;
-  s.arr.push(k);
-  sfx('click');
-  if(s.arr.length === t.steps.length){
-    s.arrDone = true;
-    toast('الترتيب اتسجل — نفّذه على الشاشة تحت', 'Order locked — now do it on the screen');
-  }
-  renderTask(t);
-  updateProgress();
-}
-function arrDel(id, k){
-  const t = taskOf(id), s = st(id);
-  if(s.done) return;
-  const i = s.arr.indexOf(k);
-  if(i < 0) return;
-  s.arr.splice(i, 1);
-  s.arrDone = false;
-  sfx('click');
-  renderTask(t);
-  updateProgress();
-}
-function arrEdit(id){
-  const t = taskOf(id), s = st(id);
-  if(s.done || s.path.length) return;
-  s.arrDone = false;
-  renderTask(t);
-}
 
 /* ---------- تنفيذ خطوة ---------- */
 function doStep(id, k, stage){
@@ -1674,12 +1658,8 @@ function judge(t){
   const mine  = s.path.join('|');
   s.done = true;
   const orderOk = (mine === right);
-  s.execOk = orderOk;
-  s.arrOK = (s.arr.join('|') === right);
-  s.arrPts = s.arrOK ? 1 : 0;
-  s.execPts = orderOk ? (s.wrong.length ? 1 : 2) : 0;
-  s.marks = s.arrPts + s.execPts;
-  s.ok = (s.marks === t.marks);
+  s.ok = orderOk && s.wrong.length === 0;
+  s.marks = s.ok ? t.marks : (orderOk ? 2 : 0);
   s.stage = 'done';
   sfx(s.ok ? 'ok' : 'bad');
   renderTask(t);
@@ -1692,13 +1672,7 @@ function judge(t){
 
 function endTask(id){
   const t = taskOf(id), s = st(id);
-  s.done = true;
-  s.arrOK = (s.arr.join('|') === ORDER[id].join('|'));
-  s.arrPts = s.arrOK ? 1 : 0;
-  s.execOk = false; s.execPts = 0;
-  s.marks = s.arrPts;
-  s.ok = false;
-  s.stage = 'done';
+  s.done = true; s.ok = false; s.marks = 0; s.stage = 'done';
   sfx('bad');
   renderTask(t);
   updateProgress();
@@ -1709,37 +1683,22 @@ function endTask(id){
 }
 
 /* ---------- الرسم ---------- */
-function runline(t){
+const PDF_ORDER = {
+  q1:['creds','create','tos','url','signin'], q2:['install','thispc','extract','setup'],
+  q3:['table','create','qdesign'], q4:['later','share','newmeet'],
+  q5:['fields','tabledesign','create'], q6:['devices','hw','add'],
+  q7:['install','extract','setup'], q8:['blank','open','name']
+};
+function stepsHtml(t){
   const s = st(t.id);
-  return '<div class="runline"><span>على الشاشة <span class="en">On the screen</span></span><span dir="ltr" style="unicode-bidi:isolate"><b class="num">' + s.path.length + '</b> / ' + t.steps.length + '</span></div>';
-}
-
-function arrHtml(t){
-  const s = st(t.id);
-  const placed = s.arr.map(function(k, i){
-    const sp = stepOf(t, k);
-    const editable = (!s.arrDone && !s.done);
-    return '<button type="button" class="arr-b on"' + (editable ? ' data-arrdel="' + k + '"' : '') + '>' +
-      '<span class="k">' + (i + 1) + '</span>' +
-      '<span><span class="en">' + esc(sp.en) + '</span><span class="ar">' + esc(sp.ar) + '</span></span>' +
-      (editable ? '<span class="x" title="شيل الخطوة">−</span>' : '') + '</button>';
-  }).join('');
-  const pool = SHUF[t.id].filter(function(k){ return s.arr.indexOf(k) < 0; }).map(function(k){
-    const sp = stepOf(t, k);
-    return '<button type="button" class="arr-b" data-arr="' + k + '">' +
-      '<span class="k">+</span><span><span class="en">' + esc(sp.en) + '</span><span class="ar">' + esc(sp.ar) + '</span></span></button>';
-  }).join('');
-  if(s.arrDone){
-    return '<div class="arr" data-task="' + t.id + '"><div class="arr-h">ترتيبك للخطوات <span class="en">Your order of the steps</span></div>' +
-      '<div class="arr-list" style="margin-top:8px">' + placed + '</div>' +
-      (s.done || s.path.length ? '' : '<div class="arr-lock"><span>الترتيب اتسجل</span><button type="button" data-arredit="' + t.id + '">عدّل الترتيب</button></div>') +
-      '</div>';
-  }
-  return '<div class="arr" data-task="' + t.id + '">' +
-    '<div class="arr-h">رتّب خطوات السؤال: اضغط على الخطوة بالترتيب اللي تشوفه صح <span class="en">Put the steps in order first: tap them in the order you think is right. Tap a step in your order to take it out.</span></div>' +
-    (placed ? '<div class="arr-sub">ترتيبك — YOUR ORDER</div><div class="arr-list">' + placed + '</div>' : '') +
-    (pool ? '<div class="arr-sub">الخطوات — THE STEPS</div><div class="arr-list">' + pool + '</div>' : '') +
-  '</div>';
+  return '<aside class="sheet"><div class="sh-h">رتّب الخطوات ونفّذها<small>Arrange the steps</small></div><ul>' +
+    PDF_ORDER[t.id].map(function(k){
+      const sp = stepOf(t, k), i = s.path.indexOf(k);
+      const cls = s.done ? (i === ORDER[t.id].indexOf(k) ? 'on' : 'bad') : (i >= 0 ? 'on' : '');
+      return '<li class="' + cls + '"><span class="par">( <b>' + (i >= 0 ? i + 1 : '&nbsp;') + '</b> )</span>' +
+        '<span><span class="tx-en">' + esc(sp.en) + '</span><span class="tx-ar">' + esc(sp.ar) + '</span></span></li>';
+    }).join('') +
+    '</ul><p>' + (s.done ? 'انتهى السؤال' : 'نفّذ على الشاشة، ورقم كل خطوة هيتكتب بين القوسين') + '</p></aside>';
 }
 
 function fbHtml(t){
@@ -1747,27 +1706,18 @@ function fbHtml(t){
   if(!s.done) return '';
   const okCls = s.ok ? 'ok' : 'no';
   const head = s.ok
-    ? '<span class="h">✔ كل حاجة صح — ' + s.marks + ' من ' + t.marks + ' <span class="en">All correct</span></span>'
-    : (s.marks > 0
-        ? '<span class="h">⚠ جزء صح — ' + s.marks + ' من ' + t.marks + ' <span class="en">Partly correct</span></span>'
-        : '<span class="h">✘ مش صح — 0 من ' + t.marks + ' <span class="en">Not correct</span></span>');
+    ? '<span class="h">✔ الترتيب صح — ' + t.marks + ' من ' + t.marks + ' <span class="en">Correct order</span></span>'
+    : (s.marks === 2
+        ? '<span class="h">⚠ الترتيب صح بس فيه محاولة غلط — 2 من 3 <span class="en">Right order, one wrong step</span></span>'
+        : '<span class="h">✘ الترتيب مش مظبوط — 0 من 3 <span class="en">Wrong order</span></span>');
   let out = '<div class="tfb ' + okCls + '" id="fb-' + t.id + '">' + head;
-  out += '<div class="spl">' +
-    '<div><span>ترتيب الخطوات <span class="en">Order of the steps</span></span><b dir="ltr" style="unicode-bidi:isolate">' + (s.arrOK ? '✔ ' : '✘ ') + s.arrPts + ' / 1</b></div>' +
-    '<div><span>التنفيذ على الشاشة <span class="en">Doing it on the screen</span></span><b dir="ltr" style="unicode-bidi:isolate">' + (s.execPts === 2 ? '✔ ' : s.execPts === 1 ? '⚠ ' : '✘ ') + s.execPts + ' / 2</b></div>' +
-  '</div>';
-  if(!s.arrOK){
-    out += '<div style="margin-top:8px;font-size:11px;font-weight:800">ترتيبك إنت <span class="en">The order you chose</span></div><ol>';
-    s.arr.forEach(function(k){ const sp = stepOf(t, k); out += '<li><span class="en">' + esc(sp.en) + '</span><span style="font-size:10.5px;color:#475569">' + esc(sp.ar) + '</span></li>'; });
-    out += '</ol>';
-  }
-  out += '<div style="margin-top:8px;font-size:11px;font-weight:800">الترتيب الصح <span class="en">The correct order</span></div><ol>';
+  out += '<div style="margin-top:6px;font-size:11px;font-weight:800">الترتيب الصح <span class="en">The correct order</span></div><ol>';
   t.steps.forEach(function(sp){
     out += '<li><span class="en">' + esc(sp.en) + '</span><span style="font-size:10.5px;color:#475569">' + esc(sp.ar) + '</span></li>';
   });
   out += '</ol>';
   if(s.wrong.length){
-    out += '<div class="mine">محاولات غلط على الشاشة: ' + s.wrong.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+    out += '<div class="mine">محاولات غلط: ' + s.wrong.map(function(w){ return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
   }
   out += '<div class="why"><b>ليه؟</b> ' + esc(t.why) + '</div></div>';
   return out;
@@ -1782,20 +1732,12 @@ function cardHtml(t){
     '<div class="sec-head deep">' +
       '<span class="no" style="direction:ltr">Q' + t.n + '</span>' +
       '<div class="tt"><h2>' + esc(t.en) + '</h2><div class="ar">' + esc(t.ar) + '</div></div>' +
-      '<span class="marks num">' + t.marks + ' درجات</span>' +
+      badge +
     '</div>' +
     '<div class="sec-body">' +
       '<div class="q' + (s.done ? ' answered' : '') + '" id="q-' + t.id + '">' +
-        '<div class="q-h">' +
-          '<span class="qn">Q' + t.n + '</span>' +
-          '<div class="q-t">' +
-            '<p class="q-en">' + esc(t.en) + ' ' + badge + '</p>' +
-            '<p class="q-ar">' + esc(t.ar) + '</p>' +
-          '</div>' +
-        '</div>' +
-        arrHtml(t) +
-        (s.arrDone ? runline(t) : '') +
-        (s.arrDone ? '<div class="q-sim" id="sim-' + t.id + '">' + (MOCK[t.id] ? MOCK[t.id](s, t) : '') + '</div>' : '') +
+        '<div class="lab">' + stepsHtml(t) +
+        '<div class="q-sim" id="sim-' + t.id + '">' + (MOCK[t.id] ? MOCK[t.id](s, t) : '') + '</div></div>' +
         '<div id="fb-' + t.id + '-wrap">' + fbHtml(t) + '</div>' +
       '</div>' +
     '</div>' +
@@ -1814,10 +1756,10 @@ function renderAll(){
 
 function updateProgress(){
   let done = 0;
-  TASKS.forEach(function(t){ const s = st(t.id); done += s.path.length + (s.arrDone ? 1 : 0); });
+  TASKS.forEach(function(t){ done += st(t.id).path.length; });
   $('prog-done').textContent = done;
-  $('prog-total').textContent = TOT_UNITS;
-  $('prog-bar').style.width = Math.round(done / TOT_UNITS * 100) + '%';
+  $('prog-total').textContent = TOT_STEPS;
+  $('prog-bar').style.width = Math.round(done / TOT_STEPS * 100) + '%';
 }
 
 /* ---------- الفحص قبل التسليم ---------- */
@@ -1877,10 +1819,6 @@ function renderReview(){
       '<div class="hd"><span class="tag">' + tag + '</span><span class="st num">' + s.marks + ' / ' + t.marks + '</span></div>' +
       '<p class="q-en" style="margin-top:6px">' + esc(t.en) + '</p>' +
       '<p class="q-ar">' + esc(t.ar) + '</p>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;font-weight:900">' +
-        '<span style="background:' + (s.arrOK ? '#ecfdf5' : '#fff1f2') + ';border:1px solid ' + (s.arrOK ? '#a7f3d0' : '#fecdd3') + ';border-radius:8px;padding:2px 8px">الترتيب: ' + (s.arrOK ? '✔ صح' : '✘ غلط') + ' <span dir="ltr" style="unicode-bidi:isolate">(' + s.arrPts + '/1)</span></span>' +
-        '<span style="background:' + (s.execPts === 2 ? '#ecfdf5' : '#fff1f2') + ';border:1px solid ' + (s.execPts === 2 ? '#a7f3d0' : '#fecdd3') + ';border-radius:8px;padding:2px 8px">التنفيذ: ' + (s.execPts === 2 ? '✔ صح' : s.execPts === 1 ? '⚠ جزئي' : '✘ غلط') + ' <span dir="ltr" style="unicode-bidi:isolate">(' + s.execPts + '/2)</span></span>' +
-      '</div>' +
       '<div class="ans"><b>خطواتك <span class="en">Your steps</span>:</b>' + mine +
         '<b style="display:block;margin-top:8px">الترتيب الصح <span class="en">Correct order</span>:</b>' + right + '</div>' +
       (s.wrong.length ? '<div style="font-size:10.5px;font-weight:800;color:#9a3412;margin-top:6px">محاولات غلط: ' + s.wrong.map(function(w){ return '<span style="background:#fff;border:1px solid #fed7aa;border-radius:6px;padding:1px 6px;margin:2px 3px 0 0;display:inline-block">' + esc(w) + '</span>'; }).join('') + '</div>' : '') +
@@ -1982,14 +1920,11 @@ let sent = false;
 
 /* ---------- الأحداث ---------- */
 document.addEventListener('click', function(e){
-  const el = e.target.closest ? e.target.closest('[data-step],[data-go],[data-bad],[data-nudge],[data-in],[data-opt],[data-guard],[data-arr],[data-arrdel],[data-arredit]') : null;
+  const el = e.target.closest ? e.target.closest('[data-step],[data-go],[data-bad],[data-nudge],[data-in],[data-opt],[data-guard]') : null;
   const taskEl = e.target.closest ? e.target.closest('[data-task]') : null;
   const id = taskEl ? taskEl.getAttribute('data-task') : null;
 
   if(el && id){
-    if(el.hasAttribute('data-arr')){ arrAdd(id, el.getAttribute('data-arr')); return; }
-    if(el.hasAttribute('data-arrdel')){ arrDel(id, el.getAttribute('data-arrdel')); return; }
-    if(el.hasAttribute('data-arredit')){ arrEdit(id); return; }
     if(el.hasAttribute('data-guard') && el.hasAttribute('data-step')){
       const g = el.getAttribute('data-guard');
       if(GUARD[g] && GUARD[g](id) === false) return;
