@@ -727,6 +727,36 @@ footer{padding:24px 14px 10px;font-size:11px}
 .acc2 .abody{min-height:270px}
 .cpl .cbody{min-height:260px}
 </style>
+<style>
+#qnav{display:flex;gap:6px;justify-content:center;overflow-x:auto;padding:6px 10px;direction:ltr}
+#qnav button{flex:none;min-width:40px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;border-radius:8px;padding:3px 8px;font-weight:900;cursor:pointer}
+#qnav button.on{background:#059669;color:#fff;border-color:#34d399}
+#parts .card{scroll-margin-top:165px}
+@media(min-width:860px){.sheet{top:165px}}
+.gm-h{display:flex;gap:9px;align-items:center;padding:7px 10px;background:#f6f8fc;font-size:14px}
+.gm-logo{font-size:15px;color:#5f6368;white-space:nowrap}.gm-logo b{color:#ea4335;font-size:18px}
+.gm-s{flex:1;min-width:0;white-space:nowrap;overflow:hidden;background:#eaf1fb;border-radius:20px;padding:5px 12px;font-size:12px;color:#5f6368}
+.gm-gear{border:0;background:transparent;font-size:20px;border-radius:50%;padding:0 4px}
+.gm-av{background:#e8710a;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-size:11px;flex:none}
+.gm-b{display:flex;min-height:300px;background:#f6f8fc}
+.gm-side{width:104px;flex:none;padding:6px;font-size:11.5px}.gm-side div{padding:4px 8px;border-radius:12px}.gm-side .on{background:#d3e3fd;font-weight:800}
+.gm-c{display:inline-block;background:#c2e7ff;border-radius:12px;padding:9px 13px;font-weight:800;margin-bottom:8px}
+.gm-main{flex:1;min-width:0;background:#fff;border-radius:12px 12px 0 0;position:relative}
+.gm-m{display:flex;gap:8px;padding:8px;border-bottom:1px solid #eee;font-size:11.5px;white-space:nowrap;overflow:hidden}
+.gm-quick{position:absolute;inset:0 0 0 auto;width:190px;background:#fff;box-shadow:-4px 0 16px #0003;padding:10px;display:flex;flex-direction:column;gap:12px;z-index:2}
+.gm-set{padding:8px 10px;font-size:11.5px}.gm-set h4{margin:0 0 6px;font-size:14px}
+.gm-tabs{display:flex;flex-wrap:wrap;gap:10px;border-bottom:1px solid #ddd;color:#5f6368}.gm-tabs b{color:#1a73e8;border-bottom:3px solid #1a73e8}
+.gm-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.gm-row>b{width:70px;flex:none}
+.gm-sel{border:1px solid #777;background:#fff;border-radius:3px;padding:3px 8px}
+.gm-list{border:1px solid #777;max-width:170px;background:#fff;max-height:110px;overflow:auto}.gm-list div{padding:3px 8px}.gm-list div:hover{background:#1a73e8;color:#fff}
+.gm-act{display:flex;gap:8px;justify-content:center;padding:10px}
+.gm-ar{text-align:right}.gm-ar .gm-logo{direction:ltr}
+.vmenu{position:absolute;top:96px;left:8px;background:#fff;border:1px solid #999;box-shadow:0 6px 16px #0004;z-index:6;font-size:12px}.vmenu div{padding:7px 18px}.vmenu div:hover{background:#f5d9a8}
+.xs{overflow-x:auto}.q10g{min-width:430px;margin-top:8px}
+.dtitle{display:inline-block;border:1px solid #bbb;border-bottom:0;padding:3px 12px;font-size:11px;font-weight:800}
+.recn{font-size:10px;color:#555;border-top:1px solid #ddd;margin-top:10px;padding-top:3px}
+</style>
+<style>.dtype{width:100%;border:0;background:#fff;font:inherit;font-size:11px;padding:4px 2px}.dtype:focus{outline:2px solid #f59e0b;outline-offset:-2px}</style>
 </head>
 <body>
 <header class="top">
@@ -757,9 +787,10 @@ footer{padding:24px 14px 10px;font-size:11px}
         التقدم
       </span>
       <div class="bar"><i id="prog-bar"></i></div>
-      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">27</span></span>
+      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">34</span></span>
     </div>
   </div>
+<nav id="qnav" hidden></nav>
 </header>
 
 <main class="wrap" id="exam">
@@ -773,14 +804,14 @@ footer{padding:24px 14px 10px;font-size:11px}
         <h2>بيانات الطالب</h2>
         <div class="ar">مطلوبة لتسجيل الدرجة في الشيت</div>
       </div>
-      <span class="marks num"><span>24</span> درجة</span>
+      <span class="marks num"><span>30</span> درجة</span>
     </div>
     <div class="stu">
       <div class="brk">
-        <div><span>أسئلة عملية</span><b class="num">8</b></div>
+        <div><span>أسئلة عملية</span><b class="num">10</b></div>
         <div><span>درجة كل سؤال</span><b class="num">3</b></div>
-        <div><span>خطوات على الشاشة</span><b class="num">27</b></div>
-        <div class="hi"><span>الإجمالي</span><b class="num">24</b></div>
+        <div><span>خطوات على الشاشة</span><b class="num">34</b></div>
+        <div class="hi"><span>الإجمالي</span><b class="num">30</b></div>
       </div>
       <p class="pintro">كل سؤال جنبه خطواته مكتوبة بنفس ترتيب ورقة الأسئلة، وقدامك شاشة بتشبه البرنامج الحقيقي. نفّذ الخطوات بنفسك على الشاشة، والصفحة بتحكم على ترتيب اللي عملته، وبعد كل سؤال تشوف الترتيب الصح.
         <span class="en">Every question is a working mock of the real program. Do the steps yourself, the page judges your order, then shows you the correct order.</span></p>
@@ -836,7 +867,7 @@ footer{padding:24px 14px 10px;font-size:11px}
       <div class="res-cls num" id="res-num">رقم الطالب: —</div>
       <div class="scorebox">
         <div class="l">Total Score</div>
-        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">24</span></small></div>
+        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">30</span></small></div>
         <div class="pc">النسبة <span class="num" id="res-pct" dir="ltr">0%</span></div>
         <div class="parts" id="res-parts"></div>
       </div>
@@ -925,7 +956,7 @@ const TASKS = [
     steps:[
       { k:'create',      en:'Select Create',      ar:'اختر Create' },
       { k:'tabledesign', en:'Select Table Design', ar:'اختر Table Design' },
-      { k:'fields',      en:'Type the field names', ar:'اكتب أسماء الحقول' }
+      { k:'fields', en:'Type the field names and choose data types', ar:'اكتب أسماء الحقول واختر أنواعها (AutoNumber و Short Text)' }
     ],
     why:'الجدول في Access بيبدأ من تبويب Create، وبعدها Table Design (مش Table)، وبعد ما شبكة التصميم تفتح تكتب أسماء الحقول في عمود Field Name.'
   },
@@ -958,6 +989,23 @@ const TASKS = [
       { k:'name',  en:'Type the database name, then click Create',            ar:'اكتب اسم قاعدة البيانات، ثم اضغط Create' }
     ],
     why:'بتفتح البرنامج الأول، وبعدها تختار Blank desktop database، وبعدها تكتب اسم قاعدة البيانات وتضغط Create عشان الملف يتعمل.'
+  },
+  { id:'q9', n:9, marks:3, en:'Change the Gmail interface language to Arabic.', ar:'تغيير لغة واجهة البريد الإلكتروني Gmail إلى العربية.',
+    steps:[
+      { k:'gear', en:'Click the Settings icon', ar:'اضغط على أيقونة الإعدادات ⚙' },
+      { k:'all', en:'Choose “See all settings”', ar:'اختر See all settings' },
+      { k:'arabic', en:'From General, select Arabic under “Gmail display language”', ar:'من General اختر العربية من Gmail display language' },
+      { k:'save', en:'Click Save Changes', ar:'اضغط Save Changes' }
+    ],
+    why:'اللغة بتتغير من أيقونة الإعدادات ثم See all settings ثم تبويب General، ومش بتتطبق غير بعد Save Changes.'
+  },
+  { id:'q10', n:10, marks:3, en:'Hide the English grade and ICT grade fields from the query result.', ar:'إخفاء حقلي درجة English ودرجة ICT من نتيجة الاستعلام.',
+    steps:[
+      { k:'design', en:'From the View menu, choose Design View', ar:'من قائمة View اختر Design View' },
+      { k:'uncheck', en:'In the Show row, uncheck English grade and ICT grade', ar:'في صف Show شيل علامة ✓ من English grade و ICT grade' },
+      { k:'run', en:'Click the Run icon', ar:'اضغط على Run' }
+    ],
+    why:'الإخفاء بيتم من صف Show في Design View. الحقل بيفضل موجود في الجدول، لكنه مش بيظهر في نتيجة الاستعلام بعد Run.'
   }
 ];
 const ORDER = {};
@@ -1212,7 +1260,7 @@ function accWin(inner, o){
     '<div class="tabs"><button type="button" class="tab file">FILE</button>' +
       tabs.map(function(k){
         return '<button type="button" class="tab' + (o.active === k ? ' on' : '') + (k === 'QUERY DESIGN' ? ' ctx' : '') + '"' +
-          (k === 'CREATE' && o.task !== 'q8' ? ' data-step="' + (o.createStep || 'create') + '" data-stage="' + (o.createStage || 'create') + '"' : '') + '>' + k.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); }) + '</button>';
+          (k === 'CREATE' && ['q8','q10'].indexOf(o.task) < 0 ? ' data-step="' + (o.createStep || 'create') + '" data-stage="' + (o.createStage || 'create') + '"' : '') + '>' + k.toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); }) + '</button>';
       }).join('') + '</div>' +
     '<div class="rib">' + (o.ribbon || '') + '</div>' +
     '<div class="abody">' + (o.nav || '') + '<div class="adoc">' + inner + '</div></div>' +
@@ -1358,21 +1406,18 @@ MOCK.q5 = function(s){
           rb('▦','Table Design', 'data-step="tabledesign" data-stage="tabledesign"') + '</div><div class="gn">Tables</div></div>' +
         '<div class="grp"><div class="its">' + rb('🔗','Query Design', 'data-nudge="ده بيعمل استعلام مش جدول|That creates a query, not a table"') + rb('📝','Form', 'data-nudge="ده بيعمل نموذج مش جدول|That creates a form"') + '</div><div class="gn">Queries &amp; Forms</div></div>' });
   }
-  const f = s.v.f1 || '';
-  const grid = '<div style="font-size:10.5px;font-weight:800;color:#7f1d1d;margin-bottom:6px">Table1</div>' +
-    '<table class="dsgrid"><tr><th>Field Name</th><th>Data Type</th><th>Description</th></tr>' +
-    '<tr><td class="fn" style="padding:0"><input data-in="f1" value="' + esc(f) + '" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td>' +
-      '<td style="color:#334155">Short Text</td><td></td></tr>' +
-    '<tr><td class="fn" style="padding:0"><input data-in="f2" value="' + esc(s.v.f2 || '') + '" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td><td style="color:#334155">Short Text</td><td></td></tr>' +
-    '<tr><td class="fn" style="padding:0"><input data-in="f3" value="' + esc(s.v.f3 || '') + '" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td><td style="color:#334155">Number</td><td></td></tr>' +
-    '<tr><td class="fn" style="padding:0"><input data-in="f4" value="" placeholder="Click to Add" autocomplete="off" spellcheck="false"></td><td style="color:#334155">Short Text</td><td></td></tr></table>' +
-    '<p style="font-size:10.5px;font-weight:800;color:#64748b;margin:7px 0 0">اكتب أسماء الحقول (مثال: StudentID) وبعدها اضغط Save 💾</p>';
+  const TYPES = ['Short Text','AutoNumber','Number','Date/Time','Yes/No'];
+  const typeOf = function(i){ return s.v['t' + i] || 'Short Text'; };
+  const rows = [1,2,3,4].map(function(i){
+    return '<tr><td class="fn" style="padding:0"><input data-in="f' + i + '" value="' + esc(s.v['f' + i] || '') + '" placeholder="Field Name" autocomplete="off" spellcheck="false"></td>' +
+      '<td style="padding:0"><select class="dtype" data-in="t' + i + '">' + TYPES.map(function(x){ return '<option' + (typeOf(i) === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></td><td></td></tr>';
+  }).join('');
+  const grid = '<div class="dtitle">▦ Table1</div><table class="dsgrid"><tr><th>Field Name</th><th>Data Type</th><th>Description</th></tr>' + rows + '</table>' +
+    '<p style="font-size:11px;font-weight:800;color:#64748b;margin:7px 0 0;direction:rtl;text-align:right">مثال: StudentID نوعه AutoNumber، و StudentName نوعه Short Text، وبعدها اضغط Save 💾</p>';
   if(s.stage === 'done'){
-    return accWin('<div style="font-size:12px;font-weight:900;color:#065f46;margin-bottom:8px">✔ تم إنشاء الجدول بأسماء الحقول</div>' +
+    return accWin('<div style="font-size:12px;font-weight:900;color:#065f46;margin-bottom:8px">✔ تم إنشاء الجدول</div>' +
       '<table class="dsgrid"><tr><th>Field Name</th><th>Data Type</th></tr>' +
-      '<tr><td>' + esc(f || 'StudentID') + '</td><td>Short Text</td></tr>' +
-      '<tr><td>' + esc(s.v.f2 || 'StudentName') + '</td><td>Short Text</td></tr>' +
-      '<tr><td>' + esc(s.v.f3 || 'Grade') + '</td><td>Number</td></tr></table>', { task:'q5', active:'CREATE', nav: nav,
+      [1,2,3,4].filter(function(i){ return String(s.v['f' + i] || '').trim(); }).map(function(i){ return '<tr><td>' + esc(s.v['f' + i]) + '</td><td>' + typeOf(i) + '</td></tr>'; }).join('') + '</table>', { task:'q5', active:'CREATE', nav: nav,
       ribbon: '<div class="grp"><div class="its">' + rb('💾','Save') + '</div><div class="gn">Records</div></div>' });
   }
   return accWin(grid, { task:'q5', active:'CREATE', nav: nav, title:'StudentGrades.accdb - Table1',
@@ -1534,10 +1579,76 @@ MOCK.q8 = function(s){
     { task:'q8', active:'HOME', title:(s.v.dbname || 'Database1.accdb') + ' - Access' });
 };
 
+/* ---------- Q9: لغة Gmail ---------- */
+MOCK.q9 = function(s){
+  const ar = s.stage === 'done' && s.path.indexOf('save') >= 0;
+  const top = '<div class="ctabs"><div class="ctab">' + (ar ? 'البريد الوارد' : 'Inbox') + ' - Gmail</div></div><div class="curl"><span class="nv">← → ⟳</span><span>🔒</span><input value="https://mail.google.com" readonly tabindex="-1"></div>';
+  const head = '<div class="gm-h"><span>☰</span><span class="gm-logo"><b>M</b> Gmail</span><span class="gm-s">🔍 ' + (ar ? 'البحث في البريد' : 'Search mail') + '</span><span>?</span>' +
+    '<button type="button" class="gm-gear hot" ' + (s.stage === 'inbox' ? 'data-step="gear" data-stage="quick"' : '') + ' title="Settings">⚙</button><span>⠿</span><span class="gm-av">S</span></div>';
+  const side = '<div class="gm-side"><span class="gm-c">✎ ' + (ar ? 'إنشاء' : 'Compose') + '</span>' +
+    (ar ? ['البريد الوارد','المميّزة بنجمة','المؤجّلة','المُرسَلة','المسودات'] : ['Inbox','Starred','Snoozed','Sent','Drafts']).map(function(x,i){ return '<div class="' + (i ? '' : 'on') + '">' + x + '</div>'; }).join('') + '</div>';
+  const mails = (ar ? [['فريق Gmail','مرحبًا بك في بريدك الجديد'],['Google','تنبيه أمان'],['مدرسة المستقبل','جدول الاختبار العملي']] : [['Gmail Team','Welcome to your new inbox'],['Google','Security alert'],['Future School','Practical exam timetable']])
+    .map(function(m){ return '<div class="gm-m"><span>☐ ☆</span><b>' + m[0] + '</b><span>' + m[1] + '</span></div>'; }).join('');
+  let main = mails;
+  if(s.stage === 'quick') main = '<div class="gm-quick"><b>Quick settings ✕</b><button type="button" class="gbtn hot" data-step="all" data-stage="general">See all settings</button><small>Density<br>◉ Default ○ Compact</small><small>Theme<br>▦ ▦ ▦</small></div>' + mails;
+  if(['general','drop','chosen'].indexOf(s.stage) >= 0){
+    const list = s.stage === 'drop' ? '<div class="gm-list">' + ['English (UK)','Español','Français','العربية','فارسی','हिन्दी'].map(function(l){
+      return '<div class="hot" ' + (l === 'العربية' ? 'data-step="arabic" data-stage="chosen"' : 'data-nudge="اختار العربية|Choose Arabic"') + '>' + l + '</div>'; }).join('') + '</div>' : '';
+    main = '<div class="gm-set"><h4>Settings</h4><div class="gm-tabs"><b>General</b><span>Labels</span><span>Inbox</span><span>Accounts and Import</span><span>Themes</span></div>' +
+      '<div class="gm-row"><b>Language:</b><div>Gmail display language: <button type="button" class="gm-sel hot" ' + (s.stage === 'chosen' ? '' : 'data-go="drop"') + '>' + (s.stage === 'chosen' ? 'العربية' : 'English (US)') + ' ▾</button>' + list + '</div></div>' +
+      '<div class="gm-row"><b>Page size:</b><div>Show 50 conversations per page</div></div>' +
+      '<div class="gm-row"><b>Undo Send:</b><div>Send cancellation period: 5 seconds</div></div>' +
+      '<div class="gm-act"><button type="button" class="gbtn hot" ' + (s.stage === 'chosen' ? 'data-step="save" data-stage="done"' : 'data-nudge="اختار العربية الأول|Select Arabic first"') + '>Save Changes</button><button type="button" class="gbtn">Cancel</button></div></div>';
+  }
+  return '<div class="mw chrome gm" data-task="q9">' + top + '<div' + (ar ? ' dir="rtl" class="gm-ar"' : '') + '>' + head + '<div class="gm-b">' + side + '<div class="gm-main">' + main + '</div></div></div></div>';
+};
+
+/* ---------- Q10: إخفاء حقل من نتيجة الاستعلام ---------- */
+MOCK.q10 = function(s){
+  const cols = ['Student Name','Arabic grade','English grade','ICT grade'];
+  const hid = [false,false,!!s.v.h2,!!s.v.h3];
+  const design = s.stage === 'design';
+  const ran = s.stage === 'done' && s.path.indexOf('run') >= 0;
+  const views = s.stage === 'viewmenu' ? '<div class="vmenu"><div class="hot" data-nudge="إنت بالفعل في Datasheet View|You are already in Datasheet View">▦ Datasheet View</div><div class="hot" data-nudge="SQL View لكتابة الأوامر|SQL View shows code">SQL View</div><div class="hot" data-step="design" data-stage="design">📐 Design View</div></div>' : '';
+  const ribbon = '<div class="grp"><div class="its">' + (design ? rb('▶','Run','data-step="run" data-guard="q10run" data-stage="done"') + rb('👁','View','data-nudge="اضغط Run لعرض النتيجة|Click Run to see the result"') : rb('👁','View','data-go="viewmenu"')) + '</div><div class="gn">' + (design ? 'Results' : 'Views') + '</div></div>' +
+    '<div class="grp"><div class="its">' + (design ? rb('＋','Add Tables') + rb('🔗','Select') : rb('📋','Paste') + rb('💾','Save')) + '</div><div class="gn">' + (design ? 'Query Setup' : 'Clipboard') + '</div></div>';
+  let inner;
+  if(design){
+    const row = function(t, f){ return '<tr><td>' + t + '</td>' + cols.map(f).join('') + '</tr>'; };
+    inner = '<div class="tablepane"><div class="th">Student Grades</div><div class="tr">✱</div>' + cols.map(function(c){ return '<div class="tr">' + c + '</div>'; }).join('') + '</div>' +
+      '<div class="xs"><table class="qgrid q10g">' + row('Field:', function(c){ return '<td>' + c + '</td>'; }) + row('Table:', function(){ return '<td>Student Grades</td>'; }) + row('Sort:', function(){ return '<td></td>'; }) +
+      row('Show:', function(c,i){ return '<td class="hot" data-guard="q10c' + i + '" style="text-align:center;font-size:16px">' + (hid[i] ? '☐' : '☑') + '</td>'; }) + row('Criteria:', function(){ return '<td></td>'; }) + '</table></div>';
+  } else {
+    const data = [['Amro',19,18,19],['Yasmine',20,17,16],['Ramy',15,19,19],['Samar',17,18,16],['Tamer',14,18,16]];
+    const vis = function(_,i){ return !(ran && hid[i]); };
+    inner = views + '<div class="dtitle">📋 Query1</div><div class="xs"><table class="dsgrid"><tr>' + cols.filter(vis).map(function(c){ return '<th>' + c + ' ▾</th>'; }).join('') + '</tr>' +
+      data.map(function(r){ return '<tr>' + r.filter(vis).map(function(x){ return '<td>' + x + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div><div class="recn">Record: ⏮ ◀ 1 of 5 ▶ ⏭</div>';
+  }
+  return accWin(inner, { task:'q10', active:'HOME', ribbon: ribbon, title:'School.accdb - Query1' });
+};
+
 /* ---------- حراس الخطوات ---------- */
+function showToggle(id, i){
+  const s = st(id);
+  if(s.done) return false;
+  if(i < 2){ nudge('السؤال بيطلب إخفاء English grade و ICT grade بس', 'Keep this field visible'); return false; }
+  s.v['h' + i] = !s.v['h' + i];
+  if(s.v.h2 && s.v.h3 && s.path.indexOf('uncheck') < 0) doStep(id, 'uncheck', 'design'); else renderTask(taskOf(id));
+  return false;
+}
 const GUARD = {
+  q10c0: function(id){ return showToggle(id, 0); }, q10c1: function(id){ return showToggle(id, 1); },
+  q10c2: function(id){ return showToggle(id, 2); }, q10c3: function(id){ return showToggle(id, 3); },
+  q10run: function(id){
+    const v = st(id).v;
+    if(!(v.h2 && v.h3)){ nudge('شيل علامة ✓ من الحقلين الأول', 'Uncheck both fields first'); return false; }
+    return true;
+  },
   q5save: function(id){
-    if(String(st(id).v.f1 || '').trim().length < 2){ nudge('اكتب اسم الحقل الأول قبل الحفظ', 'Type a field name first'); return false; }
+    const v = st(id).v;
+    const used = [1,2,3,4].filter(function(i){ return String(v['f' + i] || '').trim().length >= 2; }).map(function(i){ return v['t' + i] || 'Short Text'; });
+    const autos = used.filter(function(x){ return x === 'AutoNumber'; }).length;
+    if(autos !== 1 || used.indexOf('Short Text') < 0){ nudge('اكتب أسماء الحقول: حقل واحد AutoNumber وحقل على الأقل Short Text', 'Need one AutoNumber field and a Short Text field'); return false; }
     return true;
   },
   q1creds: function(id){
@@ -1605,7 +1716,7 @@ const FORM = {
   num:   "entry.488171540",
   score: "entry.1665879294"
 };
-const START_STAGE = { q1:'blank', q2:'desktop', q3:'home', q4:'meet', q5:'home', q6:'desktop', q7:'rar', q8:'desktop' };
+const START_STAGE = { q1:'blank', q2:'desktop', q3:'home', q4:'meet', q5:'home', q6:'desktop', q7:'rar', q8:'desktop', q9:'inbox', q10:'result' };
 
 const S = { started:false, submitted:false, name:'', num:'', t:{} };
 TASKS.forEach(function(t){
@@ -1687,7 +1798,8 @@ const PDF_ORDER = {
   q1:['creds','create','tos','url','signin'], q2:['install','thispc','extract','setup'],
   q3:['table','create','qdesign'], q4:['later','share','newmeet'],
   q5:['fields','tabledesign','create'], q6:['devices','hw','add'],
-  q7:['install','extract','setup'], q8:['blank','open','name']
+  q7:['install','extract','setup'], q8:['blank','open','name'],
+  q9:['save','all','gear','arabic'], q10:['run','design','uncheck']
 };
 function stepsHtml(t){
   const s = st(t.id);
@@ -1759,6 +1871,9 @@ function updateProgress(){
   TASKS.forEach(function(t){ done += st(t.id).path.length; });
   $('prog-done').textContent = done;
   $('prog-total').textContent = TOT_STEPS;
+  const nv = $('qnav');
+  nv.hidden = !S.started || S.submitted;
+  nv.innerHTML = TASKS.map(function(t){ return '<button type="button" class="' + (st(t.id).done ? 'on' : '') + '" data-jump="' + t.id + '">Q' + t.n + '</button>'; }).join('');
   $('prog-bar').style.width = Math.round(done / TOT_STEPS * 100) + '%';
 }
 
@@ -1782,6 +1897,7 @@ function hideConfirm(){ const el = $('cf'); if(el){ el.parentNode.removeChild(el
 /* ---------- النتيجة ---------- */
 function finishExam(){
   S.submitted = true;
+  updateProgress();
   let total = 0;
   TASKS.forEach(function(t){ total += st(t.id).marks; });
   const pct = Math.round(total / MAX_MARKS * 100);
@@ -1884,6 +2000,7 @@ async function startExam(){
   $('who-num').textContent = 'رقم الطالب: ' + num;
   $('exam-body').hidden = false;
   renderAll();
+  updateProgress();
   sfx('ok');
   const first = document.querySelector('#parts .card');
   if(first && first.scrollIntoView) first.scrollIntoView({ behavior:'smooth', block:'start' });
@@ -1920,6 +2037,8 @@ let sent = false;
 
 /* ---------- الأحداث ---------- */
 document.addEventListener('click', function(e){
+  const j = e.target.closest && e.target.closest('[data-jump]');
+  if(j){ $('task-' + j.getAttribute('data-jump')).scrollIntoView({ behavior:'smooth', block:'start' }); return; }
   const el = e.target.closest ? e.target.closest('[data-step],[data-go],[data-bad],[data-nudge],[data-in],[data-opt],[data-guard]') : null;
   const taskEl = e.target.closest ? e.target.closest('[data-task]') : null;
   const id = taskEl ? taskEl.getAttribute('data-task') : null;
