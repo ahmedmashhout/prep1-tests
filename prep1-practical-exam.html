@@ -89,8 +89,8 @@ img,svg{display:block}
 }
 
 /* ===== questions ===== */
-.q{padding:14px 0;border-bottom:1px solid #f1f5f9;scroll-margin-top:120px}
-#parts .card{scroll-margin-top:120px}
+.q{padding:14px 0;border-bottom:1px solid #f1f5f9;scroll-margin-top:96px}
+#parts .card{scroll-margin-top:96px}
 .termwrap{margin-top:9px}
 .term{width:100%;border:2px solid #e2e8f0;border-radius:13px;padding:12px;font:inherit;font-size:13px;font-weight:800;color:#0f172a;background:#fff;line-height:1.5}
 .term::placeholder{color:#94a3b8;font-weight:600}
@@ -119,6 +119,7 @@ img,svg{display:block}
 .resetbtn:hover{border-color:#94a3b8;background:#f8fafc}
 .resetbtn svg{width:14px;height:14px;flex:none}
 .resetbtn .en{font-size:10px;color:#64748b;font-weight:700}
+.resetbtn:disabled{opacity:.45;cursor:not-allowed}
 .acc table.qbe-grid td.ccell{padding:0 2px;cursor:text}
 .acc table.qbe-grid td.ccell .qin{height:25px}
 
@@ -373,15 +374,15 @@ body{font-family:"Cairo","Segoe UI",Tahoma,"Noto Sans Arabic","Geeza Pro",Arial,
 
 /* ----- header ----- */
 .top{background:rgba(11,18,32,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(52,211,153,.28)}
-.top-in{max-width:920px;padding:10px 16px;gap:12px}
-.logo{width:44px;height:44px;border-radius:14px}
-.hd h1{font-size:15px;letter-spacing:.2px;direction:ltr;text-align:right;margin-top:5px}
-.chip{font-size:10.5px;padding:3px 10px;font-weight:700}
-.teacher{padding:5px 11px;border-radius:12px;background:rgba(15,23,42,.85)}
+.top-in{max-width:920px;padding:5px 16px;gap:10px}
+.logo{width:32px;height:32px;border-radius:10px}.logo svg{width:18px;height:18px}
+.hd h1{font-size:12.5px;letter-spacing:.2px;direction:ltr;text-align:right;margin:0;line-height:1.35}
+.chip{font-size:9.5px;padding:1px 8px;font-weight:700}.hd .chips{margin-top:2px}
+.teacher{padding:2px 9px;border-radius:10px;background:rgba(15,23,42,.85)}
 .teacher .l{font-size:9px;letter-spacing:.8px}
-.teacher .n{font-size:12px}
+.teacher .n{font-size:11px;line-height:1.3}
 .prog{background:rgba(2,6,23,.7)}
-.prog-in{max-width:920px;padding:7px 16px}
+.prog-in{max-width:920px;padding:3px 16px;font-size:10.5px}
 .bar{height:8px;background:#1e293b;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
 .bar i{box-shadow:0 0 10px rgba(45,212,191,.55)}
 
@@ -728,8 +729,8 @@ footer{padding:24px 14px 10px;font-size:11px}
 .cpl .cbody{min-height:260px}
 </style>
 <style>
-#qnav{display:flex;gap:6px;justify-content:center;overflow-x:auto;padding:6px 10px;direction:ltr}
-#qnav button{flex:none;min-width:40px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;border-radius:8px;padding:3px 8px;font-weight:900;cursor:pointer}
+#qnav{display:flex;gap:5px;justify-content:center;overflow-x:auto;padding:3px 10px;direction:ltr}
+#qnav button{flex:none;min-width:36px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;border-radius:7px;padding:1px 7px;font-size:12px;font-weight:900;cursor:pointer}
 #qnav button.on{background:#059669;color:#fff;border-color:#34d399}
 #parts .card{scroll-margin-top:165px}
 @media(min-width:860px){.sheet{top:165px}}
@@ -767,11 +768,11 @@ footer{padding:24px 14px 10px;font-size:11px}
       </svg>
     </div>
     <div class="hd">
+      <h1>الاختبار العملي — شغّل الخطوات على الجهاز</h1>
       <div class="chips">
         <span class="chip">الأول الإعدادي • اختبار عملي</span>
         <span class="chip grey">ICT Prep 1</span>
       </div>
-      <h1>الاختبار العملي — شغّل الخطوات على الجهاز</h1>
       <p class="sub">Grade 7 ICT Practical Exam • Practical Simulation</p>
     </div>
     <div class="teacher">
@@ -1793,6 +1794,15 @@ function endTask(id){
   }, 120);
 }
 
+/* ---------- إعادة سؤال واحد ---------- */
+function resetTask(id){
+  if(S.submitted) return;
+  S.t[id] = { stage: START_STAGE[id], path: [], wrong: [], done:false, ok:false, marks:0, v:{} };
+  renderTask(taskOf(id));
+  updateProgress();
+  toast('اتعاد السؤال من الأول', 'Question reset');
+}
+
 /* ---------- الرسم ---------- */
 const PDF_ORDER = {
   q1:['creds','create','tos','url','signin'], q2:['install','thispc','extract','setup'],
@@ -1851,6 +1861,7 @@ function cardHtml(t){
         '<div class="lab">' + stepsHtml(t) +
         '<div class="q-sim" id="sim-' + t.id + '">' + (MOCK[t.id] ? MOCK[t.id](s, t) : '') + '</div></div>' +
         '<div id="fb-' + t.id + '-wrap">' + fbHtml(t) + '</div>' +
+        '<div class="resetrow"><button type="button" class="resetbtn" data-reset="' + t.id + '"' + (S.submitted ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>إعادة السؤال <span class="en">Reset</span></button></div>' +
       '</div>' +
     '</div>' +
   '</section>';
@@ -2037,6 +2048,8 @@ let sent = false;
 
 /* ---------- الأحداث ---------- */
 document.addEventListener('click', function(e){
+  const rs = e.target.closest && e.target.closest('[data-reset]');
+  if(rs){ resetTask(rs.getAttribute('data-reset')); return; }
   const j = e.target.closest && e.target.closest('[data-jump]');
   if(j){ $('task-' + j.getAttribute('data-jump')).scrollIntoView({ behavior:'smooth', block:'start' }); return; }
   const el = e.target.closest ? e.target.closest('[data-step],[data-go],[data-bad],[data-nudge],[data-in],[data-opt],[data-guard]') : null;
