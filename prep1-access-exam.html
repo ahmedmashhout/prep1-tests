@@ -551,23 +551,24 @@ footer{padding:24px 14px 10px;font-size:11px}
           <input type="text" id="s-name" placeholder="اكتب اسمك بالكامل" autocomplete="name" spellcheck="false">
         </div>
         <div class="fld">
-          <label for="s-class">الفصل <span class="en">(Class)</span></label>
-          <input type="text" id="s-class" placeholder="مثال: 1/1" autocomplete="off" spellcheck="false">
+          <label for="s-num">رقم الطالب <span class="en">(Student Number)</span> <span class="req">*</span></label>
+          <input type="text" id="s-num" inputmode="numeric" required placeholder="مثال: 12345" autocomplete="off" spellcheck="false">
         </div>
       </div>
+      <div id="gate-msg" style="display:none;margin-top:10px;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:800;line-height:1.7"></div>
       <div class="startrow">
         <button type="button" id="btn-start">
           <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l14 8-14 8z"/></svg>
           ابدأ الاختبار <span class="en">Start the test</span>
         </button>
-        <span class="sh">اكتب اسمك الأول، وبعد كده اضغط «ابدأ الاختبار» لعرض الأسئلة.</span>
+        <span class="sh">اكتب اسمك ورقم الطالب، وبعدها اضغط «ابدأ الاختبار». رقمك بيتأكد من قايمة الأستاذ.</span>
       </div>
     </div>
   </section>
 
   <div class="who-bar" id="who-bar" hidden>
     <span class="w1">الطالب: <b id="who-name">—</b></span>
-    <span class="w2" id="who-class">الفصل: —</span>
+    <span class="w2 num" id="who-num">رقم الطالب: —</span>
     <button type="button" id="btn-edit-name">تعديل الاسم</button>
   </div>
 
@@ -596,7 +597,7 @@ footer{padding:24px 14px 10px;font-size:11px}
     </div>
     <div class="res-body">
       <div class="res-name" id="res-name">Student</div>
-      <div class="res-cls" id="res-class">الفصل: 1/1</div>
+      <div class="res-cls num" id="res-num">رقم الطالب: —</div>
 
       <div class="scorebox">
         <div class="l">Total Score</div>
@@ -640,7 +641,7 @@ footer{padding:24px 14px 10px;font-size:11px}
 <iframe name="gf_target" id="gf_target" title="google form" style="position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none"></iframe>
 <form id="gf_form" action="https://docs.google.com/forms/d/e/1FAIpQLSdr38WNd_Uv5zQWXFW4W-_ttNLF8lDnBr-3pMaWzdq-OSAdTg/formResponse" method="POST" target="gf_target" style="display:none">
   <input type="hidden" name="entry.151874635" id="gf-name">
-  <input type="hidden" name="entry.1437957044" id="gf-class">
+  <input type="hidden" name="entry.294862238" id="gf-num">
   <input type="hidden" name="entry.467006984" id="gf-score">
   <input type="hidden" name="pageHistory" value="0">
 </form>
@@ -654,7 +655,7 @@ const EXAM = {
   form: {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLSdr38WNd_Uv5zQWXFW4W-_ttNLF8lDnBr-3pMaWzdq-OSAdTg/formResponse',
     name:  'entry.151874635',
-    cls:   'entry.1437957044',
+    num:   'entry.294862238',
     score: 'entry.467006984'
   },
   parts: [
@@ -1583,31 +1584,78 @@ function revealExam() {
   refit(); setTimeout(refit, 60); setTimeout(refit, 300);
   if (window.requestAnimationFrame) requestAnimationFrame(refit);
 }
-function startExam() {
+
+/* ---- بوابة رقم الطالب: الرقم هو أساس الربط، والاسم أي نص ---- */
+const CHECKNUM_URL = "https://script.google.com/macros/s/AKfycbwdXZMzi5pAfxbH0uSDeOEho9fcmfru8nUW-KiOkhKH24bvqlQl4VcBGFTKwWONNIHg/exec";
+function digitsOnly(s){
+  return String(s||'').replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-0x0660);})
+    .replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-0x06F0);})
+    .replace(/\s+/g,'');
+}
+async function checkNumber(num){
+  try{
+    const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), {cache:'no-store'});
+    const data = await res.json();
+    if(res.ok && data && data.ok === true && typeof data.found === 'boolean') return {ok:true, found:data.found};
+    if(data && data.ok === false && data.error === 'rate_limited') return {ok:false, rate:true};
+    return {ok:false};
+  }catch(e){ return {ok:false}; }
+}
+
+function gateShow(html, tone){
+  const b = document.getElementById('gate-msg');
+  if(!b) return;
+  b.style.display = 'block';
+  b.style.background = tone === 'bad' ? '#fff1f2' : '#fffbeb';
+  b.style.color = tone === 'bad' ? '#9f1239' : '#92400e';
+  b.style.border = '1px solid ' + (tone === 'bad' ? '#fecdd3' : '#fde68a');
+  b.innerHTML = html;
+}
+async function startExam() {
   if (starting) return;
   starting = true;
   try {
-    const nameEl = document.getElementById('s-name'), clsEl = document.getElementById('s-class');
-    const name = (nameEl.value || '').trim(), cls = (clsEl.value || '').trim();
-    nameEl.classList.remove('bad');
-    if (name.length < 3) {
+    const nameEl = document.getElementById('s-name'), numEl = document.getElementById('s-num');
+    const name = (nameEl.value || '').trim().replace(/\s+/g, ' '), num = digitsOnly(numEl.value);
+    nameEl.classList.remove('bad'); numEl.classList.remove('bad');
+    const gm = document.getElementById('gate-msg'); if (gm) gm.style.display = 'none';
+    if (!name || !/^\d{2,8}$/.test(num)) {
       try { sfx('error'); } catch (e) {}
-      nameEl.classList.add('bad');
-      toast('اكتب اسمك بالكامل الأول', 'الاسم مطلوب قبل ما تبدأ', true);
-      try { nameEl.focus(); } catch (e) {}
+      if (!name) nameEl.classList.add('bad'); else numEl.classList.add('bad');
+      gateShow('اكتب اسمك ورقم الطالب الأول للدخول للاختبار.<span style="display:block;font-size:11px;opacity:.85">Please enter your name and student number first.</span>', 'bad');
+      try { (!name ? nameEl : numEl).focus(); } catch (e) {}
+      starting = false;
+      return;
+    }
+    const btn = document.getElementById('btn-start');
+    const oldBtn = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span>بيتحقق من رقمك…</span>'; }
+    let res = await checkNumber(num);
+    if (!res.ok) res = await checkNumber(num);
+    if (btn) { btn.disabled = false; btn.innerHTML = oldBtn; }
+    if (!res.ok) {
+      gateShow('مش عارفين نتأكد من رقمك دلوقتي. اضغط «ابدأ الاختبار» تاني بعد لحظة.<span style="display:block;font-size:11px;opacity:.85">We could not confirm your number just now. Please try again in a moment.</span>', 'warn');
+      starting = false;
+      return;
+    }
+    if (!res.found) {
+      try { sfx('error'); } catch (e) {}
+      numEl.classList.add('bad');
+      gateShow('الرقم ده مش موجود في قايمة الأستاذ. راجع رقمك أو اسأل أ. أحمد.<span style="display:block;font-size:11px;opacity:.85">This number is not on the teacher\u2019s list. Check it, or ask Mr Ahmed.</span>', 'bad');
+      try { numEl.focus(); } catch (e) {}
       starting = false;
       return;
     }
     state.started = true;
-    state.name = name; state.cls = cls;
-    const wn = document.getElementById('who-name'), wc = document.getElementById('who-class');
+    state.name = name; state.num = num;
+    const wn = document.getElementById('who-name'), wc = document.getElementById('who-num');
     if (wn) wn.textContent = name;
-    if (wc) wc.textContent = 'الفصل: ' + (cls || 'غير محدد');
+    if (wc) wc.textContent = 'رقم الطالب: ' + num;
     revealExam();
     try { sfx('success'); } catch (e) {}
   } catch (err) {
-    revealExam();
     if (window.console) console.error('startExam', err);
+    gateShow('مش عارفين نتأكد من رقمك دلوقتي. اضغط «ابدأ الاختبار» تاني بعد لحظة.', 'warn');
   }
   starting = false;
 }
@@ -1622,19 +1670,12 @@ function editName() {
    ========================================================================== */
 let essayWarned = false;
 function submitExam() {
-  const nameEl = document.getElementById('s-name'), clsEl = document.getElementById('s-class');
-  const name = nameEl.value.trim(), cls = clsEl.value.trim();
+  const nameEl = document.getElementById('s-name');
+  const name = nameEl.value.trim().replace(/\s+/g, ' ') || state.name || '';
+  const num = state.num || '';
   nameEl.classList.remove('bad');
 
-  if (!state.started || !name) { startExam(); return; }
-
-  if (name.length < 3) {
-    sfx('error'); nameEl.classList.add('bad');
-    document.getElementById('student-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setTimeout(() => nameEl.focus(), 350);
-    toast('اكتب اسمك بالكامل أولاً', 'الاسم مطلوب لتسجيل الدرجة', true);
-    return;
-  }
+  if (!state.started || !num) { startExam(); return; }
 
   const rep = incompleteReport();
 
@@ -1645,11 +1686,11 @@ function submitExam() {
 
   if ((rep.tasks.length || rep.essays.length) && !state.confirmed) {
     if (rep.tasks.length) { try { sfx('error'); } catch (e) {} toast('فيه مهمة عملية لسه ما اتحلتش', 'هتاخد درجة الخطوات اللي عملتها بس'); }
-    showConfirm(rep, name, cls);
+    showConfirm(rep, name, num);
     return;
   }
 
-  finishExam(name, cls);
+  finishExam(name, num);
 }
 
 function incompleteReport() {
@@ -1664,7 +1705,7 @@ function incompleteReport() {
 }
 
 function hideConfirm() { const el = document.getElementById('cf'); if (el) el.parentNode.removeChild(el); }
-function showConfirm(rep, name, cls) {
+function showConfirm(rep, name, num) {
   hideConfirm();
   const items = rep.tasks.map(function (x) {
     return '<li><b><bdi class="qtag">Q' + x.t.no + '</bdi> — عملي:</b> عملت ' + x.done + ' من ' + x.total + ' خطوات، وهتاخد ' + x.marks + ' من ' + x.max + ' درجات.</li>';
@@ -1685,7 +1726,7 @@ function showConfirm(rep, name, cls) {
       '<button type="button" id="cf-back">رجوع أكمل</button>' +
     '</div></div>';
   document.body.appendChild(box);
-  state.pending = { name: name, cls: cls };
+  state.pending = { name: name, num: num };
   try { box.scrollIntoView({ block: 'center' }); } catch (e) {}
 }
 function jumpTo(item, msg) {
@@ -1699,7 +1740,7 @@ function jumpTo(item, msg) {
                TASKS.filter(t => !taskComplete(t)).length;
   toast(msg, left ? 'الباقي: ' + left + ' عنصر' : '', true);
 }
-function finishExam(name, cls) {
+function finishExam(name, num) {
   const byPart = { p1: 0, p2: 0, p2b: 0, p3: 0 };
   QUESTIONS.forEach(q => {
     if (q.kind === 'essay') return;
@@ -1715,7 +1756,7 @@ function finishExam(name, cls) {
   sfx('success');
 
   document.getElementById('res-name').textContent = name;
-  document.getElementById('res-class').textContent = 'الفصل: ' + (cls || 'غير محدد');
+  document.getElementById('res-num').textContent = 'رقم الطالب: ' + num;
   document.getElementById('res-score').textContent = score;
   document.getElementById('res-max').textContent = max;
   document.getElementById('res-pct').textContent = pct + '%';
@@ -1731,7 +1772,7 @@ function finishExam(name, cls) {
 
   const scoreText = score + ' / ' + max + ' (' + pct + '%) | صح وخطأ: ' + byPart.p1 + '/6 | اختيار: ' +
     byPart.p2 + '/5 | مصطلح: ' + byPart.p2b + '/3 | عملي: ' + byPart.p3 + '/' + P3MARKS;
-  sendScore(name, cls || 'غير محدد', scoreText);
+  sendScore(name, num, scoreText);
 }
 
 /* ---------- المراجعة ---------- */
@@ -1802,14 +1843,14 @@ function setGF(kind, msg, retry) {
     (retry ? ' <button type="button" id="gf-retry">إعادة المحاولة</button>' : '');
   if (retry) {
     document.getElementById('gf-retry').onclick = function () {
-      sendScore(lastPayload.name, lastPayload.cls, lastPayload.score);
+      sendScore(lastPayload.name, lastPayload.num, lastPayload.score);
     };
   }
 }
-function sendScore(name, cls, scoreText) {
-  lastPayload.name = name; lastPayload.cls = cls; lastPayload.score = scoreText;
+function sendScore(name, num, scoreText) {
+  lastPayload.name = name; lastPayload.num = num; lastPayload.score = scoreText;
   document.getElementById('gf-name').value = name;
-  document.getElementById('gf-class').value = cls;
+  document.getElementById('gf-num').value = num;
   document.getElementById('gf-score').value = scoreText;
   setGF('wait', 'جارٍ إرسال الدرجة إلى Google Form...');
 
@@ -1856,7 +1897,7 @@ document.addEventListener('click', function (e) {
     hideConfirm();
     const p = state.pending || {};
     state.confirmed = true;
-    if (p.name) finishExam(p.name, p.cls || ''); else submitExam();
+    if (p.name) finishExam(p.name, p.num || state.num || ''); else submitExam();
     return;
   }
   if (e.target.closest('#cf-back')) { hideConfirm(); state.confirmed = false; return; }
@@ -1905,7 +1946,8 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Enter' && e.target.id === 's-name') document.getElementById('s-class').focus();
+  if (e.key === 'Enter' && e.target.id === 's-name') document.getElementById('s-num').focus();
+  if (e.key === 'Enter' && e.target.id === 's-num') startExam();
   if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('qin')) {
     e.preventDefault();
     try { e.target.blur(); } catch (err) {}
