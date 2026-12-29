@@ -640,6 +640,20 @@ footer{padding:24px 14px 10px;font-size:11px}
 .cpl .devs{display:flex;gap:10px;flex-wrap:wrap;padding:8px}
 .cpl .dev{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#334155;width:86px;text-align:center}
 .cpl .dev .ic{width:38px;height:34px;border-radius:6px;background:#eef2f7;display:grid;place-items:center;font-size:20px;border:1px solid #e2e8f0}
+.cpl .adj{font-size:13px;font-weight:900;color:#1e293b;margin:2px 2px 8px}
+.cpl .cat .sub2{font-size:9.5px;color:#1a5fa8;font-weight:700;display:block;line-height:1.55}
+.cpl .uninst-btn{border:1px solid #94a3b8;background:linear-gradient(180deg,#fff,#e8eef5);border-radius:4px;padding:3px 14px;font:inherit;font-size:11px;font-weight:800;color:#1e293b;cursor:pointer}
+.cpl .uninst-btn:hover{border-color:#1a5fa8;background:#eef4fd}
+.cpl .plist{border:1px solid #d7dee8;border-radius:5px;overflow:hidden;background:#fff}
+.cpl .plist .ph{display:flex;gap:8px;background:#f1f5f9;border-bottom:1px solid #d7dee8;padding:4px 9px;font-size:9.5px;font-weight:900;color:#475569}
+.cpl .plist .ph .nm{flex:1}
+.cpl .prow{display:flex;gap:8px;align-items:center;padding:4.5px 9px;font-size:11px;font-weight:700;color:#1e293b;border-bottom:1px solid #eef2f7;cursor:pointer}
+.cpl .prow:last-child{border-bottom:0}
+.cpl .prow:hover{background:#eef4fd}
+.cpl .prow.on{background:#cfe4fb;outline:1px solid #7fb2e5;outline-offset:-1px}
+.cpl .prow .pi{width:17px;text-align:center;flex:none}
+.cpl .prow .pn{flex:1;min-width:0}
+.cpl .prow .pm{font-size:9px;color:#64748b;font-weight:700;flex:none}
 
 /* winrar */
 .rar .rtb{display:flex;gap:4px;padding:5px 7px;background:#f1f1f1;border-bottom:1px solid #d6d6d6;flex-wrap:wrap}
@@ -869,7 +883,7 @@ section{scroll-margin-top:calc(var(--ma-h,150px) + 8px)}
         التقدم
       </span>
       <div class="bar"><i id="prog-bar"></i></div>
-      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">34</span></span>
+      <span class="cnt num"><span id="prog-done">0</span> / <span id="prog-total">37</span></span>
     </div>
   </div>
 <nav id="qnav" hidden></nav>
@@ -886,14 +900,14 @@ section{scroll-margin-top:calc(var(--ma-h,150px) + 8px)}
         <h2>بيانات الطالب</h2>
         <div class="ar">مطلوبة لتسجيل الدرجة في الشيت</div>
       </div>
-      <span class="marks num"><span>30</span> درجة</span>
+      <span class="marks num"><span>33</span> درجة</span>
     </div>
     <div class="stu">
       <div class="brk">
-        <div><span>أسئلة عملية</span><b class="num">10</b></div>
+        <div><span>أسئلة عملية</span><b class="num">11</b></div>
         <div><span>درجة كل سؤال</span><b class="num">3</b></div>
-        <div><span>خطوات على الشاشة</span><b class="num">34</b></div>
-        <div class="hi"><span>الإجمالي</span><b class="num">30</b></div>
+        <div><span>خطوات على الشاشة</span><b class="num">37</b></div>
+        <div class="hi"><span>الإجمالي</span><b class="num">33</b></div>
       </div>
       <p class="pintro">كل سؤال جنبه خطواته مكتوبة بنفس ترتيب ورقة الأسئلة، وقدامك شاشة بتشبه البرنامج الحقيقي. نفّذ الخطوات بنفسك على الشاشة، والصفحة بتحكم على ترتيب اللي عملته، وبعد كل سؤال تشوف الترتيب الصح.
         <span class="en">Every question is a working mock of the real program. Do the steps yourself, the page judges your order, then shows you the correct order.</span></p>
@@ -949,7 +963,7 @@ section{scroll-margin-top:calc(var(--ma-h,150px) + 8px)}
       <div class="res-cls num" id="res-num">رقم الطالب: —</div>
       <div class="scorebox">
         <div class="l">Total Score</div>
-        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">30</span></small></div>
+        <div class="big num"><span id="res-score">0</span> <small>/ <span id="res-max">33</span></small></div>
         <div class="pc">النسبة <span class="num" id="res-pct" dir="ltr">0%</span></div>
         <div class="parts" id="res-parts"></div>
       </div>
@@ -1088,6 +1102,14 @@ const TASKS = [
       { k:'run', en:'Click the Run icon', ar:'اضغط على Run' }
     ],
     why:'الإخفاء بيتم من صف Show في Design View. الحقل بيفضل موجود في الجدول، لكنه مش بيظهر في نتيجة الاستعلام بعد Run.'
+  },
+  { id:'q11', n:11, marks:3, en:'Uninstall a program using the Control Panel.', ar:'إزالة برنامج باستخدام Control Panel.',
+    steps:[
+      { k:'cpl', en:'Open the Control Panel window.', ar:'افتح نافذة Control Panel.' },
+      { k:'uninstallprog', en:'Click on Uninstall a program; it displays the installed programs window.', ar:'اضغط على Uninstall a program، فتظهر نافذة البرامج المثبتة.' },
+      { k:'remove', en:'Click on the program you want to uninstall, then click Uninstall.', ar:'اضغط على البرنامج اللي عايز تشيله، وبعدين اضغط Uninstall.' }
+    ],
+    why:'إزالة أي برنامج من Control Panel: من قسم Programs تضغط Uninstall a program، فتفتح قائمة البرامج المثبتة، تختار البرنامج من القائمة وبعدين تضغط زر Uninstall اللي فوق.'
   }
 ];
 const ORDER = {};
@@ -1718,6 +1740,67 @@ function showToggle(id, i){
   if(s.v.h2 && s.v.h3 && s.path.indexOf('uncheck') < 0) doStep(id, 'uncheck', 'design'); else renderTask(taskOf(id));
   return false;
 }
+
+/* ---------- Q11: إزالة برنامج من Control Panel ---------- */
+MOCK.q11 = function(s){
+  if(s.stage === 'dead') return deadView('q11', s, '🗑️');
+  if(s.stage === 'desktop'){
+    return '<div class="mw" data-task="q11" style="border:0;background:transparent;box-shadow:none">' +
+      '<div class="desk">' +
+        '<div class="di2 hot" data-step="cpl" data-stage="cpl"><span class="ic">⚙️</span>Control Panel</div>' +
+        '<div class="di2 hot" data-nudge="ده بيفتح الملفات مش إعدادات الجهاز|That opens files, not the settings"><span class="ic">🖥️</span>This PC</div>' +
+        '<div class="di2 hot" data-nudge="سلة المحذوفات مش بتشيل البرامج المثبتة|Recycle Bin does not uninstall programs"><span class="ic">🗑️</span>Recycle Bin</div>' +
+        '<div class="di2 hot" data-nudge="المتصفح مش محتاجينه هنا — الإزالة من Control Panel|You do not need the browser here"><span class="ic">🌐</span>Chrome</div>' +
+        '<div class="taskbar"><span class="winlogo">⊞</span><span class="wsearch">🔍 Type here to search</span><span style="margin-inline-start:auto">2:45 PM</span></div>' +
+      '</div></div>';
+  }
+  if(s.stage === 'cpl'){
+    const cat = function(ic, t, subs, attrs){
+      return '<div class="cat hot" ' + attrs + '><span class="ic">' + ic + '</span><span><span class="tx">' + t + '</span>' +
+        subs.map(function(x){ return '<span class="sub2">' + x + '</span>'; }).join('') + '</span></div>';
+    };
+    return cplWin('Control Panel',
+      '<div class="adj">Adjust your computer’s settings</div><div class="cats">' +
+      cat('🛡️','System and Security',['Review your computer’s status','Save backup copies of your files with File History','Backup and Restore (Windows 7)'], 'data-nudge="إزالة البرامج مش هنا — دور على Programs|Uninstalling is under Programs"') +
+      cat('🌐','Network and Internet',['View network status and tasks'], 'data-nudge="دي إعدادات الشبكة — دور على Programs|That is network settings"') +
+      cat('🔊','Hardware and Sound',['View devices and printers','Add a device','Adjust commonly used mobility settings'], 'data-nudge="دي للأجهزة والطابعات — دور على Programs|That is for devices and printers"') +
+      cat('📦','Programs',['Uninstall a program'], 'data-step="uninstallprog" data-stage="programs"') +
+      cat('👤','User Accounts',['Change account type'], 'data-nudge="مش هنا — دور على Programs|Not here"') +
+      cat('🕒','Clock and Region',['Change date, time, or number formats'], 'data-nudge="مش هنا — دور على Programs|Not here"') +
+      '</div>', 'q11');
+  }
+  const programs = [
+    ['📕','Adobe Reader 8.1.1','Adobe Systems'],
+    ['🌐','Google Chrome','Google LLC'],
+    ['🪟','Microsoft .NET Framework 4.8','Microsoft Corporation'],
+    ['🗄️','Microsoft Access database engine 2016','Microsoft Corporation'],
+    ['📘','Microsoft Office Professional Plus 2013','Microsoft Corporation'],
+    ['☁️','Microsoft OneDrive','Microsoft Corporation'],
+    ['🦊','Mozilla Firefox','Mozilla'],
+    ['🔶','VLC media player','VideoLAN'],
+    ['🗜️','WinRAR 5.30 (64-bit)','win.rar GmbH']
+  ];
+  const removed = s.done ? s.v.sel : null;
+  const rows = programs.filter(function(pr){ return pr[1] !== removed; }).map(function(pr){
+    return '<div class="prow hot' + (s.v.sel === pr[1] ? ' on' : '') + '" data-opt="' + esc(pr[1]) + '">' +
+      '<span class="pi">' + pr[0] + '</span><span class="pn">' + esc(pr[1]) + '</span><span class="pm">' + esc(pr[2]) + '</span></div>';
+  }).join('');
+  const unBtn = s.done
+    ? '<button type="button" class="uninst-btn">Uninstall</button>'
+    : (s.v.sel
+        ? '<button type="button" class="uninst-btn hot" data-step="remove" data-stage="done">Uninstall</button>'
+        : '<button type="button" class="uninst-btn hot" data-nudge="اختار البرنامج اللي عايز تشيله من القائمة الأول، وبعدين اضغط Uninstall|Select a program first, then click Uninstall">Uninstall</button>');
+  return cplWin('Programs ▸ Programs and Features',
+    '<div style="font-size:14px;font-weight:900;color:#1e293b">Uninstall or change a program</div>' +
+    '<div style="font-size:10px;color:#475569;font-weight:700;margin:2px 0 8px">To uninstall a program, select it from the list and then click Uninstall, Change, or Repair.</div>' +
+    '<div style="display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#f8fafc,#e8eef5);border:1px solid #d7dee8;border-bottom:0;border-radius:5px 5px 0 0;padding:5px 9px">' +
+      '<span class="hot" data-nudge="Organize لترتيب القائمة بس — اختار برنامج واضغط Uninstall|Organize only sorts the list" style="font-size:11px;font-weight:800;color:#334155">Organize ▾</span>' + unBtn +
+    '</div>' +
+    '<div class="plist" style="border-radius:0 0 5px 5px"><div class="ph"><span style="width:17px"></span><span class="nm">Name</span><span>Publisher</span></div>' + rows + '</div>' +
+    (s.done ? '<div style="background:#e6f4ea;border:1px solid #a8dab5;color:#137333;border-radius:6px;padding:6px 9px;font-size:11px;font-weight:800;margin-top:8px">✔ تمت إزالة «' + esc(removed || '') + '» من الجهاز</div>' : ''),
+    'q11');
+};
+
 const GUARD = {
   q10c0: function(id){ return showToggle(id, 0); }, q10c1: function(id){ return showToggle(id, 1); },
   q10c2: function(id){ return showToggle(id, 2); }, q10c3: function(id){ return showToggle(id, 3); },
@@ -1798,7 +1881,7 @@ const FORM = {
   num:   "entry.488171540",
   score: "entry.1665879294"
 };
-const START_STAGE = { q1:'blank', q2:'desktop', q3:'home', q4:'meet', q5:'home', q6:'desktop', q7:'rar', q8:'desktop', q9:'inbox', q10:'result' };
+const START_STAGE = { q1:'blank', q2:'desktop', q3:'home', q4:'meet', q5:'home', q6:'desktop', q7:'rar', q8:'desktop', q9:'inbox', q10:'result', q11:'desktop' };
 
 const S = { started:false, submitted:false, name:'', num:'', t:{} };
 TASKS.forEach(function(t){
@@ -1890,7 +1973,8 @@ const PDF_ORDER = {
   q3:['table','create','qdesign'], q4:['later','share','newmeet'],
   q5:['fields','tabledesign','create'], q6:['devices','hw','add'],
   q7:['install','extract','setup'], q8:['blank','open','name'],
-  q9:['save','all','gear','arabic'], q10:['run','design','uncheck']
+  q9:['save','all','gear','arabic'], q10:['run','design','uncheck'],
+  q11:['remove','cpl','uninstallprog']
 };
 function stepsHtml(t){
   const s = st(t.id);
