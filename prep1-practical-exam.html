@@ -767,7 +767,7 @@ footer{padding:24px 14px 10px;font-size:11px}
 .gm-act{display:flex;gap:8px;justify-content:center;padding:10px}
 .gm-ar{text-align:right}.gm-ar .gm-logo{direction:ltr}
 .vmenu{position:absolute;top:96px;left:8px;background:#fff;border:1px solid #999;box-shadow:0 6px 16px #0004;z-index:6;font-size:12px}.vmenu div{padding:7px 18px}.vmenu div:hover{background:#f5d9a8}
-.xs{overflow-x:auto}.q10g{min-width:430px;margin-top:8px}
+.xs{overflow-x:auto}.q10g{min-width:0;width:100%;table-layout:fixed;margin-top:8px}.q10g td{padding:0 3px;font-size:10px;overflow-wrap:anywhere}.q10g td:first-child{width:48px}.q10g .q10show{height:38px;font-size:20px!important;cursor:pointer}.q10hint{background:#ecfeff;border:1px solid #67e8f9;color:#164e63;border-radius:8px;padding:7px 9px;font-size:11px;font-weight:800;line-height:1.7;margin-top:8px}
 .dtitle{display:inline-block;border:1px solid #bbb;border-bottom:0;padding:3px 12px;font-size:11px;font-weight:800}
 .recn{font-size:10px;color:#555;border-top:1px solid #ddd;margin-top:10px;padding-top:3px}
 </style>
@@ -1190,7 +1190,7 @@ const TASKS = [
   { id:'q10', n:10, marks:3, en:'Hide the English grade and ICT grade fields from the query result.', ar:'إخفاء حقلي درجة English ودرجة ICT من نتيجة الاستعلام.',
     steps:[
       { k:'design', en:'From the View menu, choose Design View', ar:'من قائمة View اختر Design View' },
-      { k:'uncheck', en:'In the Show row, uncheck English grade and ICT grade', ar:'في صف Show شيل علامة ✓ من English grade و ICT grade' },
+      { k:'uncheck', en:'In the Show row, uncheck English grade and ICT grade', ar:'في صف Show شيل علامة ✓ من English grade و ICT grade بس، وسيب Student Name و Arabic grade بعلامة ✓. لو دوست غلط، دوس على نفس العلامة تاني هترجع وتمسح الخطأ' },
       { k:'run', en:'Click the Run icon', ar:'اضغط على Run' }
     ],
     why:'الإخفاء بيتم من صف Show في Design View. الحقل بيفضل موجود في الجدول، لكنه مش بيظهر في نتيجة الاستعلام بعد Run.'
@@ -1802,7 +1802,7 @@ MOCK.q9 = function(s){
 /* ---------- Q10: إخفاء حقل من نتيجة الاستعلام ---------- */
 MOCK.q10 = function(s){
   const cols = ['Student Name','Arabic grade','English grade','ICT grade'];
-  const hid = [false,false,!!s.v.h2,!!s.v.h3];
+  const hid = [!!s.v.h0,!!s.v.h1,!!s.v.h2,!!s.v.h3];
   const design = s.stage === 'design';
   const ran = s.stage === 'done' && s.path.indexOf('run') >= 0;
   const views = s.stage === 'viewmenu' ? '<div class="vmenu"><div class="hot" data-nudge="إنت بالفعل في Datasheet View|You are already in Datasheet View">▦ Datasheet View</div><div class="hot" data-nudge="SQL View لكتابة الأوامر|SQL View shows code">SQL View</div><div class="hot" data-step="design" data-stage="design">📐 Design View</div></div>' : '';
@@ -1811,9 +1811,9 @@ MOCK.q10 = function(s){
   let inner;
   if(design){
     const row = function(t, f){ return '<tr><td>' + t + '</td>' + cols.map(f).join('') + '</tr>'; };
-    inner = '<div class="tablepane"><div class="th">Student Grades</div><div class="tr">✱</div>' + cols.map(function(c){ return '<div class="tr">' + c + '</div>'; }).join('') + '</div>' +
+    inner = '<div class="q10hint">في صف <b dir="ltr">Show</b>: شيل علامة ✓ من <b dir="ltr">English grade</b> و<b dir="ltr">ICT grade</b> بس، وسيب <b dir="ltr">Student Name</b> و<b dir="ltr">Arabic grade</b> بعلامة ✓. لو دوست غلط، دوس على نفس العلامة تاني هترجع وتمسح الخطأ.</div><div class="tablepane"><div class="th">Student Grades</div><div class="tr">✱</div>' + cols.map(function(c){ return '<div class="tr">' + c + '</div>'; }).join('') + '</div>' +
       '<div class="xs"><table class="qgrid q10g">' + row('Field:', function(c){ return '<td>' + c + '</td>'; }) + row('Table:', function(){ return '<td>Student Grades</td>'; }) + row('Sort:', function(){ return '<td></td>'; }) +
-      row('Show:', function(c,i){ return '<td class="hot" data-guard="q10c' + i + '" style="text-align:center;font-size:16px">' + (hid[i] ? '☐' : '☑') + '</td>'; }) + row('Criteria:', function(){ return '<td></td>'; }) + '</table></div>';
+      row('Show:', function(c,i){ return '<td class="hot q10show" data-guard="q10c' + i + '" title="Show: ' + c + '" style="text-align:center">' + (hid[i] ? '☐' : '☑') + '</td>'; }) + row('Criteria:', function(){ return '<td></td>'; }) + '</table></div>';
   } else {
     const data = [['Amro',19,18,19],['Yasmine',20,17,16],['Ramy',15,19,19],['Samar',17,18,16],['Tamer',14,18,16]];
     const vis = function(_,i){ return !(ran && hid[i]); };
@@ -1827,9 +1827,14 @@ MOCK.q10 = function(s){
 function showToggle(id, i){
   const s = st(id);
   if(s.done) return false;
-  if(i < 2){ nudge('السؤال بيطلب إخفاء English grade و ICT grade بس', 'Keep this field visible'); return false; }
+  const cols = ['Student Name','Arabic grade','English grade','ICT grade'];
   s.v['h' + i] = !s.v['h' + i];
-  if(s.v.h2 && s.v.h3 && s.path.indexOf('uncheck') < 0) doStep(id, 'uncheck', 'design'); else renderTask(taskOf(id));
+  const exact = !s.v.h0 && !s.v.h1 && s.v.h2 && s.v.h3;
+  if(exact && s.path.indexOf('uncheck') < 0){ doStep(id, 'uncheck', 'design'); return false; }
+  renderTask(taskOf(id));
+  if(exact) toast('تمام، كده صح — اضغط Run', 'Correct — now click Run');
+  else if(i < 2 && s.v['h' + i]) nudge('دي غلطة: ' + cols[i] + ' لازم يفضل ظاهر. دوس على نفس العلامة تاني عشان ترجع ✓ وتمسح الخطأ', 'Tap the same box again to undo');
+  else if(i >= 2 && !s.v['h' + i]) nudge(cols[i] + ' رجع ظاهر. شيل علامة ✓ منه عشان يختفي من النتيجة', 'Uncheck it to hide it');
   return false;
 }
 
@@ -1898,7 +1903,7 @@ const GUARD = {
   q10c2: function(id){ return showToggle(id, 2); }, q10c3: function(id){ return showToggle(id, 3); },
   q10run: function(id){
     const v = st(id).v;
-    if(!(v.h2 && v.h3)){ nudge('شيل علامة ✓ من الحقلين الأول', 'Uncheck both fields first'); return false; }
+    if(!(!v.h0 && !v.h1 && v.h2 && v.h3)){ nudge('راجع صف Show: شيل ✓ من English grade و ICT grade بس، وسيب Student Name و Arabic grade بـ✓. أي غلطة دوس على نفس العلامة تاني وتمسحها', 'Fix the Show row, then click Run'); return false; }
     return true;
   },
   q5save: function(id){
