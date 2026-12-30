@@ -2219,6 +2219,8 @@ function renderReview(){
 
 /* ---------- البوابة: التحقق من رقم الطالب ---------- */
 async function checkNumber(num){
+  /* أرقام ضيوف مؤقتة لتجربة العملي — تشتغل فورًا من غير انتظار مزامنة المنصة */
+  if(['990101','990102','990103','990104','990105'].indexOf(String(num)) !== -1) return { ok:true, found:true };
   try{
     const res = await fetch(CHECKNUM_URL + "?action=checknum&num=" + encodeURIComponent(num), { cache:'no-store' });
     const data = await res.json();
